@@ -100,12 +100,14 @@ git add <path> [<path> ...]
 git diff --cached --name-only -- <path> [<path> ...]
 git diff --cached --name-only
 
-# 3. Message to a file, then -F. NEVER `git commit -m` — in zsh a double-quoted -m
-#    string runs backticks and expands $1, silently.
-# PER-SITE filename, never one shared /tmp filename: all four keepers
-#    run at 21:00, and on 2026-09-23 the CF keeper overwrote that shared file between
-#    DCG's write and its commit, so DCG fc4b8b5d shipped CF's no-op message (#1718).
-cat > /tmp/keeper-commit-msg-cf.txt <<'MSG'
+# 3. Message on STDIN via `-F -` and a quoted heredoc. NEVER `git commit -m` — in zsh
+#    a double-quoted -m string runs backticks and expands $1, silently. And never a
+#    /tmp message FILE: a shared name was overwritten by the CF keeper between DCG's
+#    write and its commit (fc4b8b5d, #1718), and even a per-site name goes stale — a
+#    run that skips the `cat >` step commits the PREVIOUS run's message (3x on the
+#    site review, #1904; FVS f9438ed4 on 2026-11-27 carried the 11-26 message, #2037).
+#    Stdin has no file to go stale; `<<'MSG'` keeps backticks and $1 literal.
+git commit -F - -- <path> [<path> ...] <<'MSG'
 Sitekeeper: <action> for clinicfinder.co.za (YYYY-MM-DD)
 
 <why this change was made>
@@ -113,7 +115,6 @@ Sitekeeper: <action> for clinicfinder.co.za (YYYY-MM-DD)
 Files: <the exact paths staged above>
 Revert: git revert this commit
 MSG
-git commit -F /tmp/keeper-commit-msg-cf.txt -- <path> [<path> ...]
 # The `-- <paths>` is NOT optional (#1272). `git commit` with no pathspec commits the
 # whole INDEX, and this checkout has one index shared by every session in it. An
 # unpathspecced commit therefore records whatever a concurrent grind session happened
