@@ -6,91 +6,91 @@
    "ours": "Park Pharmacy",
    "register": "gp Park Pharmacy",
    "closed": "2010-02-28",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "mopani-pharmacy-mbombela|IjGrPx3HzuY",
    "ours": "Mopani pharmacy",
    "register": "mp Mopani Pharmacy/Clinic",
    "closed": "2017-03-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "siyathemba-clinic-balfour|kyXpqMXOY7m",
    "ours": "Siyathemba Clinic",
    "register": "mp Siyathemba CHC",
    "closed": "2024-03-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "dunstan-farrell-tb-hospital-kwazulu-natal|EeypR8Entei",
    "ours": "Dunstan Farrell TB Hospital",
    "register": "kz Dunstan Farrell TB Hospital",
    "closed": "2018-03-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "fosa-tb-hospital-newlands-west-kwazulu-natal|TYLOm19LuIu",
    "ours": "FOSA TB Hospital",
    "register": "kz FOSA TB Hospital",
    "closed": "2015-07-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "siloah-lutheran-mission-tb-hospital-e-l-c-dlomo-dlomo-farm-louwsburg-vryheid|OMbmOL1ROTB",
    "ours": "Siloah Lutheran Mission TB Hospital",
    "register": "kz Siloah Lutheran Mission Hospital",
    "closed": "2020-01-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "thembalesizwe-clinic-xamdeboo|iR2JljgeXnV",
    "ours": "Thembalesizwe Clinic",
    "register": "ec Thembalesizwe Clinic",
    "closed": "2017-03-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "phalaborwa-health-centre-phalaborwa|MPRAGPDDuzp",
    "ours": "Phalaborwa Health Centre",
    "register": "lp Phalaborwa CHC",
    "closed": "2010-12-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "ocean-view-clinic-cape-town|r1sO9zgdGom",
    "ours": "Ocean View Clinic",
    "register": "wc Ocean View Clinic",
    "closed": "2011-02-28",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "koster-gateway-clinic-koster|S3WjNgvZ4Xn",
    "ours": "Koster Gateway Clinic",
    "register": "nw Koster Gateway Clinic",
    "closed": "2016-10-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "kgatelopele-wellness-centre-mahikeng|RvZqyjDt9RW",
    "ours": "Kgatelopele Wellness Centre",
    "register": "nw NHN Kgatelopele Wellness Centre",
    "closed": "2017-03-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "barberton-tb-hospital-mpumalanga|j4KWCsTlmYQ",
    "ours": "Barberton TB Hospital",
    "register": "mp Barberton TB Hospital",
    "closed": "2023-03-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   },
   {
    "key": "bishop-lavis-community-health-centre-western-cape|HAlYfbXQcQI",
    "ours": "Bishop Lavis Community Health Centre",
    "register": "wc Bishop Lavis Clinic",
    "closed": "2015-01-31",
-   "verdict": "PENDING — needs a by-hand check"
+   "verdict": "REMOVED from the site 2026-12-20 on Garth's instruction (src/data/register-closed.ts)"
   }
  ]
 }

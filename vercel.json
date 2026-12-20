@@ -241,7 +241,7 @@
     },
     {
       "source": "/clinics/kwazulu-natal/siyathemba-clinic-balfour",
-      "destination": "/clinics/mpumalanga/siyathemba-clinic-balfour",
+      "destination": "/clinics/mpumalanga",
       "permanent": true
     },
     {
@@ -672,6 +672,201 @@
     {
       "source": "/clinics/eastern-cape/betesda-gesondheidhuis-orania",
       "destination": "/clinics/northern-cape/betesda-gesondheidhuis-orania",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/gauteng/park-pharmacy-gauteng",
+      "destination": "/clinics/gauteng",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/gauteng/park-pharmacy-gauteng",
+      "destination": "/xh/clinics/gauteng",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/gauteng/park-pharmacy-gauteng",
+      "destination": "/zu/clinics/gauteng",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/mpumalanga/mopani-pharmacy-mbombela",
+      "destination": "/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/mpumalanga/mopani-pharmacy-mbombela",
+      "destination": "/xh/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/mpumalanga/mopani-pharmacy-mbombela",
+      "destination": "/zu/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/mpumalanga/siyathemba-clinic-balfour",
+      "destination": "/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/mpumalanga/siyathemba-clinic-balfour",
+      "destination": "/xh/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/mpumalanga/siyathemba-clinic-balfour",
+      "destination": "/zu/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/kwazulu-natal/dunstan-farrell-tb-hospital-kwazulu-natal",
+      "destination": "/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/kwazulu-natal/dunstan-farrell-tb-hospital-kwazulu-natal",
+      "destination": "/xh/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/kwazulu-natal/dunstan-farrell-tb-hospital-kwazulu-natal",
+      "destination": "/zu/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/kwazulu-natal/fosa-tb-hospital-newlands-west-kwazulu-natal",
+      "destination": "/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/kwazulu-natal/fosa-tb-hospital-newlands-west-kwazulu-natal",
+      "destination": "/xh/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/kwazulu-natal/fosa-tb-hospital-newlands-west-kwazulu-natal",
+      "destination": "/zu/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/kwazulu-natal/siloah-lutheran-mission-tb-hospital-e-l-c-dlomo-dlomo-farm-louwsburg-vryheid",
+      "destination": "/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/kwazulu-natal/siloah-lutheran-mission-tb-hospital-e-l-c-dlomo-dlomo-farm-louwsburg-vryheid",
+      "destination": "/xh/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/kwazulu-natal/siloah-lutheran-mission-tb-hospital-e-l-c-dlomo-dlomo-farm-louwsburg-vryheid",
+      "destination": "/zu/clinics/kwazulu-natal",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/eastern-cape/thembalesizwe-clinic-xamdeboo",
+      "destination": "/clinics/eastern-cape",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/eastern-cape/thembalesizwe-clinic-xamdeboo",
+      "destination": "/xh/clinics/eastern-cape",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/eastern-cape/thembalesizwe-clinic-xamdeboo",
+      "destination": "/zu/clinics/eastern-cape",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/limpopo/phalaborwa-health-centre-phalaborwa",
+      "destination": "/clinics/limpopo",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/limpopo/phalaborwa-health-centre-phalaborwa",
+      "destination": "/xh/clinics/limpopo",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/limpopo/phalaborwa-health-centre-phalaborwa",
+      "destination": "/zu/clinics/limpopo",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/western-cape/ocean-view-clinic-cape-town",
+      "destination": "/clinics/western-cape",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/western-cape/ocean-view-clinic-cape-town",
+      "destination": "/xh/clinics/western-cape",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/western-cape/ocean-view-clinic-cape-town",
+      "destination": "/zu/clinics/western-cape",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/north-west/koster-gateway-clinic-koster",
+      "destination": "/clinics/north-west",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/north-west/koster-gateway-clinic-koster",
+      "destination": "/xh/clinics/north-west",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/north-west/koster-gateway-clinic-koster",
+      "destination": "/zu/clinics/north-west",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/north-west/kgatelopele-wellness-centre-mahikeng",
+      "destination": "/clinics/north-west",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/north-west/kgatelopele-wellness-centre-mahikeng",
+      "destination": "/xh/clinics/north-west",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/north-west/kgatelopele-wellness-centre-mahikeng",
+      "destination": "/zu/clinics/north-west",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/mpumalanga/barberton-tb-hospital-mpumalanga",
+      "destination": "/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/mpumalanga/barberton-tb-hospital-mpumalanga",
+      "destination": "/xh/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/mpumalanga/barberton-tb-hospital-mpumalanga",
+      "destination": "/zu/clinics/mpumalanga",
+      "permanent": true
+    },
+    {
+      "source": "/clinics/western-cape/bishop-lavis-community-health-centre-western-cape",
+      "destination": "/clinics/western-cape",
+      "permanent": true
+    },
+    {
+      "source": "/xh/clinics/western-cape/bishop-lavis-community-health-centre-western-cape",
+      "destination": "/xh/clinics/western-cape",
+      "permanent": true
+    },
+    {
+      "source": "/zu/clinics/western-cape/bishop-lavis-community-health-centre-western-cape",
+      "destination": "/zu/clinics/western-cape",
       "permanent": true
     }
   ],

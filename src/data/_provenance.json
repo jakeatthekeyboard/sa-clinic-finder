@@ -88,6 +88,9 @@
     },
     "govt-register.ts": {
       "*": "config"
+    },
+    "register-closed.ts": {
+      "*": "observed"
     }
   },
   "primary_sources": [

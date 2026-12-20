@@ -3,6 +3,7 @@ import { careRole } from './care-role';
 import { outsideSouthAfrica } from './outside-sa';
 import { fieldFill } from './facility-quality.mjs';
 import { duplicateOf } from './duplicate-record';
+import { closedPerRegister } from './register-closed';
 
 export interface Facility {
   facility_id: string;
@@ -47,7 +48,10 @@ export interface Facility {
  * record keeps its live URL, and `src/i18n/translated.ts`, so that URL keeps its
  * hreflang alternates in all three locales. Everything else wants `facilities`.
  */
-export const allFacilityRecords: Facility[] = facilitiesRaw as Facility[];
+export const allFacilityRecords: Facility[] = (facilitiesRaw as Facility[]).filter(
+  // Removed because the Department of Health register lists them as closed (register-closed.ts).
+  f => closedPerRegister(f.slug) === null
+);
 
 /**
  * The South African directory: every count, listing, search index and nearby
