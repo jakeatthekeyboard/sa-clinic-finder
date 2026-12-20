@@ -7,3 +7,6 @@ dist/
 # Python bytecode from the root conftest.py test guard (#1229)
 __pycache__/
 *.pyc
+
+# Government facility-register CSV cache (7.4 MB, re-downloaded monthly)
+data/capture/govt-register/cache/

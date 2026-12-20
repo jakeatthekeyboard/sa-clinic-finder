@@ -37,11 +37,40 @@ Quick non-destructive checks:
 
 If any fail, log the failure and stop. Do not attempt fixes — create a TODO item in the pipeline repo with `todo-claim-id.py --insert-file` (see "File it with the claim helper" below; never hand-pick an id).
 
-### 2. Province Editorial Intros (if < 9 provinces have intros)
+### 2. Data Freshness — government facility register (every run; acts monthly)
+
+ClinicFinder's facilities come from OpenStreetMap. The Department of Health's own facility
+list is a public CSV (7.4 MB, ~17,000 rows):
+`https://dd.dhmis.org/data-dictionary/nidsintegrated/api/orgunit-hierarchy/5.csv`.
+`tools/govt-register-check.py` downloads it when the last capture is 30+ days old, matches
+it to our facilities by name and location, and diffs it against last month's copy.
+
+1. Run `python3 tools/govt-register-check.py --json`. On most runs it re-reports the last
+   capture and you are done with this task: log `data_freshness: no new pull`.
+2. When it pulled (the capture date in `data/capture/govt-register/latest.json` is today):
+   - Run `python3 tools/govt-register-check.py --write-site-data` to refresh the page links
+     in `src/data/govt-register.json`, run `npx vitest run tests/govt-register.test.ts`,
+     then commit `src/data/govt-register.json`, `data/capture/govt-register/<today>.json`,
+     `data/capture/govt-register/latest.json` and
+     `data/capture/govt-register/register-latest.json.gz` (never the `cache/` folder).
+   - **Possible closures** (`new_closed`, and `delta.closed` entries with
+     `linked_to_our_page: true`): do NOT remove or edit any facility. The matching still pairs
+     different facilities with similar names. File ONE TODO listing each one (our name, slug,
+     register name, OU5uid, closing date, distance) for a by-hand verdict.
+   - **Added care facilities** (`delta.added_care`): do NOT create pages. Adding facilities is
+     Garth's decision. File ONE TODO with the count by province and type.
+   - **Changed linked records** (`delta.changed_linked`, e.g. a new phone number): do NOT copy
+     the value onto the page; our contact data is declared OpenStreetMap-sourced. List them in
+     the same TODO as the closures.
+   - Log `data_freshness` with the counts: matched_open, matched_closed (new), added_care,
+     closed, changed_linked.
+3. Exit code 1 means a NEW possible closure — that is the TODO above, not a failed run.
+
+### 3. Province Editorial Intros (if < 9 provinces have intros)
 
 Check `src/data/province-editorial.ts` for which provinces have editorial content. Write intros for provinces that lack them. Each intro: 2-3 paragraphs covering healthcare infrastructure, key hospitals, clinic density, and access challenges specific to that province. Use real data from facilities.json.
 
-### 3. Guide Articles (rotating)
+### 4. Guide Articles (rotating)
 
 Check `src/pages/guides/` for existing guides. Write new guides on topics relevant to SA public healthcare users:
 - How to find your nearest clinic
@@ -53,11 +82,11 @@ Check `src/pages/guides/` for existing guides. Write new guides on topics releva
 
 Only write 1 guide per run. Skip if all planned topics are covered.
 
-### 4. Service Page Depth
+### 5. Service Page Depth
 
 Check `src/pages/services/` pages for content quality. Add editorial depth where pages are thin — real facility counts by province, wait time expectations, what documents to bring, common questions.
 
-### 5. Internal Linking Audit
+### 6. Internal Linking Audit
 
 Check that province pages link to relevant guides, guides link back to province/service pages, and the search page is accessible from all key pages.
 

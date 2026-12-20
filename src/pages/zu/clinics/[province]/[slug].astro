@@ -34,6 +34,7 @@ import {
 } from '../../../../data/i18n/care-role.xh-zu';
 import { emergencyIsInferred } from '../../../../data/emergency-basis';
 import { renderablePhones, telephoneSchema } from '../../../../data/phone';
+import { govtRecord, GOVT_REGISTER_CHROME, GOVT_REGISTER_CSV_URL, GOVT_REGISTER_CSV_MB } from '../../../../data/govt-register';
 
 export function getStaticPaths() {
   return facilitiesTranslated('zu') ? facilityPaths() : [];
@@ -150,6 +151,8 @@ const osmId = idMatch ? idMatch[2] : facility.facility_id;
 const osmUrl = `https://www.openstreetmap.org/${osmType}/${osmId}`;
 const overpassUrl = `https://overpass-turbo.eu/?Q=${osmType}(${osmId})%3Bout%3B&R`;
 const hotosmUrl = 'https://data.humdata.org/dataset/hotosm_zaf_health_facilities';
+const govRecord = govtRecord(facility.facility_id);
+const GC = GOVT_REGISTER_CHROME.zu;
 
 const addressParts = [facility.address.street, facility.address.suburb, facility.address.city, facility.address.postal_code].filter(Boolean);
 const addressStr = addressParts.length > 0 ? addressParts.join(', ') : `${facility.province}${facility.district ? ', ' + facility.district : ''}`;
@@ -527,6 +530,12 @@ const jsonLd = {
           <strong style="min-width: 100px; color: var(--text-muted);">Irekhodi:</strong>
           <span><a href={osmUrl} target="_blank" rel="noopener">OSM {osmType} {osmId}</a></span>
         </div>
+        {govRecord && (
+          <div style="display: flex; gap: 8px;" data-govt-register={govRecord.uid}>
+            <strong style="min-width: 100px; color: var(--text-muted);">{GC.label}</strong>
+            <span>{GC.list} — {GC.record} OU5uid <code>{govRecord.uid}</code> (<a href={govRecord.recordUrl} target="_blank" rel="noopener">{GC.view}</a> · <a href={GOVT_REGISTER_CSV_URL} type="text/csv" rel="noopener">{GC.csv}</a> — {GC.warning}{GOVT_REGISTER_CSV_MB} MB). {GC.note}</span>
+          </div>
+        )}
         <div style="display: flex; gap: 8px;">
           <strong style="min-width: 100px; color: var(--text-muted);">Kugcine ukuqinisekiswa:</strong>
           <span>{facility.last_verified}</span>
