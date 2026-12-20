@@ -70,6 +70,16 @@ export interface FacilityEditorialStrings {
 }
 
 const FACILITY_OVERRIDES: Record<string, FacilityOverride> = {
+  // #2095 — owner correction 2026-12-20, verified against changesrehab.co.za. The OSM import
+  // tagged this private residential rehab with public-clinic defaults (emergency, ARV, TB,
+  // family planning, immunisation) and the generated paragraph called it walk-in care.
+  'changes-addiction-rehab-gauteng': {
+    context:
+      'Changes Addiction Rehab is a private, licensed residential addiction treatment centre at 216 Weltevreden Road, Northcliff, Johannesburg. It is not a public clinic and not an emergency department: there is no walk-in consultation, and it does not offer HIV testing, ARVs, TB treatment, family planning or vaccinations. Its services are addiction assessment, medically supervised detox and residential treatment, arranged through admissions on 081 444 7000. As a private facility, expect to pay or to use medical aid. If someone is in a medical emergency, including an overdose or dangerous withdrawal, call 10177 or 112, or go to the nearest hospital emergency unit — see the <a href="/guides/medical-emergency-guide">medical emergency guide</a>.',
+    facilityTips: [
+      'Admissions are arranged by phone or through the admissions page at changesrehab.co.za/contact/ — phone 081 444 7000 before travelling, as this is not a walk-in facility.',
+    ],
+  },
   'rethabile-community-health-centre-polokwane': {
     context:
       'Rethabile Community Health Centre is one of Polokwane\'s busiest primary care facilities, serving as a gateway to healthcare for communities across the Capricorn District in Limpopo. As a community health centre, it sits between a basic clinic and a district hospital — offering 24-hour emergency stabilisation, chronic medication management, child health services, family planning, HIV testing, and immunisation. The facility serves a catchment area that includes parts of Seshego, Mankweng, and surrounding informal settlements, where public transport to Polokwane\'s larger hospitals (Pietersburg Provincial Hospital, Mankweng Hospital) can take over an hour each way. Rethabile operates around the clock, making it one of the few 24-hour primary care options in the area outside of hospital emergency departments. The chronic medication queue is typically longest on Mondays and the first Monday of each month — patients collecting monthly packs should aim for mid-week visits to reduce waiting times. Limpopo\'s largely rural population depends heavily on public healthcare, and Rethabile\'s extended service offering (6 verified services including <a href="/services/emergency">24-hour emergency care</a>) makes it a critical facility for communities that would otherwise need to travel to a district hospital for after-hours care.',

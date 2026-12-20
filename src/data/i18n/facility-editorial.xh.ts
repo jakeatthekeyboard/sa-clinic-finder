@@ -2,6 +2,16 @@ import type { FacilityEditorialStrings } from '../facility-editorial';
 
 export const FACILITY_EDITORIAL_XH: FacilityEditorialStrings = {
   overrides: {
+    // #2095 — owner correction 2026-12-20, verified against changesrehab.co.za. The OSM import
+    // tagged this private residential rehab with public-clinic defaults (emergency, ARV, TB,
+    // family planning, immunisation) and the generated paragraph called it walk-in care.
+    'changes-addiction-rehab-gauteng': {
+      context:
+        'I-Changes Addiction Rehab liziko labucala, elinelayisensi, lokunyanga ukuxhomekeka kwiziyobisi apho izigulane zihlala khona, kwa-216 Weltevreden Road, eNorthcliff, eRhawutini. Ayiyiyo ikliniki kawonke-wonke kwaye ayiyiyo icandelo longxamiseko: akukho kungena ngqo ngaphandle kwedinga, kwaye ayiboneleli ngovavanyo lwe-HIV, ii-ARV, unyango lwe-TB, ucwangciso lwentsapho okanye ugonyo. Iinkonzo zayo luvavanyo lokuxhomekeka, ukucocwa komzimba kwiziyobisi (detox) phantsi kweliso likagqirha, kunye nonyango lokuhlala kwiziko, ezilungiselelwa ngokufowunela abangenisi kwa-081 444 7000. Njengeziko labucala, lindela ukuhlawula okanye ukusebenzisa i-medical aid. Ukuba umntu ukwimeko yongxamiseko lwezempilo, kubandakanya ukusela iziyobisi ngokugqithisileyo okanye ukurhoxa okuyingozi, tsalela ku-10177 okanye ku-112, okanye uye kwicandelo longxamiseko lwesibhedlele esikufutshane — bona <a href="/guides/medical-emergency-guide">isikhokelo songxamiseko lwezempilo</a>.',
+      facilityTips: [
+        'Ukungeniswa kulungiselelwa ngomnxeba okanye kwiphepha labangenisi kwa-changesrehab.co.za/contact/ — fowunela ku-081 444 7000 phambi kokuba uhambe, kuba eli ayiloziko ongena kulo ngqo.',
+      ],
+    },
     'rethabile-community-health-centre-polokwane': {
       context:
         'Rethabile Community Health Centre lelinye lamaziko oncedo lokuqala aphithizela kakhulu ePolokwane, lisebenza njengesango leenkonzo zempilo kuluntu olukuyo yonke iCapricorn District eLimpopo. Njengeziko lempilo loluntu, likhoyo phakathi kwekliniki eqhelekileyo nesibhedlele sesithili — linika ukuzinziswa kongxamiseko kwiiyure ezingama-24, ulawulo lwamayeza esifo esingapheliyo (chronic medication), iinkonzo zempilo yabantwana, ucwangciso lwentsapho, uvavanyo lwe-HIV, kunye nogonyo. Eli ziko likhonza ummandla oquka iinxalenye zaseSeshego, eMankweng, kunye neendawo zamatyotyombe ezingqongileyo, apho isithuthi sikawonke-wonke esiya kwizibhedlele ezinkulu zasePolokwane (Pietersburg Provincial Hospital, Mankweng Hospital) sinokuthatha ngaphezu kweyure ngohambo ngalunye. IRethabile isebenza imini nobusuku, into eyenza ibe lelinye lamaziko ambalwa oncedo lokuqala asebenza iiyure ezingama-24 kule ndawo ngaphandle kwamacandelo ongxamiseko asezibhedlele. Umgca wamayeza esifo esingapheliyo udla ngokuba mde kakhulu ngoMvulo nangoMvulo wokuqala wenyanga nganye — izigulane ezilanda iipakethi zenyanga zimele zizame ukutyelela phakathi kweveki ukunciphisa amaxesha okulinda. Abemi baseLimpopo abaninzi basemaphandleni baxhomekeke kakhulu kwiinkonzo zempilo zikarhulumente, kwaye iinkonzo ezandisiweyo zeRethabile (iinkonzo ezi-6 eziqinisekisiweyo kubandakanya <a href="/services/emergency">unyango longxamiseko lweeyure ezingama-24</a>) zenza libe liziko elibalulekileyo kuluntu ebeluya kufuneka luhambe luye kwisibhedlele sesithili ukufumana unyango emva kwamaxesha omsebenzi.',

@@ -4,7 +4,7 @@
  "captured_at": "2026-08-28T07:41:13.928944+00:00",
  "counts": {
   "osm_confirmed": 271,
-  "unevidenced": 227,
+  "unevidenced": 226,
   "unresolvable": 0,
   "excluded_not_care": 2
  },
@@ -306,7 +306,6 @@
   "cape-eye-hospital-bellville",
   "carstenhof-clinic-gauteng",
   "ceres-hospital-ceres-witzenberg-boland",
-  "changes-addiction-rehab-gauteng",
   "charles-james-hospital-ezimbokodweni",
   "chief-albert-luthuli-memorial-clinic-wesselsbron",
   "cintocare-pretoria",

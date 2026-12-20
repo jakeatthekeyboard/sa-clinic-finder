@@ -31,6 +31,16 @@ interface FacilityOverride {
 }
 
 const FACILITY_OVERRIDES_ZU: Record<string, FacilityOverride> = {
+  // #2095 — owner correction 2026-12-20, verified against changesrehab.co.za. The OSM import
+  // tagged this private residential rehab with public-clinic defaults (emergency, ARV, TB,
+  // family planning, immunisation) and the generated paragraph called it walk-in care.
+  'changes-addiction-rehab-gauteng': {
+    context:
+      'I-Changes Addiction Rehab yisikhungo esizimele, esinelayisensi, sokwelapha ukulutheka lapho iziguli zihlala khona, ku-216 Weltevreden Road, eNorthcliff, eGoli. Akuwona umtholampilo kahulumeni futhi akuwona umnyango weziphuthumayo: awukwazi ukungena nje ngaphandle kokuhlela, futhi asinikezi ukuhlolwa kwe-HIV, ama-ARV, ukwelashwa kwe-TB, ukuhlela umndeni noma ukugoma. Izinsizakalo zaso ukuhlolwa kokulutheka, ukukhipha izidakamizwa emzimbeni (detox) kugadwe ngudokotela, nokwelashwa uhlala esikhungweni, okuhlelwa ngokushayela abamukeli ku-081 444 7000. Njengesikhungo esizimele, lindela ukukhokha noma ukusebenzisa umshwalense wezempilo. Uma umuntu esesimweni esiphuthumayo sezempilo, okuhlanganisa ukudlula ngezidakamizwa noma ukuyeka okuyingozi, shayela u-10177 noma u-112, noma uye emnyangweni weziphuthumayo wesibhedlela esiseduze — bheka <a href="/guides/medical-emergency-guide">umhlahlandlela wezimo eziphuthumayo zezempilo</a>.',
+    facilityTips: [
+      'Ukwamukelwa kuhlelwa ngocingo noma ekhasini labamukeli ku-changesrehab.co.za/contact/ — shayela ku-081 444 7000 ngaphambi kokuhamba, ngoba lesi akusona isikhungo ongena kuso nje.',
+    ],
+  },
   'rethabile-community-health-centre-polokwane': {
     context:
       'IRethabile Community Health Centre ingesinye sezikhungo zokunakekelwa okuyisisekelo ezimatasa kakhulu ePolokwane, isebenza njengesango lokunakekelwa kwezempilo emiphakathini yayo yonke iCapricorn District eLimpopo. Njengesikhungo sezempilo somphakathi, simi phakathi komtholampilo oyisisekelo nesibhedlela sesifunda — sinikeza ukuzinzisa iziguli eziphuthumayo amahora angu-24, ukuphathwa kwemithi yesifo esingamahlalakhona, izinsizakalo zezempilo yezingane, ukuhlela umndeni, ukuhlolwa kwe-HIV, nokugonywa. Isikhungo sisiza indawo efaka izingxenye zaseSeshego, eMankweng, nemijondolo ezungezile, lapho izithuthi zomphakathi eziya ezibhedlela ezinkulu zasePolokwane (Pietersburg Provincial Hospital, Mankweng Hospital) zingathatha ngaphezu kwehora ohambweni ngalunye. IRethabile isebenza usuku lonke nobusuku, okwenza ibe ngenye yezindawo ezimbalwa zokunakekelwa okuyisisekelo zamahora angu-24 kule ndawo ngaphandle kweminyango yeziphuthumayo yezibhedlela. Umugqa wemithi yesifo esingamahlalakhona uvame ukuba mude kakhulu ngoMsombuluko nangoMsombuluko wokuqala wenyanga ngayinye — iziguli ezilanda amaphakethe enyanga kufanele zizame ukuvakasha phakathi nesonto ukunciphisa isikhathi sokulinda. Abantu abaningi baseLimpopo bahlala emakhaya futhi bathembele kakhulu ekunakekelweni kwezempilo komphakathi, futhi izinsizakalo ezelulekiwe zeRethabile (izinsizakalo eziqinisekisiwe ezingu-6 kufaka <a href="/services/emergency">ukunakekelwa okuphuthumayo kwamahora angu-24</a>) zenza sibe yisikhungo esibalulekile emiphakathini okumele ngabe ihamba iye esibhedlela sesifunda ukuze ithole ukunakekelwa ngemva kwamahora omsebenzi.',

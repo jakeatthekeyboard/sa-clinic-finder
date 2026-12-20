@@ -6493,42 +6493,42 @@
     "district": "City of Johannesburg Metropolitan",
     "sub_district": "",
     "address": {
-      "street": "Weltevreden Road",
-      "suburb": "",
-      "city": "",
-      "postal_code": "2195"
+      "street": "216 Weltevreden Road",
+      "suburb": "Northcliff",
+      "city": "Johannesburg",
+      "postal_code": "2115"
     },
     "coordinates": {
       "lat": -26.136703,
       "lng": 27.9636449
     },
     "contact": {
-      "phone": "+27 827473422",
-      "email": "Change@ChangesRehab.co.za",
-      "website": "http://ChangesRehab.co.za"
+      "phone": "+27 81 444 7000",
+      "email": "",
+      "website": "https://changesrehab.co.za/contact/"
     },
     "operating_hours": {
-      "raw": "24/7",
-      "is_24_hour": true
+      "raw": "",
+      "is_24_hour": false
     },
     "services": {
-      "arv_treatment": true,
-      "tb_treatment": true,
+      "arv_treatment": false,
+      "tb_treatment": false,
       "maternity_antenatal": false,
       "chronic_medication": false,
-      "emergency_24h": true,
+      "emergency_24h": false,
       "dental": false,
       "mental_health": false,
       "child_health": false,
-      "family_planning": true,
-      "immunisation": true,
-      "hiv_testing": true
+      "family_planning": false,
+      "immunisation": false,
+      "hiv_testing": false
     },
-    "operator": "",
-    "operator_type": "public",
+    "operator": "Changes Addiction Rehab",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
-    "last_verified": "2026-04-14",
+    "last_verified": "2026-12-20",
     "slug": "changes-addiction-rehab-gauteng",
     "url_path": "/clinics/gauteng/changes-addiction-rehab-gauteng"
   },
