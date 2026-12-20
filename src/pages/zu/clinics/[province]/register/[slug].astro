@@ -1,0 +1,13 @@
+---
+// Rendered on request, then cached by Vercel's CDN: ~14,000 facilities x 3 locales are
+// too many static files for the hosting plan (see src/data/register-facilities.ts).
+export const prerender = false;
+import RegisterFacilityPage from '../../../../../components/RegisterFacilityPage.astro';
+import { registerFacility } from '../../../../../data/register-facilities';
+
+const { province = '', slug = '' } = Astro.params;
+if (!registerFacility(province, slug)) {
+  return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain' } });
+}
+---
+<RegisterFacilityPage lang="zu" />

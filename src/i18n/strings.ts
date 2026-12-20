@@ -62,7 +62,7 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     switcherLabel: 'Language',
     footerTagline: "Clinic Finder SA — Free directory of South Africa's public health facilities.",
     footerSource:
-      'Data sourced from OpenStreetMap and HOTOSM. Last updated April 2026. Not an official government site.',
+      'Data sourced from OpenStreetMap, HOTOSM and the National Department of Health facility list. Last updated December 2026. Not an official government site.',
     footerNotAdvice:
       'This is a directory, not medical advice. Services, stock and operating hours vary by facility and by day — please phone ahead to confirm before travelling, and speak to a healthcare professional about treatment.',
     footerCorrections: 'If information is incorrect,',
@@ -95,7 +95,7 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     footerTagline:
       'Clinic Finder SA — Uluhlu lwasimahla lwamaziko empilo karhulumente aseMzantsi Afrika.',
     footerSource:
-      'Idatha ithathwe kwa-OpenStreetMap nakwa-HOTOSM. Ihlaziywe okokugqibela ngo-Aprili 2026. Ayilophepha likarhulumente elisemthethweni.',
+      'Idatha ithathwe kwa-OpenStreetMap, kwa-HOTOSM nakuluhlu lwamaziko lweSebe leSizwe lezeMpilo. Ihlaziywe okokugqibela ngoDisemba 2026. Ayilophepha likarhulumente elisemthethweni.',
     footerNotAdvice:
       'Olu luluhlu lwamaziko, asilocebiso lezonyango. Iinkonzo, imithi ekhoyo namaxesha okuvula ziyahluka kwiziko ngeziko nangosuku ngosuku — nceda ufowune kuqala uqinisekise phambi kokuba uhambe, uze uthethe nomsebenzi wezempilo malunga nonyango.',
     footerCorrections: 'Ukuba inkcazelo ayichanekanga,',
@@ -134,7 +134,7 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     footerTagline:
       'Clinic Finder SA — Uhlu lwamahhala lwezikhungo zezempilo zomphakathi zaseNingizimu Afrika.',
     footerSource:
-      'Imininingwane ithathwe ku-OpenStreetMap naku-HOTOSM. Igcine ukubuyekezwa ngo-April 2026. Leli akulona iwebhusayithi esemthethweni kahulumeni.',
+      'Imininingwane ithathwe ku-OpenStreetMap, ku-HOTOSM nasohlwini lwezikhungo loMnyango wezeMpilo kaZwelonke. Igcine ukubuyekezwa ngo-December 2026. Leli akulona iwebhusayithi esemthethweni kahulumeni.',
     footerNotAdvice:
       'Lolu uhlu lwezikhungo, akusiyo iseluleko sezokwelapha. Izinsizakalo, isitoko semithi namahora okusebenza kuyehluka ngokwesikhungo nangosuku — sicela ushayele ucingo kuqala uqinisekise ngaphambi kokuhamba, futhi ukhulume nesisebenzi sezempilo mayelana nokwelashwa.',
     footerCorrections: 'Uma imininingwane ingalungile,',

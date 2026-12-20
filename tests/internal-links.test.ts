@@ -3,6 +3,7 @@ import { execSync } from 'child_process';
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 import * as cheerio from 'cheerio';
+import { ON_DEMAND_PATHS } from './on-demand-paths';
 
 const DIST = join(__dirname, '..', 'dist');
 
@@ -62,6 +63,7 @@ describe('Internal link integrity (dist scan)', () => {
 
         if (resolved === '/') return;
         if (assetExtensions.some(ext => resolved.endsWith(ext))) return;
+        if (ON_DEMAND_PATHS.has(resolved)) return;
 
         const targetHtml = join(DIST, resolved, 'index.html');
         const targetDirect = join(DIST, resolved);

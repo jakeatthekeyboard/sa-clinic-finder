@@ -1,0 +1,14 @@
+---
+import RegisterAreaPage from '../../../../../../components/RegisterAreaPage.astro';
+import { provinceSlug } from '../../../../../../data/helpers';
+import { registerAreaPages } from '../../../../../../data/register-facilities';
+
+export function getStaticPaths() {
+  return registerAreaPages().map((a) => ({
+    params: { province: provinceSlug(a.province), area: a.slug },
+    props: { area: a },
+  }));
+}
+const { area } = Astro.props;
+---
+<RegisterAreaPage lang="zu" area={area} />

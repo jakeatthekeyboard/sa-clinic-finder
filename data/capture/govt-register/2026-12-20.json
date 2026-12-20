@@ -178,7 +178,13 @@
  ],
  "unmatched": 567,
  "phone_enrichable": 162,
- "delta": null,
+ "delta": {
+  "added_total": 0,
+  "added_care": [],
+  "added_other_by_type": {},
+  "closed": [],
+  "changed_linked": []
+ },
  "matches": {
   "zaf_node_296498986": {
    "uid": "T2lLWyZgpd9",

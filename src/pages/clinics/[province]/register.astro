@@ -1,0 +1,10 @@
+---
+import RegisterListPage from '../../../components/RegisterListPage.astro';
+import { PROVINCES, provinceSlug } from '../../../data/helpers';
+
+export function getStaticPaths() {
+  return PROVINCES.map((p) => ({ params: { province: provinceSlug(p) }, props: { provinceName: p } }));
+}
+const { provinceName } = Astro.props;
+---
+<RegisterListPage lang="en" provinceName={provinceName} />

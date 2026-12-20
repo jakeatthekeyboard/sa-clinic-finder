@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { facilities, providesService, PROVINCES, SERVICE_MAP, provinceSlug, typeLabel } from '../../data/helpers';
+import { registerByProvince, REGISTER_CHROME } from '../../data/register-facilities';
 import { PROVINCE_EDITORIAL } from '../../data/province-editorial';
 
 export function getStaticPaths() {
@@ -11,6 +12,8 @@ export function getStaticPaths() {
 }
 
 const { provinceName } = Astro.props;
+const registerCount = registerByProvince(provinceName).length;
+const RC = REGISTER_CHROME.en;
 const provFacilities = facilities
   .filter(f => f.province === provinceName)
   .sort((a, b) => a.name.localeCompare(b.name));
@@ -95,6 +98,12 @@ const howToLd = {
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Public Clinics in {provinceName}</h1>
     <p style="color: var(--text-muted); margin-bottom: 24px;">{provFacilities.length} government health facilities</p>
+
+    {registerCount > 0 && (
+      <p style="margin-bottom: 24px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg);" data-register-link>
+        <a href={`/clinics/${provinceSlug(provinceName)}/register`}><strong>{RC.provinceLink}</strong></a> — {registerCount} {RC.provinceLinkNote}
+      </p>
+    )}
 
     {editorial && (
       <section style="margin-bottom: 32px; line-height: 1.7;">

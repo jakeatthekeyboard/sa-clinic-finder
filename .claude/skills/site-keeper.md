@@ -49,16 +49,21 @@ it to our facilities by name and location, and diffs it against last month's cop
    capture and you are done with this task: log `data_freshness: no new pull`.
 2. When it pulled (the capture date in `data/capture/govt-register/latest.json` is today):
    - Run `python3 tools/govt-register-check.py --write-site-data` to refresh the page links
-     in `src/data/govt-register.json`, run `npx vitest run tests/govt-register.test.ts`,
-     then commit `src/data/govt-register.json`, `data/capture/govt-register/<today>.json`,
+     in `src/data/govt-register.json` AND the government-only facility pages in
+     `src/data/register-facilities.json` (served on request at
+     `/clinics/<province>/register/<slug>`), run `npx vitest run`,
+     then commit `src/data/govt-register.json`, `src/data/register-facilities.json`,
+     `data/capture/govt-register/<today>.json`,
      `data/capture/govt-register/latest.json` and
      `data/capture/govt-register/register-latest.json.gz` (never the `cache/` folder).
-   - **Possible closures** (`new_closed`, and `delta.closed` entries with
-     `linked_to_our_page: true`): do NOT remove or edit any facility. The matching still pairs
+   - **Possible closures of our OpenStreetMap pages** (`new_closed`, and `delta.closed`
+     entries with `linked_to_our_page: true`): do NOT remove or edit any facility. The matching still pairs
      different facilities with similar names. File ONE TODO listing each one (our name, slug,
      register name, OU5uid, closing date, distance) for a by-hand verdict.
-   - **Added care facilities** (`delta.added_care`): do NOT create pages. Adding facilities is
-     Garth's decision. File ONE TODO with the count by province and type.
+   - **Added / closed register facilities**: handled by the data refresh above. A new open
+     register facility gets a `/register/` page automatically, and one the register closes
+     drops out of `register-facilities.json` (its page then returns 404). Garth decided on
+     2026-12-20 to publish every open register facility. Log the counts only.
    - **Changed linked records** (`delta.changed_linked`, e.g. a new phone number): do NOT copy
      the value onto the page; our contact data is declared OpenStreetMap-sourced. List them in
      the same TODO as the closures.

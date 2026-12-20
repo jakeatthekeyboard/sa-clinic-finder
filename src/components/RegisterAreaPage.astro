@@ -1,0 +1,43 @@
+---
+/**
+ * One municipality's Department of Health register facilities (one page of at most
+ * AREA_PAGE_SIZE). Static; each entry links to its on-request facility page.
+ */
+import Base from '../layouts/Base.astro';
+import { provinceSlug } from '../data/helpers';
+import {
+  registerPath, registerAreasIn, registerAreaPath, REGISTER_CHROME, INDEXABLE, type RegisterAreaPage,
+} from '../data/register-facilities';
+import { localeHrefFor } from '../i18n/links';
+
+interface Props { lang: 'en' | 'xh' | 'zu'; area: RegisterAreaPage; }
+const { lang, area } = Astro.props;
+const C = REGISTER_CHROME[lang];
+const L = localeHrefFor(lang);
+const provPath = `/clinics/${provinceSlug(area.province)}`;
+const name = area.municipality || area.district;
+const siblings = registerAreasIn(area.province)
+  .filter((a) => a.municipality === area.municipality && a.district === area.district);
+const heading = `${name}, ${area.province}${area.pages > 1 ? ` — ${C.page} ${area.page}/${area.pages}` : ''}`;
+---
+<Base title={`${heading} — ${C.listCrumb} | Clinic Finder`} description={C.listIntro} noindex={!INDEXABLE}>
+  <div class="container" style="max-width: 900px; margin: 0 auto; padding: 24px 16px;">
+    <nav style="font-size: 0.85rem; margin-bottom: 16px; color: var(--text-muted);">
+      <a href={L('/')}>{C.home}</a> › <a href={L('/clinics')}>{C.provinces}</a> ›
+      <a href={L(provPath)}>{area.province}</a> › <a href={L(`${provPath}/register`)}>{C.listCrumb}</a> › {name}
+    </nav>
+    <h1 style="font-size: 1.6rem; margin-bottom: 10px;">{heading}</h1>
+    <p style="line-height: 1.6; margin-bottom: 8px;">{C.listIntro}</p>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">{C.district}: {area.district}</p>
+    <ul style="line-height: 1.8; columns: 2; column-gap: 24px; margin-bottom: 24px;">
+      {area.items.map((f) => <li><a href={L(registerPath(f))}>{f.name}</a> <span style="color: var(--text-muted); font-size: 0.85rem;">· {f.type}</span></li>)}
+    </ul>
+    {area.pages > 1 && (
+      <nav style="display: flex; gap: 12px; flex-wrap: wrap;">
+        {siblings.map((s) => s.page === area.page
+          ? <strong>{C.page} {s.page}</strong>
+          : <a href={L(registerAreaPath(s))}>{C.page} {s.page}</a>)}
+      </nav>
+    )}
+  </div>
+</Base>

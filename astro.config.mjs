@@ -26,6 +26,23 @@ const withheldPaths = new Set(
   })
 );
 
+// Department of Health register facilities (src/data/register-facilities.ts). Their
+// pages render on request, so the sitemap integration never sees them in the build;
+// they are declared here as custom pages. Garth asked on 2026-12-20 for Google to find
+// them, which overrides the "do not outrun indexing" rule for this set. English facility
+// pages plus the 9 English province lists; the xh/zu versions are reached through
+// hreflang and the language switcher, as for the existing facility pages.
+const registerData = JSON.parse(
+  readFileSync(new URL('./src/data/register-facilities.json', import.meta.url), 'utf-8')
+);
+const provinceSlugOf = (p) => p.toLowerCase().replace(/\s+/g, '-');
+const registerPaths = new Set(
+  registerData.facilities.map((f) => `/clinics/${provinceSlugOf(f.province)}/register/${f.slug}`)
+);
+// The province lists and municipality pages are static, so the build sees them; this
+// admits the English ones.
+const registerListPattern = /^\/clinics\/[^/]+\/register(\/area\/[^/]+)?$/;
+
 const structuralPrefixes = ['/clinics/', '/services/', '/guides/'];
 function isStructural(path) {
   // /how-this-site-is-made is nominated deliberately (#844): it is the AI-transparency and
@@ -101,8 +118,10 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     sitemap({
+      customPages: [...registerPaths].map((p) => `https://clinicfinder.co.za${p}`),
       filter: (page) => {
         const path = page.replace('https://clinicfinder.co.za', '') || '/';
+        if (registerPaths.has(path) || registerListPattern.test(path)) return true;
         if (withheldPaths.has(path)) return false;
         return isSubmittable(path);
       },
@@ -111,5 +130,10 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
+    // The register facility routes render on request (src/data/register-facilities.ts),
+    // which makes Astro emit a server build. Keep the static pages in dist/ itself,
+    // where the tests, the pre-push hook and tools/numeric-parity-check.py read them.
+    client: './',
+    server: './_server',
   },
 });

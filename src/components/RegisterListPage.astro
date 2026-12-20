@@ -1,0 +1,46 @@
+---
+/**
+ * Department of Health register facilities in one province that have no page in our
+ * main directory: districts, then a link per municipality to its static area page.
+ * Static (9 provinces x 3 locales).
+ */
+import Base from '../layouts/Base.astro';
+import { provinceSlug } from '../data/helpers';
+import { registerByProvince, registerAreasIn, registerAreaPath, REGISTER_CHROME, INDEXABLE } from '../data/register-facilities';
+import { localeHrefFor } from '../i18n/links';
+
+interface Props { lang: 'en' | 'xh' | 'zu'; provinceName: string; }
+const { lang, provinceName } = Astro.props;
+const C = REGISTER_CHROME[lang];
+const L = localeHrefFor(lang);
+const total = registerByProvince(provinceName).length;
+const firstPages = registerAreasIn(provinceName).filter((a) => a.page === 1);
+const byDistrict = new Map<string, typeof firstPages>();
+for (const a of firstPages) {
+  if (!byDistrict.has(a.district)) byDistrict.set(a.district, []);
+  byDistrict.get(a.district)!.push(a);
+}
+const countIn = (a: (typeof firstPages)[number]) =>
+  registerAreasIn(provinceName).filter((x) => x.municipality === a.municipality && x.district === a.district)
+    .reduce((n, x) => n + x.items.length, 0);
+const provPath = `/clinics/${provinceSlug(provinceName)}`;
+---
+<Base title={`${C.listTitle(provinceName)} | Clinic Finder`} description={C.listIntro} noindex={!INDEXABLE}>
+  <div class="container" style="max-width: 900px; margin: 0 auto; padding: 24px 16px;">
+    <nav style="font-size: 0.85rem; margin-bottom: 16px; color: var(--text-muted);">
+      <a href={L('/')}>{C.home}</a> › <a href={L('/clinics')}>{C.provinces}</a> ›
+      <a href={L(provPath)}>{provinceName}</a> › {C.listCrumb}
+    </nav>
+    <h1 style="font-size: 1.7rem; margin-bottom: 10px;">{C.listTitle(provinceName)}</h1>
+    <p style="line-height: 1.6; margin-bottom: 8px;">{C.listIntro}</p>
+    <p style="color: var(--text-muted); margin-bottom: 24px;" data-register-count={total}>{total} {C.listCount}</p>
+    {[...byDistrict.entries()].map(([district, areas]) => (
+      <section style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.15rem; margin-bottom: 8px;">{C.district}: {district}</h2>
+        <ul style="line-height: 1.8; columns: 2; column-gap: 24px;">
+          {areas.map((a) => <li><a href={L(registerAreaPath(a))}>{a.municipality || a.district}</a> <span style="color: var(--text-muted);">({countIn(a)})</span></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

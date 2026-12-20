@@ -209,6 +209,10 @@ export function hasTranslation(basePath: string, locale: Locale): boolean {
 
   if (FACILITY_PATHS.has(basePath)) return cov.facilities;
 
+  // Department of Health register listings and facility pages (register-facilities.ts):
+  // one shared component renders all three locales, so every one is translated.
+  if (/^\/clinics\/[^/]+\/register(\/area)?(\/[^/]+)?$/.test(basePath)) return true;
+
   const provinceMatch = basePath.match(/^\/clinics\/([^/]+)$/);
   if (provinceMatch) {
     return cov.provinces.some((p) => provinceSlug(p) === provinceMatch[1]);

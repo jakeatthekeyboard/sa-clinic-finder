@@ -35,15 +35,19 @@ export interface GovtRecord {
 
 const MATCHES = data.matches as Record<string, { uid: string; name: string }>;
 
+/** The dd.dhmis.org API URL for one register record, by its OU5uid. */
+export function registerRecordUrl(uid: string): string {
+  return `https://dd.dhmis.org/data-dictionary/nidsintegrated/api/organisationUnits/${uid}.json` +
+    `?fields=${encodeURIComponent(RECORD_FIELDS)}`;
+}
+
 export function govtRecord(facilityId: string): GovtRecord | null {
   const m = MATCHES[facilityId];
   if (!m) return null;
   return {
     uid: m.uid,
     name: m.name,
-    recordUrl:
-      `https://dd.dhmis.org/data-dictionary/nidsintegrated/api/organisationUnits/${m.uid}.json` +
-      `?fields=${encodeURIComponent(RECORD_FIELDS)}`,
+    recordUrl: registerRecordUrl(m.uid),
   };
 }
 

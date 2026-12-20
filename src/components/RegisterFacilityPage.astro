@@ -1,0 +1,91 @@
+---
+/**
+ * One Department of Health register facility, in any locale. Rendered on request by
+ * the three `/clinics/[province]/register/[slug]` routes (see register-facilities.ts).
+ */
+import Base from '../layouts/Base.astro';
+import { provinceSlug, mapsUrl } from '../data/helpers';
+import {
+  registerFacility, registerPhone, nearbyFor, ownershipLabel, registerAreaOf, registerAreaPath, REGISTER_CHROME,
+  REGISTER_CAPTURED_AT, INDEXABLE, CACHE_CONTROL, type RegisterFacility,
+} from '../data/register-facilities';
+import {
+  registerRecordUrl, GOVT_REGISTER_CHROME, GOVT_REGISTER_CSV_URL, GOVT_REGISTER_CSV_MB,
+} from '../data/govt-register';
+import { localeHrefFor } from '../i18n/links';
+
+interface Props { lang: 'en' | 'xh' | 'zu'; }
+const { lang } = Astro.props;
+const { province = '', slug = '' } = Astro.params;
+const f = registerFacility(province, slug) as RegisterFacility;
+const C = REGISTER_CHROME[lang];
+const G = GOVT_REGISTER_CHROME[lang];
+const L = localeHrefFor(lang);
+const provPath = `/clinics/${provinceSlug(f.province)}`;
+const listPath = `${provPath}/register`;
+const area = registerAreaOf(f);
+const phone = registerPhone(f.phone);
+const nearby = nearbyFor(f);
+const hasCoords = f.lat !== null && f.lng !== null;
+const title = `${f.name} — ${f.type}, ${f.municipality || f.district}, ${f.province} | Clinic Finder`;
+const description = `${f.name} (${f.type}) in ${f.municipality || f.district}, ${f.province}. ` +
+  `${f.address ? f.address + '. ' : ''}${phone ? 'Phone ' + phone.display + '. ' : ''}` +
+  `From the Department of Health facility list.`;
+const rows: [string, string][] = [
+  [C.type, f.type],
+  [C.ownership, ownershipLabel(f.ownership, lang)],
+  [C.district, f.district],
+  [C.municipality, f.municipality],
+  ...(f.opened ? [[C.opened, f.opened] as [string, string]] : []),
+];
+Astro.response.headers.set('Cache-Control', CACHE_CONTROL);
+---
+<Base title={title} description={description} noindex={!INDEXABLE}>
+  <div class="container" style="max-width: 820px; margin: 0 auto; padding: 24px 16px;">
+    <nav style="font-size: 0.85rem; margin-bottom: 16px; color: var(--text-muted);">
+      <a href={L('/')}>{C.home}</a> › <a href={L('/clinics')}>{C.provinces}</a> ›
+      <a href={L(provPath)}>{f.province}</a> › <a href={L(listPath)}>{C.listCrumb}</a>
+    </nav>
+
+    <h1 style="font-size: 1.8rem; margin-bottom: 8px;">{f.name}</h1>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">{f.type} · {f.municipality || f.district}, {f.province}</p>
+
+    <section style="border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 24px; background: var(--card-bg);" data-register-notice>
+      <strong>{C.noticeTitle}</strong>
+      <p style="margin-top: 6px; line-height: 1.6;">{C.notice}</p>
+    </section>
+
+    <section style="display: grid; gap: 10px; margin-bottom: 24px; font-size: 0.95rem;">
+      <div><strong>{C.address}:</strong> {f.address || C.noAddress}</div>
+      <div><strong>{C.phone}:</strong> {phone ? <a href={`tel:${phone.tel}`}>{phone.display}</a> : C.noPhone}</div>
+      {rows.map(([k, v]) => v && <div><strong>{k}:</strong> {v}</div>)}
+      {hasCoords && (
+        <div><a href={mapsUrl(f.lat as number, f.lng as number, f.name)} target="_blank" rel="noopener">{C.directions}</a></div>
+      )}
+    </section>
+
+    {nearby.length > 0 && (
+      <section style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.2rem; margin-bottom: 10px;">{C.nearby}</h2>
+        <ul style="line-height: 1.9;">
+          {nearby.map((n) => <li><a href={L(n.href)}>{n.name}</a> — {n.km.toFixed(1)} {C.km}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {area && <p style="margin-bottom: 24px;"><a href={L(registerAreaPath(area))}>{area.municipality || area.district} — {C.listCrumb}</a></p>}
+
+    <section style="background: var(--bg-alt); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
+      <h2 style="font-size: 1.1rem; margin-bottom: 12px;">{C.sourceTitle}</h2>
+      <div style="display: grid; gap: 8px; font-size: 0.9rem;" data-govt-register={f.uid}>
+        <div>
+          <strong>{G.label}</strong> {G.list} — {G.record} OU5uid <code>{f.uid}</code>
+          (<a href={registerRecordUrl(f.uid)} target="_blank" rel="noopener">{G.view}</a> ·
+          <a href={GOVT_REGISTER_CSV_URL} type="text/csv" rel="noopener">{G.csv}</a> — {G.warning}{GOVT_REGISTER_CSV_MB} MB)
+        </div>
+        {f.lastupdated && <div><strong>{C.recordUpdated}:</strong> {f.lastupdated}</div>}
+        <div><strong>{C.listUpdated}:</strong> {REGISTER_CAPTURED_AT}</div>
+      </div>
+    </section>
+  </div>
+</Base>

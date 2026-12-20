@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { execSync } from 'child_process';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
+import { ON_DEMAND_PATHS } from './on-demand-paths';
 
 const DIST = join(__dirname, '../dist');
 
@@ -32,6 +33,7 @@ describe('Sitemap coverage', () => {
       xml.matchAll(/<loc>https:\/\/clinicfinder\.co\.za(\/[^<]*)?<\/loc>/g)
     ).map(m => (m[1] ? decodeURIComponent(m[1]).replace(/\/$/, '') : '') || '/');
     const missing = sitemapPaths.filter(p => {
+      if (ON_DEMAND_PATHS.has(p)) return false;
       const htmlPath = join(DIST, p === '/' ? 'index.html' : `${p}/index.html`);
       return !existsSync(htmlPath);
     });

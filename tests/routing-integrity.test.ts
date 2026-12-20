@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 import * as cheerio from 'cheerio';
+import { ON_DEMAND_PATHS } from './on-demand-paths';
 
 const DIST = join(__dirname, '..', 'dist');
 
@@ -51,6 +52,7 @@ describe('Internal link integrity — no broken internal links', () => {
         if (!href) return;
         const clean = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
         if (clean.startsWith('/_')) return;
+        if (ON_DEMAND_PATHS.has(clean)) return;
         if (!builtPaths.has(clean)) {
           broken.push(`${pagePath} → ${href}`);
         }
