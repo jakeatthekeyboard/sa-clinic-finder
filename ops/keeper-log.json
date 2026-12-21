@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-20T10:55:00+02:00",
+  "lastRun": "2026-12-21T21:05:00+02:00",
   "editorialLastRun": "2026-09-16T21:15:00+02:00",
   "guidesWritten": [
     "find-nearest-clinic"
@@ -1075,6 +1075,30 @@
     },
     {
       "timestamp": "2026-12-20T10:55:00+02:00",
+      "task": "editorial",
+      "result": "skip",
+      "details": "All 9 province intros and all 6 planned guide topics exist; CF is Settle autopilot, content grinding out of scope."
+    },
+    {
+      "timestamp": "2026-12-21T21:05:00+02:00",
+      "task": "health-check",
+      "result": "pass",
+      "details": "Homepage, sitemap-index.xml, robots.txt 200; sitemap-0.xml 17527 URLs; 3 random facility pages (/clinics/north-west/register/segwaelane-clinic-zgqfom7thbq, /clinics/kwazulu-natal/register/mpungamhlophe-clinic-mzb26vblhsy, /clinics/kwazulu-natal/register/gwala-clinic-ojk8klwxdx2) 200; /clinics/limpopo 200; /xh/guides/chronic-medication-management 200."
+    },
+    {
+      "timestamp": "2026-12-21T21:05:00+02:00",
+      "task": "data-freshness",
+      "result": "pass",
+      "details": "data_freshness: no new pull (capture 2026-12-20 is 1d old). matched_open 493, matched_closed 13 (none new), new_closed 0, changed_linked 0."
+    },
+    {
+      "timestamp": "2026-12-21T21:05:00+02:00",
+      "task": "regulatory-scan",
+      "result": "skip",
+      "details": "latest scan 2026-12-20, within 7 days."
+    },
+    {
+      "timestamp": "2026-12-21T21:05:00+02:00",
       "task": "editorial",
       "result": "skip",
       "details": "All 9 province intros and all 6 planned guide topics exist; CF is Settle autopilot, content grinding out of scope."
