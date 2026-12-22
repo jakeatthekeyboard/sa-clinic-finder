@@ -3,12 +3,12 @@
  * isiXhosa — inguqulelo yesivakalisi-nge-sivakalisi ye src/pages/guides/child-immunisation-schedule.astro
  */
 import Base from '../../../layouts/Base.astro';
-import { facilities } from '../../../data/helpers';
+import { facilities, providesService } from '../../../data/helpers';
 import { localePath } from '../../../i18n/config';
 
 const L = (p: string) => localePath(p, 'xh');
 
-const immunClinics = facilities.filter(f => f.services.immunisation);
+const immunClinics = facilities.filter(f => providesService(f, 'immunisation'));
 
 const schedule = [
   { age: 'Ekuzalweni', vaccines: 'BCG (isifo sephepha / tuberculosis), OPV 0 (i-polio eselwayo)', notes: 'Sinikwa phambi kokukhutshwa esibhedlele okanye kutyelelo lokuqala lwasekliniki.' },

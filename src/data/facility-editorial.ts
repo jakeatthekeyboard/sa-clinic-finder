@@ -6,6 +6,7 @@
  * high-impression facilities in the GSC striking zone. These replace the
  * generated context paragraph with handwritten, SA-specific content.
  */
+import { visibleServices } from './service-basis';
 
 interface Facility {
   name: string;
@@ -59,6 +60,12 @@ export interface FacilityEditorialStrings {
    * so every locale bundle should set it.
    */
   typeContextFallback?: string;
+  /**
+   * #2100 — phrase for a record whose `operator_type` is `private`. The type phrases
+   * describe the PUBLIC system ("walk-in primary healthcare"), which is false for a
+   * pharmacy, a day hospital or a rehab. Same gate as #1150's type editorial.
+   */
+  typeContextPrivate?: string;
   /** One tip per service flag present on the facility. */
   serviceTips: Record<string, string>;
   /** Sentence 1: names the facility, its level and where it is. */
@@ -266,6 +273,7 @@ export const FACILITY_EDITORIAL_EN: FacilityEditorialStrings = {
   typeContext: TYPE_CONTEXT,
   provinceHealthContext: PROVINCE_HEALTH_CONTEXT,
   typeContextFallback: 'public healthcare',
+  typeContextPrivate: 'private healthcare',
   serviceTips: SERVICE_TIPS_EN,
   sentenceBase: (name, typeDesc, province, district) =>
     `${name} is a ${typeDesc} facility in ${province}${district ? ', ' + district + ' district' : ''}.`,
@@ -290,7 +298,7 @@ export function generateFacilityEditorial(
   // Check for per-facility editorial override
   const override = strings.overrides[facility.slug];
   if (override) {
-    const serviceTips = getServiceTips(facility.services, strings);
+    const serviceTips = getServiceTips(visibleServices(facility), strings);
     return {
       context: override.context,
       tips: [...serviceTips, ...override.facilityTips],
@@ -298,10 +306,15 @@ export function generateFacilityEditorial(
   }
 
   // Default: generate from metadata
-  const typeDesc = strings.typeContext[facility.type] || strings.typeContextFallback || 'public healthcare';
-  const provinceContext = strings.provinceHealthContext[facility.province] || '';
+  // #2100 — on a known private operator neither the public-system type phrase nor the
+  // province's public-clinic context (queues, capacity, free ARVs) describes the place.
+  const isPrivate = facility.operator_type === 'private';
+  const typeDesc = isPrivate
+    ? (strings.typeContextPrivate || 'private healthcare')
+    : strings.typeContext[facility.type] || strings.typeContextFallback || 'public healthcare';
+  const provinceContext = isPrivate ? '' : strings.provinceHealthContext[facility.province] || '';
 
-  const activeServiceCount = Object.values(facility.services).filter(Boolean).length;
+  const activeServiceCount = Object.values(visibleServices(facility)).filter(Boolean).length;
 
   let context = strings.sentenceBase(facility.name, typeDesc, facility.province, facility.district);
 
@@ -317,7 +330,7 @@ export function generateFacilityEditorial(
     context += ' ' + provinceContext;
   }
 
-  const tips = getServiceTips(facility.services, strings);
+  const tips = getServiceTips(visibleServices(facility), strings);
 
   return { context, tips };
 }

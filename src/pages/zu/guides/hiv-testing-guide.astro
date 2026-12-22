@@ -2,10 +2,10 @@
 // isiZulu translation of src/pages/guides/hiv-testing-guide.astro (issue #2).
 // Sentence-for-sentence. Locale comes off the URL — no locale prop is passed.
 import Base from '../../../layouts/Base.astro';
-import { facilities } from '../../../data/helpers';
+import { facilities, providesService } from '../../../data/helpers';
 import { localePath } from '../../../i18n/config';
 
-const hivClinics = facilities.filter(f => f.services.hiv_testing);
+const hivClinics = facilities.filter(f => providesService(f, 'hiv_testing'));
 
 const zu = (p: string) => localePath(p, 'zu');
 

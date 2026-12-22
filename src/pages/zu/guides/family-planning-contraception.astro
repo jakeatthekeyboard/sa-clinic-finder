@@ -2,10 +2,10 @@
 // isiZulu translation of src/pages/guides/family-planning-contraception.astro (issue #2).
 // Sentence-for-sentence. Locale comes off the URL — no locale prop is passed.
 import Base from '../../../layouts/Base.astro';
-import { facilities } from '../../../data/helpers';
+import { facilities, providesService } from '../../../data/helpers';
 import { localePath } from '../../../i18n/config';
 
-const fpClinics = facilities.filter(f => f.services.family_planning);
+const fpClinics = facilities.filter(f => providesService(f, 'family_planning'));
 
 const zu = (p: string) => localePath(p, 'zu');
 

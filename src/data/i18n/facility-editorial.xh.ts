@@ -165,6 +165,7 @@ export const FACILITY_EDITORIAL_XH: FacilityEditorialStrings = {
   },
 
   typeContextFallback: 'iinkonzo zempilo zikarhulumente',
+  typeContextPrivate: 'iinkonzo zempilo zabucala',
 
   serviceTips: {
     arv_treatment: 'Eli ziko linika <a href="/services/arvs">unyango lwee-ARV</a>. Unokuqalisa i-ART ngalo mhla kanye — phatha ixwebhu lakho lesazisi kwaye ufike phambi kwentsimbi ye-10am ukuze ulinde ixesha elifutshane. Funda <a href="/guides/how-to-get-arvs">isikhokelo sethu sokuqalisa ii-ARV</a> ukuze wazi okulindelekileyo.',

@@ -1,6 +1,7 @@
 import facilitiesRaw from './facilities.json';
 import { careRole } from './care-role';
 import { outsideSouthAfrica } from './outside-sa';
+import { serviceWithheld } from './service-basis';
 import { fieldFill } from './facility-quality.mjs';
 import { duplicateOf } from './duplicate-record';
 import { closedPerRegister } from './register-closed';
@@ -180,9 +181,15 @@ export function providesService(f: Facility, serviceKey: string): boolean {
   // the outside-SA adjudications drop out of every service listing exactly as the
   // care-role ones do. They are already absent from `facilities`; this predicate is
   // also called on a single record, where that filter cannot help.
+  //
+  // #2100 — a public-programme flag (ARV, TB, HIV testing, family planning,
+  // immunisation) on a PRIVATE record that rests only on the import's public-clinic
+  // type default is withheld: listing a Clicks beside free public ARV sites is the
+  // harm, and we hold no record either way. See service-basis.ts.
   return Boolean(f.services[serviceKey])
     && careRole(f.slug) === null
-    && outsideSouthAfrica(f.slug) === null;
+    && outsideSouthAfrica(f.slug) === null
+    && !serviceWithheld(f.slug, serviceKey);
 }
 
 /**
@@ -249,7 +256,7 @@ export function facilitiesByProvince(prov: string): Facility[] {
 }
 
 export function facilitiesByService(serviceKey: string): Facility[] {
-  return serviceCorpus.filter(f => f.services[serviceKey]);
+  return serviceCorpus.filter(f => providesService(f, serviceKey));
 }
 
 export function nearbyFacilities(facility: Facility, count = 3): Facility[] {
@@ -283,7 +290,7 @@ export function whatsappShareUrl(facility: Facility): string {
   // flags are import defaults, not claims. Sharing "HIV / ARVs, TB treatment" for a
   // mortuary or a moved private business sends the recipient there for care.
   const services = careRole(facility.slug) ? '' : Object.entries(facility.services)
-    .filter(([, v]) => v)
+    .filter(([k, v]) => v && !serviceWithheld(facility.slug, k))
     .map(([k]) => SERVICE_MAP[k]?.plain || k)
     .slice(0, 4)
     .join(', ');

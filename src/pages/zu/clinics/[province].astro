@@ -10,6 +10,7 @@
  * Province names, facility names, district names and facility-type identifiers stay in
  * their source form — they are proper nouns a reader repeats at a clinic counter.
  */
+import { visibleServices } from '../../../data/service-basis';
 import Base from '../../../layouts/Base.astro';
 import { facilities, providesService, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
 import { registerByProvince, REGISTER_CHROME } from '../../../data/register-facilities';
@@ -315,7 +316,7 @@ const guideLinks = [
             </div>
           </div>
           <div style="display: flex; gap: 4px; flex-shrink: 0;">
-            {Object.entries(f.services).filter(([,v]) => v).slice(0, 3).map(([k]) => (
+            {Object.entries(visibleServices(f)).filter(([,v]) => v).slice(0, 3).map(([k]) => (
               <span class="chip" style="font-size: 0.7rem; padding: 2px 6px;">{servicePlainZu(k)}</span>
             ))}
           </div>

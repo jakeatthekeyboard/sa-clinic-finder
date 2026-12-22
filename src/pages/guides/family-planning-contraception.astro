@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { facilities } from '../../data/helpers';
+import { facilities, providesService } from '../../data/helpers';
 import GuideBreadcrumb from '../../components/GuideBreadcrumb.astro';
 
-const fpClinics = facilities.filter(f => f.services.family_planning);
+const fpClinics = facilities.filter(f => providesService(f, 'family_planning'));
 
 const methods = [
   { name: 'Injectable (Depo-Provera / Nur-Isterate)', duration: 'Every 2-3 months', how: 'Injection at the clinic. Depo-Provera every 3 months, Nur-Isterate every 2 months.', pros: 'Most popular in SA. Private. No daily pill. Very effective (99.7%).', cons: 'May cause irregular bleeding, weight gain. Fertility return takes 6-12 months after stopping. Must return to clinic for each injection.' },

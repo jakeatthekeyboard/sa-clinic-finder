@@ -1,11 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { facilities } from '../../../data/helpers';
+import { facilities, providesService } from '../../../data/helpers';
 import { localePath } from '../../../i18n/config';
 
 const L = (p: string) => localePath(p, 'xh');
 
-const hivClinics = facilities.filter(f => f.services.hiv_testing);
+const hivClinics = facilities.filter(f => providesService(f, 'hiv_testing'));
 
 const faqs = [
   {

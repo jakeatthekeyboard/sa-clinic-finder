@@ -38,6 +38,7 @@ import {
   firstSentence,
 } from '../../../../data/i18n/care-role.xh-zu';
 import { emergencyIsInferred } from '../../../../data/emergency-basis';
+import { serviceWithheld } from '../../../../data/service-basis';
 import { renderablePhones, telephoneSchema } from '../../../../data/phone';
 import { govtRecord, GOVT_REGISTER_CHROME, GOVT_REGISTER_CSV_URL, GOVT_REGISTER_CSV_MB } from '../../../../data/govt-register';
 
@@ -121,7 +122,8 @@ const notInSAWhat = notInSA ? outsideSaWhatXh(facility.slug) : null;
 const notInSASummary = firstSentence(notInSAWhat);
 const typeEditorial = isPrivate || notCare || notInSA ? null : getFacilityTypeEditorialXh(facility.type);
 const activeServices = Object.entries(facility.services)
-  .filter(([, v]) => v)
+  // #2100 — a private record's public-programme default is withheld, not denied.
+  .filter(([k, v]) => v && !serviceWithheld(facility.slug, k))
   .map(([k]) => ({ key: k, ...SERVICE_MAP[k] }))
   .filter(s => s.plain)
   .map(s => ({ ...s, plain: servicePlainXh(s.key, s.plain), label: serviceLabelXh(s.key, s.label) }));
@@ -146,7 +148,7 @@ const guideMap: Record<string, { href: string; title: string }> = {
   child_health: { href: '/guides/child-immunisation-schedule', title: 'Ushedyuli wokugonywa kwabantwana' },
 };
 const matchedGuides = Object.entries(facility.services)
-  .filter(([k, v]) => v && guideMap[k])
+  .filter(([k, v]) => v && guideMap[k] && !serviceWithheld(facility.slug, k))
   .map(([k]) => guideMap[k])
   .filter((g, i, arr) => arr.findIndex(x => x.href === g.href) === i)
   .slice(0, 4);

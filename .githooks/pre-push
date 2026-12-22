@@ -170,6 +170,17 @@ if ! python3 "$SITE_DIR/tools/emergency-basis.py" --check; then
 fi
 echo ""
 
+echo "▸ Running service-basis check (private records withhold public-programme defaults)..."
+if ! python3 "$SITE_DIR/tools/service-basis.py" --check; then
+    echo ""
+    echo "  facilities.json or the OSM capture moved and src/data/service-basis.json was not"
+    echo "  re-derived, so a private record may publish a public-clinic default service."
+    echo "  Regenerate with: python3 tools/service-basis.py"
+    echo "  Do NOT resolve this by editing services flags in facilities.json — see #2100."
+    exit 1
+fi
+echo ""
+
 echo "▸ Running numeric-parity check (translated pages vs English)..."
 if ! python3 "$SITE_DIR/tools/numeric-parity-check.py"; then
     echo ""

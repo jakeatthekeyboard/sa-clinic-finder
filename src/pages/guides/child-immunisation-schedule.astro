@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { facilities } from '../../data/helpers';
+import { facilities, providesService } from '../../data/helpers';
 import GuideBreadcrumb from '../../components/GuideBreadcrumb.astro';
 
-const immunClinics = facilities.filter(f => f.services.immunisation);
+const immunClinics = facilities.filter(f => providesService(f, 'immunisation'));
 
 const schedule = [
   { age: 'Birth', vaccines: 'BCG (tuberculosis), OPV 0 (oral polio)', notes: 'Given before discharge from hospital or at first clinic visit.' },

@@ -12,6 +12,7 @@
  * render-time helper rewrites the hrefs per locale. Only link text is
  * translated.
  */
+import { visibleServices } from '../service-basis';
 
 interface Facility {
   name: string;
@@ -235,7 +236,7 @@ export function generateFacilityEditorialZu(facility: Facility): { context: stri
   // Check for per-facility editorial override
   const override = FACILITY_OVERRIDES_ZU[facility.slug];
   if (override) {
-    const serviceTips = getServiceTipsZu(facility.services);
+    const serviceTips = getServiceTipsZu(visibleServices(facility));
     return {
       context: override.context,
       tips: [...serviceTips, ...override.facilityTips],
@@ -243,10 +244,14 @@ export function generateFacilityEditorialZu(facility: Facility): { context: stri
   }
 
   // Default: generate from metadata
-  const typeDesc = TYPE_CONTEXT_ZU[facility.type] || 'ukunakekelwa kwezempilo komphakathi';
-  const provinceContext = PROVINCE_HEALTH_CONTEXT_ZU[facility.province] || '';
+  // #2100 — mirrors the English gate on a known private operator.
+  const isPrivate = facility.operator_type === 'private';
+  const typeDesc = isPrivate
+    ? 'ukunakekelwa kwezempilo kwangasese'
+    : TYPE_CONTEXT_ZU[facility.type] || 'ukunakekelwa kwezempilo komphakathi';
+  const provinceContext = isPrivate ? '' : PROVINCE_HEALTH_CONTEXT_ZU[facility.province] || '';
 
-  const activeServiceCount = Object.values(facility.services).filter(Boolean).length;
+  const activeServiceCount = Object.values(visibleServices(facility)).filter(Boolean).length;
 
   let context = `${facility.name} yisikhungo esinikeza ${typeDesc}, esifundazweni ${facility.province}${facility.district ? ', esifundeni ' + facility.district : ''}.`;
 
@@ -262,7 +267,7 @@ export function generateFacilityEditorialZu(facility: Facility): { context: stri
     context += ' ' + provinceContext;
   }
 
-  const tips = getServiceTipsZu(facility.services);
+  const tips = getServiceTipsZu(visibleServices(facility));
 
   return { context, tips };
 }

@@ -12,6 +12,7 @@ import { UNNAMED_CHROME_EN } from '../../../data/i18n/unnamed.xh-zu';
 import { ADMIN_NAME_CHROME_EN } from '../../../data/i18n/administrative-name.xh-zu';
 import { OUTSIDE_SA_CHROME_EN } from '../../../data/i18n/outside-sa.xh-zu';
 import { emergencyIsInferred } from '../../../data/emergency-basis';
+import { serviceWithheld } from '../../../data/service-basis';
 import { renderablePhones, telephoneSchema } from '../../../data/phone';
 import { govtRecord, GOVT_REGISTER_CHROME, GOVT_REGISTER_CSV_URL, GOVT_REGISTER_CSV_MB } from '../../../data/govt-register';
 
@@ -74,7 +75,8 @@ const adminName = !notCare && !notInSA ? administrativeName(facility.slug) : nul
 const adminNameWhat = adminName ? adminName.what : null;
 const typeEditorial = isPrivate || notCare || notInSA ? null : getFacilityTypeEditorial(facility.type);
 const activeServices = Object.entries(facility.services)
-  .filter(([, v]) => v)
+  // #2100 — a private record's public-programme default is withheld, not denied.
+  .filter(([k, v]) => v && !serviceWithheld(facility.slug, k))
   .map(([k]) => ({ key: k, ...SERVICE_MAP[k] }))
   .filter(s => s.plain);
 // #1349 — the 24-hour emergency listing is a TYPE INFERENCE on 229 of the 500
@@ -104,7 +106,7 @@ const guideMap: Record<string, { href: string; title: string }> = {
   child_health: { href: '/guides/child-immunisation-schedule', title: 'Child Immunisation Schedule' },
 };
 const matchedGuides = Object.entries(facility.services)
-  .filter(([k, v]) => v && guideMap[k])
+  .filter(([k, v]) => v && guideMap[k] && !serviceWithheld(facility.slug, k))
   .map(([k]) => guideMap[k])
   .filter((g, i, arr) => arr.findIndex(x => x.href === g.href) === i)
   .slice(0, 4);

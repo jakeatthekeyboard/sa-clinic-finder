@@ -1,4 +1,5 @@
 ---
+import { visibleServices } from '../data/service-basis';
 import Base from '../layouts/Base.astro';
 import { facilities, PROVINCES, SERVICE_MAP, provinceSlug, typeLabel } from '../data/helpers';
 
@@ -9,7 +10,7 @@ const searchData = facilities
     n: f.name,
     p: f.province,
     t: f.type,
-    s: Object.entries(f.services).filter(([,v]) => v).map(([k]) => k),
+    s: Object.entries(visibleServices(f)).filter(([,v]) => v).map(([k]) => k),
     u: f.url_path,
     h: f.operating_hours.is_24_hour,
     lt: f.coordinates.lat,

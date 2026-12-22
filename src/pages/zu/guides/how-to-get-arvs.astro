@@ -2,10 +2,10 @@
 // isiZulu translation of src/pages/guides/how-to-get-arvs.astro (issue #2).
 // Sentence-for-sentence. Locale comes off the URL — no locale prop is passed.
 import Base from '../../../layouts/Base.astro';
-import { facilities, SERVICE_MAP } from '../../../data/helpers';
+import { facilities, providesService, SERVICE_MAP } from '../../../data/helpers';
 import { localePath } from '../../../i18n/config';
 
-const arvClinics = facilities.filter(f => f.services.arv_treatment);
+const arvClinics = facilities.filter(f => providesService(f, 'arv_treatment'));
 const provinceCounts: Record<string, number> = {};
 arvClinics.forEach(f => { provinceCounts[f.province] = (provinceCounts[f.province] || 0) + 1; });
 

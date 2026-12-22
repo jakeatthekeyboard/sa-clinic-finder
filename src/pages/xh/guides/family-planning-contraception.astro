@@ -3,12 +3,12 @@
  * isiXhosa — inguqulelo yesivakalisi-nge-sivakalisi ye src/pages/guides/family-planning-contraception.astro
  */
 import Base from '../../../layouts/Base.astro';
-import { facilities } from '../../../data/helpers';
+import { facilities, providesService } from '../../../data/helpers';
 import { localePath } from '../../../i18n/config';
 
 const L = (p: string) => localePath(p, 'xh');
 
-const fpClinics = facilities.filter(f => f.services.family_planning);
+const fpClinics = facilities.filter(f => providesService(f, 'family_planning'));
 
 const methods = [
   { name: 'Inaliti (Depo-Provera / Nur-Isterate)', duration: 'Rhoqo ngeenyanga ezi-2-3', how: 'Inaliti ekliniki. I-Depo-Provera rhoqo ngeenyanga ezi-3, i-Nur-Isterate rhoqo ngeenyanga ezi-2.', pros: 'Eyona ithandwayo eMzantsi Afrika. Iyimfihlo. Akukho pilisi yemihla ngemihla. Isebenza kakhulu (99.7%).', cons: 'Isenokubangela ukopha okungahambelaniyo, ukonyuka kobunzima. Ukubuya kwamandla okumitha kuthatha iinyanga ezi-6-12 emva kokuyeka. Kufuneka ubuyele ekliniki kwinaliti nganye.' },
