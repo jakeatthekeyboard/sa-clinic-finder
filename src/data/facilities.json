@@ -5914,7 +5914,7 @@
       "hiv_testing": true
     },
     "operator": "prime cure",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -7089,7 +7089,7 @@
       "hiv_testing": false
     },
     "operator": "Private",
-    "operator_type": "unknown",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -7230,7 +7230,7 @@
       "hiv_testing": false
     },
     "operator": "",
-    "operator_type": "unknown",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -7324,7 +7324,7 @@
       "hiv_testing": false
     },
     "operator": "Donald Moremi",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -8170,7 +8170,7 @@
       "hiv_testing": true
     },
     "operator": "Lancet",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -14327,7 +14327,7 @@
       "hiv_testing": true
     },
     "operator": "",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -14703,7 +14703,7 @@
       "hiv_testing": true
     },
     "operator": "Life Healthcare Group",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -17429,7 +17429,7 @@
       "hiv_testing": true
     },
     "operator": "Akeso Behavioural Healthcare Group",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -20061,7 +20061,7 @@
       "hiv_testing": true
     },
     "operator": "Cure Day Hospitals",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -27299,7 +27299,7 @@
       "hiv_testing": false
     },
     "operator": "private",
-    "operator_type": "unknown",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -29555,7 +29555,7 @@
       "hiv_testing": true
     },
     "operator": "",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -29931,7 +29931,7 @@
       "hiv_testing": true
     },
     "operator": "",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -30072,7 +30072,7 @@
       "hiv_testing": false
     },
     "operator": "private",
-    "operator_type": "unknown",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -31623,7 +31623,7 @@
       "hiv_testing": false
     },
     "operator": "Medicross",
-    "operator_type": "unknown",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -32281,7 +32281,7 @@
       "hiv_testing": true
     },
     "operator": "Panorama Psychiatry and Memory",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -40083,7 +40083,7 @@
       "hiv_testing": false
     },
     "operator": "Dis-Chem",
-    "operator_type": "unknown",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -42621,7 +42621,7 @@
       "hiv_testing": false
     },
     "operator": "The Fountain Private Hospital",
-    "operator_type": "unknown",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -43044,7 +43044,7 @@
       "hiv_testing": true
     },
     "operator": "Distiller, Kramer and associates (PTY) LTD",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -43091,7 +43091,7 @@
       "hiv_testing": false
     },
     "operator": "Life Health Care",
-    "operator_type": "unknown",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
@@ -44407,7 +44407,7 @@
       "hiv_testing": false
     },
     "operator": "Dr Louise Engelbrecht & Genote",
-    "operator_type": "public",
+    "operator_type": "private",
     "data_source": "overpass",
     "data_quality_score": 5,
     "last_verified": "2026-04-14",
