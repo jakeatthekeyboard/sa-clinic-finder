@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-23T21:05:00+02:00",
+  "lastRun": "2026-12-25T21:05:00+02:00",
   "editorialLastRun": "2026-09-16T21:15:00+02:00",
   "guidesWritten": [
     "find-nearest-clinic"
@@ -1123,6 +1123,30 @@
     },
     {
       "timestamp": "2026-12-23T21:05:00+02:00",
+      "task": "editorial",
+      "result": "skip",
+      "details": "All 9 province intros and all 6 planned guide topics exist; CF is Settle autopilot, content grinding out of scope."
+    },
+    {
+      "timestamp": "2026-12-25T21:05:00+02:00",
+      "task": "health-check",
+      "result": "pass",
+      "details": "Home, sitemap-index, robots 200; 3 facility pages (incl 2 /zu/), province /clinics/gauteng, guide /guides/tb-treatment-what-to-expect, register page /clinics/eastern-cape/register/aberdeen-ems-station-mdyxwsmviry all 200. 17533 sitemap URLs."
+    },
+    {
+      "timestamp": "2026-12-25T21:05:00+02:00",
+      "task": "data-freshness",
+      "result": "pass",
+      "details": "data_freshness: no new pull (capture 2026-12-20 is 5d old). matched_open 493, records_checked 1076, exit 0 (no new possible closures)."
+    },
+    {
+      "timestamp": "2026-12-25T21:05:00+02:00",
+      "task": "regulatory-scan",
+      "result": "skip",
+      "details": "latest scan 2026-12-20, within 7 days."
+    },
+    {
+      "timestamp": "2026-12-25T21:05:00+02:00",
       "task": "editorial",
       "result": "skip",
       "details": "All 9 province intros and all 6 planned guide topics exist; CF is Settle autopilot, content grinding out of scope."
