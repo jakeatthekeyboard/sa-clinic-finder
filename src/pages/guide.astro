@@ -1,4 +1,5 @@
 ---
+import { own } from '../lib/own.mjs';
 import Base from '../layouts/Base.astro';
 import { facilities, PROVINCES } from '../data/helpers';
 
@@ -8,7 +9,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to find a public clinic using Clinic Finder SA',
-  description: `Use Clinic Finder SA to search ${totalFacilities} health facilities across South Africa by province, service, or location.`,
+  description: `Use Clinic Finder SA to search ${own(totalFacilities)} health facilities across South Africa by province, service, or location.`,
   step: [
     {
       '@type': 'HowToStep',
@@ -40,7 +41,7 @@ const jsonLd = {
 ---
 <Base
   title="How to Use Clinic Finder SA — Guide"
-  description={`Learn how to search ${totalFacilities} clinics and hospitals across South Africa. Find facilities by name, province, service, or GPS location.`}
+  description={`Learn how to search ${own(totalFacilities)} clinics and hospitals across South Africa. Find facilities by name, province, service, or GPS location.`}
   jsonLd={[jsonLd, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://clinicfinder.co.za/' }, { '@type': 'ListItem', position: 2, name: 'Guide' }] }]}
 >
   <div class="container" style="padding: 32px 0; max-width: 720px;">
@@ -55,7 +56,7 @@ const jsonLd = {
     <section style="margin-bottom: 32px;">
       <h2 style="font-size: 1.2rem; margin-bottom: 12px; color: var(--primary-dark);">1. Search by clinic name</h2>
       <p style="line-height: 1.7; font-size: 0.95rem;">
-        Go to the <a href="/search">Search page</a> and start typing a clinic or hospital name. Results filter instantly as you type — no need to press Enter or wait for a page to load. The search checks against all {totalFacilities.toLocaleString()} facilities in our database.
+        Go to the <a href="/search">Search page</a> and start typing a clinic or hospital name. Results filter instantly as you type — no need to press Enter or wait for a page to load. The search checks against all {own(totalFacilities.toLocaleString())} facilities in our database.
       </p>
     </section>
 

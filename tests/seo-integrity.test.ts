@@ -3,6 +3,10 @@ import { readFileSync, existsSync, readdirSync } from 'fs';
 import { execSync } from 'child_process';
 import { join } from 'path';
 import * as cheerio from 'cheerio';
+import sources from '../src/data/medical-sources.json';
+
+/** Pages in the source audit show sourced facts only: no FAQ or how-to steps (CLAUDE.md). */
+const AUDITED = new Set(sources.claims.flatMap((c) => c.pages));
 
 const DIST = join(__dirname, '..', 'dist');
 
@@ -184,7 +188,7 @@ describe('BreadcrumbList — key sections have breadcrumb schema', () => {
     expect(svcDirs.length).toBeGreaterThanOrEqual(11);
 
     const missing: string[] = [];
-    for (const slug of svcDirs) {
+    for (const slug of svcDirs.filter((d) => !AUDITED.has(`services/${d}`))) {
       const html = readFileSync(join(servicesDir, slug, 'index.html'), 'utf-8');
       const schemas = getSchemas(html);
       if (!schemas.some(s => s['@type'] === 'BreadcrumbList')) {
@@ -231,14 +235,14 @@ describe('HowTo schemas — province and service pages', () => {
     expect(failures, failures.join('\n')).toHaveLength(0);
   });
 
-  it('all service pages have HowTo with 4+ steps', () => {
+  it('service pages outside the source audit have HowTo with 4+ steps', () => {
     const servicesDir = join(DIST, 'services');
     const svcDirs = readdirSync(servicesDir, { withFileTypes: true })
       .filter(d => d.isDirectory())
       .map(d => d.name);
 
     const failures: string[] = [];
-    for (const slug of svcDirs) {
+    for (const slug of svcDirs.filter((d) => !AUDITED.has(`services/${d}`))) {
       const html = readFileSync(join(servicesDir, slug, 'index.html'), 'utf-8');
       const schemas = getSchemas(html);
       const howTo = schemas.find(s => s['@type'] === 'HowTo');
@@ -272,14 +276,14 @@ describe('FAQPage schemas — province and service pages', () => {
     expect(missing, `Provinces missing FAQPage: ${missing.join(', ')}`).toHaveLength(0);
   });
 
-  it('all service pages have FAQPage', () => {
+  it('service pages outside the source audit have FAQPage', () => {
     const servicesDir = join(DIST, 'services');
     const svcDirs = readdirSync(servicesDir, { withFileTypes: true })
       .filter(d => d.isDirectory())
       .map(d => d.name);
 
     const missing: string[] = [];
-    for (const slug of svcDirs) {
+    for (const slug of svcDirs.filter((d) => !AUDITED.has(`services/${d}`))) {
       const html = readFileSync(join(servicesDir, slug, 'index.html'), 'utf-8');
       const schemas = getSchemas(html);
       if (!schemas.some(s => s['@type'] === 'FAQPage')) {

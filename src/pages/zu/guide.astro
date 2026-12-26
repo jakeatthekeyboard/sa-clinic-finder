@@ -1,5 +1,6 @@
 ---
 // isiZulu translation of src/pages/guide.astro (issue #2).
+import { own } from '../../lib/own.mjs';
 import Base from '../../layouts/Base.astro';
 import { facilities } from '../../data/helpers';
 import { zuHref } from '../../data/i18n/zu';
@@ -10,7 +11,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'Ungawuthola kanjani umtholampilo womphakathi usebenzisa i-Clinic Finder SA',
-  description: `Sebenzisa i-Clinic Finder SA ukusesha izikhungo zezempilo ezingu-${totalFacilities} kulo lonke elaseNingizimu Afrika ngesifundazwe, ngensizakalo, noma ngendawo.`,
+  description: `Sebenzisa i-Clinic Finder SA ukusesha izikhungo zezempilo ezingu-${own(totalFacilities)} kulo lonke elaseNingizimu Afrika ngesifundazwe, ngensizakalo, noma ngendawo.`,
   step: [
     {
       '@type': 'HowToStep',
@@ -42,7 +43,7 @@ const jsonLd = {
 ---
 <Base
   title="Ukusebenzisa I-Clinic Finder SA — Umhlahlandlela"
-  description={`Funda ukuthi ungasesha kanjani imitholampilo nezibhedlela ezingu-${totalFacilities} kulo lonke elaseNingizimu Afrika. Thola izikhungo ngegama, ngesifundazwe, ngensizakalo, noma nge-GPS.`}
+  description={`Funda ukuthi ungasesha kanjani imitholampilo nezibhedlela ezingu-${own(totalFacilities)} kulo lonke elaseNingizimu Afrika. Thola izikhungo ngegama, ngesifundazwe, ngensizakalo, noma nge-GPS.`}
   jsonLd={[jsonLd, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ikhasi Lokuqala', item: 'https://clinicfinder.co.za/zu' }, { '@type': 'ListItem', position: 2, name: 'Umhlahlandlela' }] }]}
 >
   <div class="container" style="padding: 32px 0; max-width: 720px;">
@@ -57,7 +58,7 @@ const jsonLd = {
     <section style="margin-bottom: 32px;">
       <h2 style="font-size: 1.2rem; margin-bottom: 12px; color: var(--primary-dark);">1. Sesha ngegama lomtholampilo</h2>
       <p style="line-height: 1.7; font-size: 0.95rem;">
-        Yiya <a href={zuHref('/search')}>ekhasini lokusesha</a> uqale ubhale igama lomtholampilo noma lesibhedlela. Imiphumela ihlungwa ngokushesha njengoba ubhala — akudingeki ucindezele u-Enter noma ulinde ikhasi lilayishe. Ukusesha kubheka kuzo zonke izikhungo ezingu-{totalFacilities.toLocaleString()} ezisemininingwaneni yethu.
+        Yiya <a href={zuHref('/search')}>ekhasini lokusesha</a> uqale ubhale igama lomtholampilo noma lesibhedlela. Imiphumela ihlungwa ngokushesha njengoba ubhala — akudingeki ucindezele u-Enter noma ulinde ikhasi lilayishe. Ukusesha kubheka kuzo zonke izikhungo ezingu-{own(totalFacilities.toLocaleString())} ezisemininingwaneni yethu.
       </p>
     </section>
 

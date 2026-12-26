@@ -4,6 +4,7 @@
 // reader repeats at a clinic counter. Facility-type labels now have an isiZulu variant
 // (src/data/i18n/zu.ts); the shared English values are never edited in place because
 // the English and isiXhosa pages read the same map.
+import { own } from '../../../lib/own.mjs';
 import Base from '../../../layouts/Base.astro';
 import { facilities, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
 import { localePath } from '../../../i18n/config';
@@ -59,7 +60,7 @@ const faqJsonLd = {
 ---
 <Base
   title="Imitholampilo Yomphakathi Ngesifundazwe — Clinic Finder SA"
-  description={`Bheka imitholampilo nezibhedlela ezingu-${totalFacilities} kuzo zonke izifundazwe ezingu-9 zaseNingizimu Afrika. Thola izikhungo ezinama-ARV, ukubeletha, ukwelashwa kwe-TB, nezinsizakalo eziphuthumayo.`}
+  description={`Bheka imitholampilo nezibhedlela ezingu-${own(totalFacilities)} kuzo zonke izifundazwe ezingu-9 zaseNingizimu Afrika. Thola izikhungo ezinama-ARV, ukubeletha, ukwelashwa kwe-TB, nezinsizakalo eziphuthumayo.`}
   jsonLd={[faqJsonLd, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ikhasi Lokuqala', item: 'https://clinicfinder.co.za/zu' }, { '@type': 'ListItem', position: 2, name: 'Izifundazwe' }] }]}
 >
   <div class="container" style="padding: 32px 0;">
@@ -68,7 +69,7 @@ const faqJsonLd = {
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Imitholampilo Yomphakathi Ngesifundazwe</h1>
     <p style="color: var(--text-muted); margin-bottom: 24px; max-width: 640px; line-height: 1.6;">
-      Leli sayithi libala izikhungo ezingu-{totalFacilities.toLocaleString()} kuzo zonke izifundazwe ezingu-9. Kulezi, ezingu-{total24h} zibhalwe njengezivulekile amahora angu-24. Khetha isifundazwe ngezansi ubone yonke imitholampilo, izikhungo zezempilo zomphakathi, nezibhedlela esizibalayo kuleyo ndawo.
+      Leli sayithi libala izikhungo ezingu-{own(totalFacilities.toLocaleString())} kuzo zonke izifundazwe ezingu-9. Kulezi, ezingu-{own(total24h)} zibhalwe njengezivulekile amahora angu-24. Khetha isifundazwe ngezansi ubone yonke imitholampilo, izikhungo zezempilo zomphakathi, nezibhedlela esizibalayo kuleyo ndawo.
     </p>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px;">
@@ -76,7 +77,7 @@ const faqJsonLd = {
         <a href={zuHref(`/clinics/${p.slug}`)} class="card" style="text-decoration: none; color: var(--text);">
           <strong style="font-size: 1.1rem;">{p.name}</strong>
           <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
-            izikhungo ezingu-{p.count} · ezingu-{p.twentyFourHour} zibhalwe amahora angu-24
+            izikhungo ezingu-{own(p.count)} · ezingu-{p.twentyFourHour} zibhalwe amahora angu-24
           </div>
         </a>
       ))}
@@ -95,7 +96,7 @@ const faqJsonLd = {
         <li><strong>Isibhedlela Esikhulu</strong> ({typeBreakdown['tertiary_hospital'] || 0}) — Ukuhlinzwa kobuchopho, ukuhlinzwa kwenhliziyo, ukufakelwa izitho zomzimba, nokwelashwa ngemisebe. Ngokuthunyelwa kuphela.</li>
       </ol>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
-        Okuhlukile: esimweni esiphuthumayo sezempilo, yiya ngqo esibhedlela esiseduze esinomnyango weziphuthumayo ovulekile amahora angu-24. Ayidingeki incwadi yokuthunyelwa. Shayela u-<a href="tel:10177">10177</a> ucele i-ambulensi noma u-<a href="tel:112">112</a> kunoma yiluphi ucingo lwesandla (lusebenza ngisho ungenayo i-airtime).
+        Okuhlukile: esimweni esiphuthumayo sezempilo, yiya ngqo esibhedlela esiseduze esinomnyango weziphuthumayo ovulekile amahora angu-24. Ayidingeki incwadi yokuthunyelwa. Shayela u-<a href="tel:10177">10177</a> ucele i-ambulensi noma u-<a href="tel:112">112</a> kunoma yiluphi ucingo lwesandla.
       </p>
     </section>
 
@@ -103,7 +104,7 @@ const faqJsonLd = {
       <h2 style="font-size: 1.15rem; margin-bottom: 16px;">Ukwehlukaniswa kwezikhungo kuzwelonke</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
         {Object.entries(typeBreakdown).sort((a, b) => b[1] - a[1]).map(([type, count]) => (
-          <span class="chip chip--type">{typeLabelZu(type)} ({count})</span>
+          <span class="chip chip--type">{typeLabelZu(type)} ({own(count)})</span>
         ))}
       </div>
       <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">

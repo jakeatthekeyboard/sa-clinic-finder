@@ -16,6 +16,10 @@ import { join } from 'path';
 import { execSync } from 'child_process';
 import * as cheerio from 'cheerio';
 import serviceBasis from '../src/data/service-basis.json';
+import sources from '../src/data/medical-sources.json';
+
+/** Pages in the source audit show sourced facts only: no FAQ or how-to steps (CLAUDE.md). */
+const AUDITED = new Set(sources.claims.flatMap((c) => c.pages));
 
 const KNOWN_PUBLIC = new Set(serviceBasis.status.public);
 
@@ -286,12 +290,16 @@ describe('FAQ schema compliance — service pages', () => {
     'maternity', 'mental-health', 'tb',
   ];
 
-  it('every service page has FAQPage JSON-LD', () => {
+  it('every service page has FAQPage JSON-LD, or sourced facts if it is audited', () => {
     const missing: string[] = [];
     for (const svc of services) {
       const pagePath = `services/${svc}`;
       if (!existsSync(join(DIST, pagePath, 'index.html'))) continue;
       const $ = loadPage(pagePath);
+      if (AUDITED.has(pagePath)) {
+        if ($('[data-sourced-facts]').length === 0) missing.push(svc);
+        continue;
+      }
       if (extractFaqJsonLdQuestions($).length === 0) missing.push(svc);
     }
     expect(

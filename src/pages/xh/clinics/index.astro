@@ -4,6 +4,7 @@
  * Province names, facility counts and the emergency numbers 10177 / 112 are carried across
  * unchanged. Per-province pages are English only, so those links stay un-prefixed.
  */
+import { own } from '../../../lib/own.mjs';
 import Base from '../../../layouts/Base.astro';
 import { facilities, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
 import { localePath } from '../../../i18n/config';
@@ -86,7 +87,7 @@ const faqJsonLd = {
 ---
 <Base
   title="Iikliniki Zikarhulumente ngePhondo — Clinic Finder SA"
-  description={`Jonga iikliniki nezibhedlele ezingama-${totalFacilities} kuwo onke amaphondo ali-9 oMzantsi Afrika. Fumana amaziko anee-ARV, ukhathalelo lokukhulelwa, unyango lwe-TB, neenkonzo ezingxamisekileyo.`}
+  description={`Jonga iikliniki nezibhedlele ezingama-${own(totalFacilities)} kuwo onke amaphondo ali-9 oMzantsi Afrika. Fumana amaziko anee-ARV, ukhathalelo lokukhulelwa, unyango lwe-TB, neenkonzo ezingxamisekileyo.`}
   jsonLd={[faqJsonLd, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ikhaya', item: 'https://clinicfinder.co.za/xh' }, { '@type': 'ListItem', position: 2, name: 'Amaphondo' }] }]}
 >
   <div class="container" style="padding: 32px 0;">
@@ -95,7 +96,7 @@ const faqJsonLd = {
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Iikliniki Zikarhulumente ngePhondo</h1>
     <p style="color: var(--text-muted); margin-bottom: 24px; max-width: 640px; line-height: 1.6;">
-      Le sayithi idwelisa amaziko angama-{totalFacilities.toLocaleString()} kumaphondo ali-9. Kuwo, angama-{total24h} abhalwe njengavulekileyo iiyure ezingama-24. Khetha iphondo apha ngezantsi ukubona zonke iikliniki, amaziko empilo ekuhlaleni, nezibhedlele esizidwelisayo kuloo ndawo.
+      Le sayithi idwelisa amaziko angama-{own(totalFacilities.toLocaleString())} kumaphondo ali-9. Kuwo, angama-{own(total24h)} abhalwe njengavulekileyo iiyure ezingama-24. Khetha iphondo apha ngezantsi ukubona zonke iikliniki, amaziko empilo ekuhlaleni, nezibhedlele esizidwelisayo kuloo ndawo.
     </p>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px;">
@@ -103,7 +104,7 @@ const faqJsonLd = {
         <a href={`/clinics/${p.slug}`} class="card" style="text-decoration: none; color: var(--text);">
           <strong style="font-size: 1.1rem;">{p.name}</strong>
           <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
-            amaziko angama-{p.count} · angama-{p.twentyFourHour} abhalwe iiyure ezingama-24
+            amaziko angama-{own(p.count)} · angama-{p.twentyFourHour} abhalwe iiyure ezingama-24
           </div>
         </a>
       ))}
@@ -122,7 +123,7 @@ const faqJsonLd = {
         <li><strong>Isibhedlele Esiphakamileyo</strong> ({typeBreakdown['tertiary_hospital'] || 0}) — Utyando lwengqondo, utyando lwentliziyo, ukufakelwa kwamalungu omzimba, unyango lwe-radiation. Ngokuthunyelwa kuphela.</li>
       </ol>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
-        Okwahlukileyo: xa kukho ingxaki engxamisekileyo yempilo, yiya ngqo kwisibhedlele esikufuphi esinecandelo le-casualty elivula iiyure ezingama-24. Akufuneki ncwadi yokuthunyelwa. Fowunela <a href="tel:10177">10177</a> ufuna i-ambulensi okanye u-<a href="tel:112">112</a> kwifowuni nayiphi na (isebenza nangaphandle kwe-airtime).
+        Okwahlukileyo: xa kukho ingxaki engxamisekileyo yempilo, yiya ngqo kwisibhedlele esikufuphi esinecandelo le-casualty elivula iiyure ezingama-24. Akufuneki ncwadi yokuthunyelwa. Fowunela <a href="tel:10177">10177</a> ufuna i-ambulensi okanye u-<a href="tel:112">112</a> kwifowuni nayiphi na.
       </p>
     </section>
 
@@ -130,7 +131,7 @@ const faqJsonLd = {
       <h2 style="font-size: 1.15rem; margin-bottom: 16px;">Uhlalutyo lwamaziko elizwe lonke</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
         {Object.entries(typeBreakdown).sort((a, b) => b[1] - a[1]).map(([type, count]) => (
-          <span class="chip chip--type">{TYPE_LABEL_XH[type] ?? type} ({count})</span>
+          <span class="chip chip--type">{TYPE_LABEL_XH[type] ?? type} ({own(count)})</span>
         ))}
       </div>
       <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">

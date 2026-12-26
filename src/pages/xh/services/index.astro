@@ -5,6 +5,7 @@
  * are carried across unchanged. Per-service pages are English only, so those links stay
  * un-prefixed.
  */
+import { own } from '../../../lib/own.mjs';
 import Base from '../../../layouts/Base.astro';
 import { facilities, serviceCorpus, providesService, serviceOnRecord, SERVICE_MAP } from '../../../data/helpers';
 import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
@@ -58,7 +59,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Iinkonzo Zempilo Kwiikliniki Zikarhulumente — Clinic Finder SA',
-  description: `Fumana iikliniki zikarhulumente ngenkonzo kumaziko angama-${totalFacilities} eMzantsi Afrika.`,
+  description: `Fumana iikliniki zikarhulumente ngenkonzo kumaziko angama-${own(totalFacilities)} eMzantsi Afrika.`,
   url: 'https://clinicfinder.co.za/xh/services',
   mainEntity: {
     '@type': 'ItemList',

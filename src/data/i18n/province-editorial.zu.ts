@@ -113,7 +113,7 @@ export const PROVINCE_EDITORIAL_ZU: Record<string, ProvinceEditorial> = {
       healthDeptPhone: '011 355 3000',
       healthDeptName: 'Gauteng Department of Health (Johannesburg)',
       ambulance: '10177',
-      crisisLine: '0800 012 322 (umugqa wezimo eziphuthumayo zempilo yengqondo wase-Gauteng)',
+      crisisLine: '0800 567 567 (SADAG)',
       complaintsLine: '011 355 3015',
     },
     districtHighlights: [
@@ -306,7 +306,7 @@ export const PROVINCE_EDITORIAL_ZU: Record<string, ProvinceEditorial> = {
   },
 
   'Northern Cape': {
-    intro: `I-Northern Cape yisifundazwe esikhulu kunazo zonke ngobubanzi eNingizimu Afrika kodwa sinabantu abambalwa kunazo zonke, sinabantu abayizigidi ezingu-1.3 kuphela endaweni eyomile engamakhilomitha angu-373,000. Izikhungo zomphakathi ezisohlwini lapha zisabalele kancane. I-Robert Mangaliso Sobukwe Hospital eKimberley yisikhungo esiyinhloko sokuthunyelwa. Amabanga phakathi kwezikhungo makhulu kakhulu: iziguli ezisezindaweni zase-Namakwa noma e-Green Kalahari zingahamba amakhilomitha angu-200+ ukufinyelela isibhedlela. Bheka uhlu ukuze uthole <a href="/services/emergency">izinsizakalo zamahora angu-24</a> ngaphambi kokuhamba. Ezimweni eziphuthumayo ezindaweni ezikude, shayela u-10177 — i-EMS yehelikhopta iyatholakala emacaleni abucayi.`,
+    intro: `I-Northern Cape yisifundazwe esikhulu kunazo zonke ngobubanzi eNingizimu Afrika kodwa sinabantu abambalwa kunazo zonke, sinabantu abayizigidi ezingu-1.3 kuphela endaweni eyomile engamakhilomitha angu-373,000. Izikhungo zomphakathi ezisohlwini lapha zisabalele kancane. I-Robert Mangaliso Sobukwe Hospital eKimberley yisikhungo esiyinhloko sokuthunyelwa. Amabanga phakathi kwezikhungo makhulu kakhulu: iziguli ezisezindaweni zase-Namakwa noma e-Green Kalahari zingahamba amakhilomitha angu-200+ ukufinyelela isibhedlela. Bheka uhlu ukuze uthole <a href="/services/emergency">izinsizakalo zamahora angu-24</a> ngaphambi kokuhamba. Ezimweni eziphuthumayo ezindaweni ezikude, shayela u-10177.`,
     healthTips: [
       { title: 'Ukuhlela uhambo lwamahlelo', text: 'E-Northern Cape, ukuphuthelwa ihlelo lomtholampilo kungasho ukulinda amasonto ukuze uthole elilandelayo. Hlela ezokuhamba kusengaphambili, futhi ubuze umtholampilo wakho ngokubonisana ngocingo ekulandeleleni okungadingi ukuhlolwa komzimba.' },
       { title: 'Ukushisa okukhulu nokoma', text: 'Amazinga okushisa asehlobo e-Northern Cape adlula njalo amadigri angu-40 e-Celsius. Ukoma nokuquleka ngenxa yokushisa kuyizingozi zangempela, ikakhulukazi kwabadala nasezinganeni. Phuza amanzi njalo futhi ufune umthunzi — imitholampilo ibona ukwanda kwezifo ezihambisana nokushisa kusukela kuNovember kuya kuFebruary.' },

@@ -1,0 +1,1081 @@
+{
+ "_comment": "The only article figures and phone numbers that may be published (src/lib/source-gate.mjs). Each needs the page that states it and the date it was checked. Never add one from memory.",
+ "numbers": [
+  {
+   "number": "10177",
+   "organisation": "Western Cape Government Health",
+   "publisher": "Western Cape Government Health",
+   "url": "https://www.westerncape.gov.za/health-wellness/know-who-you-can-call-emergency",
+   "quote": "Ambulance 10177",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "112",
+   "organisation": "Western Cape Government Health",
+   "publisher": "Western Cape Government Health",
+   "url": "https://www.westerncape.gov.za/health-wellness/know-who-you-can-call-emergency",
+   "quote": "Cell Phone Emergency 112 (MTN, Vodacom, Cell C and Telkom)",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "10111",
+   "organisation": "South African Police Service (via gov.za)",
+   "publisher": "South African Police Service (via gov.za)",
+   "url": "https://www.gov.za/faq/justice-and-crime-prevention/where-can-i-find-organisation-offers-assistance-victims-violence",
+   "quote": "SAPS emergency number: 10111",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "0800 567 567",
+   "organisation": "SADAG",
+   "publisher": "SADAG",
+   "url": "https://www.sadag.org/",
+   "quote": "24-HOUR TOLL-FREE EMERGENCY HELPLINES Suicide Crisis Helpline 0800 567 567",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "0861 555 777",
+   "organisation": "Poisons Information Helpline of the Western Cape (AfriTox)",
+   "publisher": "Poisons Information Helpline of the Western Cape (AfriTox)",
+   "url": "https://www.afritox.co.za/",
+   "quote": "Members of the public needing advice on possible poisoning need to phone the Poisons Information Helpline of the Western Cape on +27 861 555 777 (24 hours)",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "0800 428 428",
+   "organisation": "Department of Social Development GBV Command Centre",
+   "publisher": "Department of Social Development GBV Command Centre",
+   "url": "https://www.gov.za/about-government/government-call-centres-and-help-lines",
+   "quote": "A 24-hour call centre dedicated to provide support and counselling to victims of Gender-Based Violence - 0800 428 428",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "116",
+   "organisation": "Childline South Africa",
+   "publisher": "Childline South Africa",
+   "url": "https://www.childlinesa.org.za/contact/",
+   "quote": "our Helpline remains available 24X7 for Counselling on 116",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "0861 322 322",
+   "organisation": "LifeLine South Africa",
+   "publisher": "LifeLine South Africa",
+   "url": "https://www.lifeline.org.za/",
+   "quote": "This line operates 24 hours / 7 days per week – feel free to call us for more information and counselling. 0861-322-322",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "0800 012 322",
+   "organisation": "National Department of Health / LifeLine",
+   "publisher": "National Department of Health / LifeLine",
+   "url": "https://www.lifeline.org.za/",
+   "quote": "Call or WhatsApp chat with us on our toll-free line 24hrs/7days per week for more information and counselling: 0800-012-322",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "021 447 9762",
+   "organisation": "Rape Crisis Cape Town Trust",
+   "publisher": "Rape Crisis Cape Town Trust",
+   "url": "https://rapecrisis.org.za/",
+   "quote": "Call our 24-hour Helpline: 021 447 9762",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "0800 117 785",
+   "organisation": "Marie Stopes South Africa",
+   "publisher": "Marie Stopes South Africa",
+   "url": "https://www.mariestopes.org.za/",
+   "quote": "call our toll-free number 0800 11 77 85",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "0800 121 314",
+   "organisation": "Department of Social Development (published by SADAG)",
+   "publisher": "Department of Social Development (published by SADAG)",
+   "url": "https://www.sadag.org/",
+   "quote": "24-HOUR TOLL-FREE EMERGENCY HELPLINES Suicide Crisis Helpline 0800 567 567 Department of Social Development Substance Abuse Helpline 0800 12 13 14",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "021 422 1700",
+   "organisation": "Treatment Action Campaign",
+   "publisher": "Treatment Action Campaign",
+   "url": "https://www.tac.org.za/contact/",
+   "quote": "National Office Address 10th Floor, 85 Main Street, Marshalltown, Johannesburg, 2001 Phone no. 021 422 1700",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "011 356 4100",
+   "organisation": "SECTION27",
+   "publisher": "SECTION27",
+   "url": "https://section27.org.za/contact/",
+   "quote": "info@section27.org.za Contact Us 011 356 4100",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "084 855 7867",
+   "organisation": "Stop Stockouts Project",
+   "publisher": "Stop Stockouts Project",
+   "url": "https://stockouts.org/",
+   "quote": "To report medicine stockouts and shortages: Send a Please Call Me, SMS, or Phone 084 855 7867",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "021 422 1586",
+   "organisation": "Heart and Stroke Foundation South Africa",
+   "publisher": "Heart and Stroke Foundation South Africa",
+   "url": "https://www.heartfoundation.co.za/",
+   "quote": "Contact Us Unit 5B, 5th Floor, Graphic Centre, 5 Buiten Street, Cape Town, 8001 021 422 1586",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "084 124",
+   "organisation": "ER24",
+   "publisher": "ER24",
+   "url": "https://www.er24.co.za/en/corporate/emergency.html",
+   "quote": "Call ER24 on 084 124",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "082 911",
+   "organisation": "Netcare 911",
+   "publisher": "Netcare 911",
+   "url": "https://www.netcare.co.za/News-Hub/Articles/what-to-do-when-faced-with-a-medical-emergency",
+   "quote": "Contact Netcare 911 on the national number: 082 911",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "011 642 4345",
+   "organisation": "POWA (via gov.za)",
+   "publisher": "POWA (via gov.za)",
+   "url": "https://www.gov.za/about-government/government-call-centres-and-help-lines",
+   "quote": "People Opposing Women Abuse (POWA) Tel: 011 642 4345",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "033 395 2111",
+   "organisation": "KwaZulu-Natal Department of Health",
+   "publisher": "KwaZulu-Natal Department of Health",
+   "url": "https://www.kznhealth.gov.za/contact-us/",
+   "quote": "Telephone Number: (033) 395 2111 (switchboard)",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "015 293 6000",
+   "organisation": "Limpopo Department of Health",
+   "publisher": "Limpopo Department of Health",
+   "url": "https://www.limpopo.gov.za/docs/PAIA_MANUAL_DEPARTMENT_OF_HEALTH.pdf",
+   "quote": "Telephone 015 293 – 6000",
+   "checked": "2026-12-26"
+  },
+  {
+   "number": "076 882 2775",
+   "organisation": "SADAG (listed as the Cipla Mental Health WhatsApp line)",
+   "publisher": "SADAG (listed as the Cipla Mental Health WhatsApp line)",
+   "url": "https://www.sadag.org/",
+   "quote": "WHATSAPP NUMBERS 8AM – 5PM Cipla Mental Health 076 882 2775",
+   "checked": "2026-12-26"
+  }
+ ],
+ "claims": [
+  {
+   "pages": [
+    "guides/medical-emergency-guide",
+    "services/emergency"
+   ],
+   "urgent": true,
+   "en": "Call 10177 for an ambulance. From a cellphone you can also call 112.",
+   "xh": "Fowunela i-ambulensi ku-10177. Kwiselfowuni ungafowunela no-112.",
+   "zu": "Shayela i-ambulensi ku-10177. Kumakhalekhukhwini ungashayela no-112.",
+   "publisher": "Western Cape Government",
+   "document": "Know who you can call in an emergency",
+   "url": "https://www.westerncape.gov.za/health-wellness/know-who-you-can-call-emergency",
+   "quote": "Ambulance 10177 ... Cell Phone Emergency 112",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/medical-emergency-guide",
+    "services/emergency"
+   ],
+   "urgent": true,
+   "en": "Call 10111 for the police.",
+   "xh": "Fowunela amapolisa ku-10111.",
+   "zu": "Shayela amaphoyisa ku-10111.",
+   "publisher": "Western Cape Government",
+   "document": "Know who you can call in an emergency",
+   "url": "https://www.westerncape.gov.za/health-wellness/know-who-you-can-call-emergency",
+   "quote": "Police Flying Squad 10111",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/medical-emergency-guide",
+    "services/emergency",
+    "services/child-health"
+   ],
+   "urgent": true,
+   "en": "If someone may have been poisoned, call the Poisons Information Helpline on 0861 555 777.",
+   "xh": "Ukuba umntu usenokuba utyhefiwe, fowunela i-Poisons Information Helpline ku-0861 555 777.",
+   "zu": "Uma umuntu kungenzeka ukuthi udle ushevu, shayela i-Poisons Information Helpline ku-0861 555 777.",
+   "publisher": "Western Cape Government",
+   "document": "Know who you can call in an emergency",
+   "url": "https://www.westerncape.gov.za/health-wellness/know-who-you-can-call-emergency",
+   "quote": "Poisons Information Helpline of the Western Cape 0861 555 777",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/medical-emergency-guide",
+    "services/emergency"
+   ],
+   "urgent": true,
+   "en": "A severe allergic reaction can be life-threatening. Get emergency care immediately.",
+   "xh": "Ukwaliwa ngumzimba okuqatha kungabeka ubomi esichengeni. Fumana uncedo olungxamisekileyo ngoko nangoko.",
+   "zu": "Ukungezwani komzimba okunzima kungabeka impilo engozini. Thola usizo oluphuthumayo ngokushesha.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 21, August 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/08/Primary-Healthcare-Chapter-21-Emergencies-and-Injuries-with-supporting-NEMLC-Report-2025-9-Review-18-August-2026.pdf",
+   "quote": "Immediate reactions are usually the most severe and/or life-threatening",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/medical-emergency-guide",
+    "services/emergency"
+   ],
+   "urgent": true,
+   "en": "Treat every snakebite as dangerous and get medical help. Do not tie a tourniquet.",
+   "xh": "Thatha konke ukulunywa yinyoka njengokuyingozi uze ufune uncedo lwezonyango. Musa ukubophelela i-tourniquet.",
+   "zu": "Thatha konke ukulunywa yinyoka njengokuyingozi futhi uthole usizo lwezokwelapha. Ungabopheli i-tourniquet.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 21, August 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/08/Primary-Healthcare-Chapter-21-Emergencies-and-Injuries-with-supporting-NEMLC-Report-2025-9-Review-18-August-2026.pdf",
+   "quote": "all snakebites should be considered dangerous until proven otherwise ... Do not apply a tourniquet",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/medical-emergency-guide",
+    "services/emergency"
+   ],
+   "urgent": false,
+   "en": "No hospital or clinic, public or private, may refuse you emergency medical treatment.",
+   "xh": "Asikho isibhedlele okanye ikliniki, kawonke-wonke okanye yabucala, enokwala ukukunika unyango olungxamisekileyo.",
+   "zu": "Asikho isibhedlela noma umtholampilo, womphakathi noma ozimele, ongenqaba ukukunika ukwelashwa okuphuthumayo.",
+   "publisher": "South African Government",
+   "document": "National Health Act 61 of 2003",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a61-03.pdf",
+   "quote": "may not refuse a person emergency medical treatment",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hiv-testing-guide",
+    "services/hiv-testing",
+    "guides/how-to-get-arvs",
+    "services/arvs",
+    "guides/medical-emergency-guide",
+    "services/emergency"
+   ],
+   "urgent": true,
+   "en": "If you may have been exposed to HIV, ask for PEP (medicine to prevent infection) immediately. It should start within 24 hours if possible, and no later than 72 hours.",
+   "xh": "Ukuba usenokuba uchanabeke kwi-HIV, cela i-PEP (iyeza lokuthintela usulelo) ngoko nangoko. Kufuneka iqale kwiiyure ezingama-24 ukuba kunokwenzeka, ingadluli kwiiyure ezingama-72.",
+   "zu": "Uma kungenzeka ukuthi uchayeke ku-HIV, cela i-PEP (umuthi wokuvimbela ukutheleleka) ngokushesha. Kufanele iqale emahoreni angu-24 uma kungenzeka, futhi ingadluli emahoreni angu-72.",
+   "publisher": "National Department of Health",
+   "document": "PEP guidelines supplement, 2025",
+   "url": "https://www.myprep-learning.co.za/wp-content/uploads/2026/02/PEP_Guidelines-Supplement-2025.pdf",
+   "quote": "PEP should ideally be started within 24 hours of a potential exposure to HIV and no later than 72 hours",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hiv-testing-guide",
+    "services/hiv-testing"
+   ],
+   "urgent": false,
+   "en": "PEP is taken for 28 days.",
+   "xh": "I-PEP ithathwa iintsuku ezingama-28.",
+   "zu": "I-PEP iphuzwa izinsuku ezingu-28.",
+   "publisher": "National Department of Health",
+   "document": "PEP fact sheet, November 2022",
+   "url": "https://www.health.gov.za/wp-content/uploads/2025/05/PEP-Fact-Sheet.pdf",
+   "quote": "PEP is taken for 28 days after possible exposure to HIV",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hiv-testing-guide",
+    "services/hiv-testing",
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "HIV is confirmed only when 3 tests in a row are positive.",
+   "xh": "I-HIV iqinisekiswa kuphela xa iimvavanyo ezi-3 ezilandelelanayo zibonisa ukuba unayo.",
+   "zu": "I-HIV iqinisekiswa kuphela uma ukuhlolwa oku-3 okulandelanayo kukhombisa ukuthi unayo.",
+   "publisher": "National Department of Health",
+   "document": "National HIV Testing Services Policy 2025",
+   "url": "https://www.sahivsoc.org/Files/SA-HTS-Policy-2025.pdf",
+   "quote": "screening test reactive; confirmatory test 1 reactive; confirmatory test 2 reactive",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hiv-testing-guide",
+    "services/hiv-testing"
+   ],
+   "urgent": false,
+   "en": "If a self-test is positive, go to a clinic to have it confirmed.",
+   "xh": "Ukuba uvavanyo ozenzele lona lubonisa ukuba une-HIV, yiya ekliniki luqinisekiswe.",
+   "zu": "Uma ukuzihlola kukhombisa ukuthi une-HIV, iya emtholampilo kuqinisekiswe.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "need to be confirmed through the national testing algorithm",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hiv-testing-guide",
+    "services/hiv-testing"
+   ],
+   "urgent": false,
+   "en": "Adults should test for HIV every year, or more often after possible exposure.",
+   "xh": "Abantu abadala bamele bavavanyele i-HIV minyaka le, okanye rhoqo ngakumbi emva kokuba besenokuba bechanabekile.",
+   "zu": "Abantu abadala kufanele bahlolele i-HIV minyaka yonke, noma kaningi uma kungenzeka ukuthi bachayekile.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "Annually or more frequently, based on recent exposure",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hiv-testing-guide",
+    "services/hiv-testing",
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "Government health facilities must treat everyone, and offer HIV testing, prevention and treatment free of charge.",
+   "xh": "Amaziko empilo karhulumente kufuneka anyange wonke umntu, aze anikeze uvavanyo, uthintelo nonyango lwe-HIV simahla.",
+   "zu": "Izikhungo zezempilo zikahulumeni kufanele zelaphe wonke umuntu, futhi zinikeze ukuhlolwa, ukuvimbela nokwelashwa kwe-HIV mahhala.",
+   "publisher": "National Department of Health",
+   "document": "National HIV Testing Services Policy 2025",
+   "url": "https://www.sahivsoc.org/Files/SA-HTS-Policy-2025.pdf",
+   "quote": "All government health care facilities must treat everyone and offer information, counselling, HIV testing, prevention, and treatment services free of charge",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hiv-testing-guide",
+    "services/hiv-testing"
+   ],
+   "urgent": false,
+   "en": "If you take PrEP pills to prevent HIV, you need 7 days in a row before you are fully protected.",
+   "xh": "Ukuba usela iipilisi ze-PrEP ukuthintela i-HIV, kufuneka iintsuku ezi-7 zilandelelana ngaphambi kokuba ukhuseleke ngokupheleleyo.",
+   "zu": "Uma uphuza amaphilisi e-PrEP ukuvimbela i-HIV, udinga izinsuku ezingu-7 zilandelana ngaphambi kokuba uvikeleke ngokugcwele.",
+   "publisher": "National Department of Health",
+   "document": "Oral PrEP guidelines, 2021",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2022-08/PrEP%20Guidelines%20Update%2012%20%20Nov%20%202021%20Final.pdf",
+   "quote": "7 consecutive days of PrEP are needed before achieving full",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "You can start ARVs on the same day, before blood results are back, if you have no signs of TB, meningitis or kidney disease.",
+   "xh": "Ungaqala ii-ARV kwangolo suku, phambi kokuba zibuye iziphumo zegazi, ukuba akunazimpawu ze-TB, ze-meningitis okanye zesifo sezintso.",
+   "zu": "Ungaqala ama-ARV ngalo lolo suku, ngaphambi kokuba kubuye imiphumela yegazi, uma ungenazo izimpawu ze-TB, ze-meningitis noma zesifo sezinso.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "laboratory results do not need to be available to start clients on ART on the same day, provided they have no clinical evidence of TB, meningitis or renal disease",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "The preferred first treatment for adults and adolescents is TLD, a combined tablet taken once a day.",
+   "xh": "Unyango lokuqala olukhethwayo kubantu abadala nakwabafikisayo yi-TLD, ipilisi edibeneyo eselwa kanye ngosuku.",
+   "zu": "Ukwelashwa kokuqala okukhethwayo kwabadala nentsha i-TLD, iphilisi elihlanganisiwe eliphuzwa kanye ngosuku.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "The preferred first-line ART regimen is ... once-daily, well-tolerated, fixed-dose combination regimen",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "If you miss a dose of ARVs, take it as soon as you remember.",
+   "xh": "Ukuba uphosa idosi yee-ARV, yisele kwangoko nje ukuba ukhumbule.",
+   "zu": "Uma weqa umthamo wama-ARV, wuphuze ngokushesha lapho ukhumbula.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "Advise them to take the treatment as soon as they remember",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "If you stopped taking ARVs, go back. The clinic should restart you on the same day unless there is a medical reason to wait.",
+   "xh": "Ukuba uyekile ukusela ii-ARV, buyela. Ikliniki imele ikuqalise kwakhona kwangolo suku ngaphandle kokuba kukho isizathu sonyango sokulinda.",
+   "zu": "Uma uyekile ukuphuza ama-ARV, buyela. Umtholampilo kufanele ukuqalise futhi ngalo lolo suku ngaphandle uma kunesizathu sezokwelapha sokulinda.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "Unless there is a clinical indication to defer ART, restart ART on the ... same day (switch to TLD",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "If you go to a different clinic from your usual one, it must give you a full supply of ARVs that day.",
+   "xh": "Ukuba uya kwikliniki engeyiyo oqhele ukuya kuyo, kufuneka ikunike umthamo opheleleyo wee-ARV ngalo mini.",
+   "zu": "Uma uya emtholampilweni ongewona ojwayele ukuya kuwo, kufanele ukunike ama-ARV aphelele ngalolo suku.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "If a patient arrives from a different facility, they must be provided with a full supply of treatment on the day of presentation",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "If TLD keeps you awake at night, take it in the morning.",
+   "xh": "Ukuba i-TLD ikwenza ungalali ebusuku, yisele kusasa.",
+   "zu": "Uma i-TLD ikwenza ungalali ebusuku, yiphuze ekuseni.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "if the client develops insomnia, TLD should be taken in the morning",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": true,
+   "en": "If your eyes or skin turn yellow while you are on TB treatment, get medical help the same day.",
+   "xh": "Ukuba amehlo okanye ulusu lwakho luba tyheli ngelixa ukunyango lwe-TB, fumana uncedo lwezonyango kwangolo suku.",
+   "zu": "Uma amehlo noma isikhumba sakho siba phuzi ngenkathi welashelwa i-TB, thola usizo lwezokwelapha ngalo lolo suku.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 17, November 2025",
+   "url": "https://www.health.gov.za/wp-content/uploads/2025/12/Primary-Healthcare-Chapter-17-Respiratory-Conditions-V1.0-4C-27-November-2025.docx",
+   "quote": "If jaundiced, stop TB treatment ... urgent (same day)",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": true,
+   "en": "If your eyesight changes while you are on TB treatment, go back to the clinic immediately.",
+   "xh": "Ukuba ukubona kwakho kuyatshintsha ngelixa ukunyango lwe-TB, buyela ekliniki ngoko nangoko.",
+   "zu": "Uma ukubona kwakho kushintsha ngenkathi welashelwa i-TB, buyela emtholampilo ngokushesha.",
+   "publisher": "National Department of Health",
+   "document": "Basic TB training manual, October 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Participant%20Manual%20-%20Basic%20TB%20training%201024_0.pdf",
+   "quote": "Visual impairment/ loss ... Stop treatment immediately",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "Ask for a TB test if you have: a cough for 2 weeks or more (any cough if you have HIV), fever for more than 2 weeks, drenching night sweats, or weight loss you cannot explain.",
+   "xh": "Cela uvavanyo lwe-TB ukuba: ukhohlela iiveki ezi-2 nangaphezulu (nakuphi na ukukhohlela ukuba une-HIV), unefiva iiveki ezingaphezu kwe-2, ubila kakhulu ebusuku, okanye uhla emzimbeni ungasazi isizathu.",
+   "zu": "Cela ukuhlolelwa i-TB uma: ukhwehlela amasonto angu-2 noma ngaphezulu (noma yikuphi ukukhwehlela uma une-HIV), unemfiva amasonto angaphezu kuka-2, ujuluka kakhulu ebusuku, noma wehla emzimbeni ungazi ukuthi kungani.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "Persistent cough of 2 weeks or more or any duration if HIV positive ... Fever for more than two weeks ... Drenching night sweats ... Unexplained weight loss",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "TB testing and treatment are free at public clinics and hospitals.",
+   "xh": "Uvavanyo nonyango lwe-TB lusimahla kwiikliniki nezibhedlele zikarhulumente.",
+   "zu": "Ukuhlolwa nokwelashwa kwe-TB kumahhala emitholampilo nasezibhedlela zikahulumeni.",
+   "publisher": "South African Government",
+   "document": "What is TB and where can I get treatment?",
+   "url": "https://www.gov.za/faq/health/what-tb-and-where-can-i-get-treatment",
+   "quote": "Free TB testing and treatment are available at public clinics and hospitals",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "Standard TB treatment takes 6 months. The clinic decides if yours should be shorter or longer.",
+   "xh": "Unyango oluqhelekileyo lwe-TB luthatha iinyanga ezi-6. Ikliniki yiyo egqiba ukuba olwakho lube lufutshane okanye lube lude na.",
+   "zu": "Ukwelashwa okuvamile kwe-TB kuthatha izinyanga ezingu-6. Umtholampilo yiwo onquma ukuthi okwakho kufanele kube kufushane noma kube kude yini.",
+   "publisher": "National Department of Health",
+   "document": "Basic TB training manual, October 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Participant%20Manual%20-%20Basic%20TB%20training%201024_0.pdf",
+   "quote": "The recommended standard treatment is 6 months",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "The number of TB tablets you take each day depends on your weight. Take the number the clinic gives you.",
+   "xh": "Inani leepilisi ze-TB ozisela suku ngalunye lixhomekeke kubunzima bomzimba wakho. Sela inani olinikwe yikliniki.",
+   "zu": "Inani lamaphilisi e-TB owaphuza usuku ngalunye lincike esisindweni sakho. Phuza inani olinikwe umtholampilo.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 17, November 2025",
+   "url": "https://www.health.gov.za/wp-content/uploads/2025/12/Primary-Healthcare-Chapter-17-Respiratory-Conditions-V1.0-4C-27-November-2025.docx",
+   "quote": "30–37 kg ... 38–54 kg ... 55–70 kg ... 71",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "Take TB tablets at least 30 minutes before food. If they upset your stomach, you may take them with a light meal.",
+   "xh": "Sela iipilisi ze-TB ubuncinane imizuzu engama-30 phambi kokutya. Ukuba ziphazamisa isisu sakho, ungazisela nokutya okulula.",
+   "zu": "Phuza amaphilisi e-TB okungenani imizuzu engu-30 ngaphambi kokudla. Uma ephazamisa isisu sakho, ungawaphuza nokudla okulula.",
+   "publisher": "National Department of Health",
+   "document": "Basic TB training manual, October 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Participant%20Manual%20-%20Basic%20TB%20training%201024_0.pdf",
+   "quote": "at least 30 minutes before food ... If it irritates your stomach, you may take the tablets with a light meal",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "If you forget your TB tablets, take them as soon as you remember on the same day. Do not take a double dose.",
+   "xh": "Ukuba ulibele iipilisi zakho ze-TB, zisele kwangoko nje ukuba ukhumbule ngalo mini. Musa ukusela idosi ephindwe kabini.",
+   "zu": "Uma ukhohlwe amaphilisi akho e-TB, waphuze ngokushesha lapho ukhumbula ngalo lolo suku. Ungaphuzi umthamo ophindwe kabili.",
+   "publisher": "National Department of Health",
+   "document": "Basic TB training manual, October 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Participant%20Manual%20-%20Basic%20TB%20training%201024_0.pdf",
+   "quote": "take them as soon as you remember on the same day ... Do not take a double",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "People with TB are no longer infectious after 2 weeks of the right treatment.",
+   "xh": "Abantu abane-TB abasasuleli emva kweeveki ezi-2 zonyango olufanelekileyo.",
+   "zu": "Abantu abane-TB abasathelelani ngemva kwamasonto angu-2 okwelashwa okufanele.",
+   "publisher": "National Department of Health",
+   "document": "TB in Children and Adolescents guideline, September 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Management%20of%20Paeds%20and%20Adol%20Tuberculosis%20Guideline%20%20v6%20202409118%20signed%20WEBview%20%281%29_0.pdf",
+   "quote": "Patients are no longer infectious after two weeks of appropriate TB treatment",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "People of any age who have been in close contact with someone with TB should be offered medicine to prevent TB.",
+   "xh": "Abantu bayo nayiphi na iminyaka abebesondelelene nomntu one-TB bamele banikwe iyeza lokuthintela i-TB.",
+   "zu": "Abantu bayo yonke iminyaka abebesondelene nomuntu one-TB kufanele banikezwe umuthi wokuvimbela i-TB.",
+   "publisher": "National Department of Health",
+   "document": "Treatment of TB Infection guidelines, 2023",
+   "url": "https://www.samrc.ac.za/sites/default/files/2023-03/GuidelinesTreatmentTBinfection.pdf",
+   "quote": "All adult, adolescent, and child contacts. TPT should be offered regardless of HIV status and age",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb",
+    "guides/how-to-get-arvs",
+    "services/arvs"
+   ],
+   "urgent": false,
+   "en": "If you take ARVs, tell the nurse who treats you for TB. You may need an extra ARV tablet.",
+   "xh": "Ukuba usela ii-ARV, xelela umongikazi okunyangela i-TB. Usenokudinga ipilisi eyongezelelweyo ye-ARV.",
+   "zu": "Uma uphuza ama-ARV, tshela umhlengikazi okwelaphela i-TB. Ungase udinge iphilisi elengeziwe le-ARV.",
+   "publisher": "National Department of Health",
+   "document": "National Consolidated HIV Guidelines, May 2026",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "add DTG 50 mg 12 hours after TLD dose",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/tb-treatment-what-to-expect",
+    "services/tb"
+   ],
+   "urgent": false,
+   "en": "TB medicine can make contraceptive pills and implants work less well. Ask the nurse about another method.",
+   "xh": "Iyeza le-TB lingenza iipilisi zocwangciso nee-implant zingasebenzi kakuhle. Buza umongikazi ngenye indlela.",
+   "zu": "Umuthi we-TB ungenza amaphilisi okuvimbela ukukhulelwa nama-implant angasebenzi kahle. Buza umhlengikazi ngenye indlela.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 17, November 2025",
+   "url": "https://www.health.gov.za/wp-content/uploads/2025/12/Primary-Healthcare-Chapter-17-Respiratory-Conditions-V1.0-4C-27-November-2025.docx",
+   "quote": "Rifampicin may reduce the efficacy of low dose combined oral contraceptives and progestin-only implants",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation",
+    "services/child-health"
+   ],
+   "urgent": true,
+   "en": "Take your child to the nearest clinic if you see any of these danger signs: coughing and fast breathing (more than 50 breaths a minute); fever in a baby under 2 months; vomiting everything; diarrhoea with sunken eyes and a sunken soft spot on the head; shaking (convulsions); swollen ankles and feet; not moving or not waking up; not able to breastfeed.",
+   "xh": "Yisa umntwana wakho kwikliniki ekufutshane ukuba ubona nawuphi na kwezi mpawu zengozi: ukukhohlela nokuphefumla ngokukhawuleza (ngaphezu kokuphefumla oku-50 ngomzuzu); ifiva kusana olungaphantsi kweenyanga ezi-2; ukugabha yonke into; urhudo olunamehlo atshonileyo nokhakhayi olutshonileyo; ukuxhuzula; amaqatha neenyawo ezidumbileyo; ukungashukumi okanye ukungavuki; ukungakwazi ukuncanca.",
+   "zu": "Yisa ingane yakho emtholampilo oseduze uma ubona noma yiziphi zalezi zimpawu zengozi: ukukhwehlela nokuphefumula ngokushesha (ukuphefumula okungaphezu kuka-50 ngomzuzu); imfiva enganeni engaphansi kwezinyanga ezingu-2; ukuhlanza yonke into; uhudo olunamehlo ashonile nokhakhayi olushonile; ukudlikizela; amaqakala nezinyawo ezivuvukile; ukunganyakazi noma ukungavuki; ukungakwazi ukuncela.",
+   "publisher": "National Department of Health",
+   "document": "Road to Health Booklet User Guide, 2020",
+   "url": "https://www.health.gov.za/wp-content/uploads/2023/04/RTHB-USER-GUIDE-layout_PRINT-READY_12Aug2020.pdf",
+   "quote": "Danger signs! Take your child to the nearest clinic if you see any of the following",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "At birth: BCG (TB), polio (drops).",
+   "xh": "Ekuzalweni: BCG (TB), ipoliyo (amathontsi).",
+   "zu": "Ekuzalweni: BCG (TB), upholiyo (amaconsi).",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "At birth OPV0 BCG",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "6 weeks: polio (drops), rotavirus, 6-in-1, pneumococcal.",
+   "xh": "Iiveki ezi-6: ipoliyo (amathontsi), i-rotavirus, i-6-in-1, i-pneumococcal.",
+   "zu": "Amasonto angu-6: upholiyo (amaconsi), i-rotavirus, i-6-in-1, i-pneumococcal.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "6 weeks OPV1 RV1 Hexavalent (DTaP-IPV-HB-Hib)1 PCV1",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "10 weeks: 6-in-1.",
+   "xh": "Iiveki ezili-10: i-6-in-1.",
+   "zu": "Amasonto angu-10: i-6-in-1.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "10 weeks Hexavalent (DTaP-IPV-HB-Hib)2",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "14 weeks: rotavirus, 6-in-1, pneumococcal.",
+   "xh": "Iiveki ezili-14: i-rotavirus, i-6-in-1, i-pneumococcal.",
+   "zu": "Amasonto angu-14: i-rotavirus, i-6-in-1, i-pneumococcal.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "14 weeks RV2 Hexavalent (DTaP-IPV-HB-Hib)3 PCV2",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "6 months: measles and rubella.",
+   "xh": "Iinyanga ezi-6: imasisi ne-rubella.",
+   "zu": "Izinyanga ezingu-6: isimungumungwane ne-rubella.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "6 months Measles/Rubella1",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "9 months: pneumococcal.",
+   "xh": "Iinyanga ezili-9: i-pneumococcal.",
+   "zu": "Izinyanga ezingu-9: i-pneumococcal.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "9 months PCV3",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "12 months: measles and rubella.",
+   "xh": "Iinyanga ezili-12: imasisi ne-rubella.",
+   "zu": "Izinyanga ezingu-12: isimungumungwane ne-rubella.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "12 months Measles/Rubella2",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "18 months: 6-in-1.",
+   "xh": "Iinyanga ezili-18: i-6-in-1.",
+   "zu": "Izinyanga ezingu-18: i-6-in-1.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "18 months Hexavalent (DTaP-IPV-HB-Hib)4",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "6 years: tetanus, diphtheria and whooping cough (Tdap).",
+   "xh": "Iminyaka emi-6: itetanasi, idiphtheria nokhohlokhohlo (Tdap).",
+   "zu": "Iminyaka engu-6: itetanasi, idiphtheria nokhohlokhohlo (Tdap).",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "6 years Tdap",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "12 years: tetanus, diphtheria and whooping cough (Tdap).",
+   "xh": "Iminyaka eli-12: itetanasi, idiphtheria nokhohlokhohlo (Tdap).",
+   "zu": "Iminyaka engu-12: itetanasi, idiphtheria nokhohlokhohlo (Tdap).",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "12 years Tdap",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "Grade 5 girls aged 9 or older in public schools are offered 1 dose of the HPV vaccine at school.",
+   "xh": "Amantombazana akwiBanga 5 aneminyaka eli-9 nangaphezulu kwizikolo zikarhulumente anikwa idosi e-1 yesitofu se-HPV esikolweni.",
+   "zu": "Amantombazane eBanga 5 aneminyaka engu-9 noma ngaphezulu ezikoleni zikahulumeni anikezwa umthamo o-1 womgomo we-HPV esikoleni.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "A single dose is offered as part of the Integrated School Health programme to Grade 5 girls",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "If your child missed vaccines, go to the clinic as soon as you can. They should get all the missed doses that are right for their age.",
+   "xh": "Ukuba umntwana wakho uphose izitofu, yiya ekliniki kwangoko. Umele afumane zonke iidosi aziphosileyo ezifanele iminyaka yakhe.",
+   "zu": "Uma ingane yakho yeqe imigomo, iya emtholampilo ngokushesha. Kufanele ithole yonke imithamo eyeqile efanele iminyaka yayo.",
+   "publisher": "National Department of Health",
+   "document": "Road to Health Booklet User Guide, 2020",
+   "url": "https://www.health.gov.za/wp-content/uploads/2023/04/RTHB-USER-GUIDE-layout_PRINT-READY_12Aug2020.pdf",
+   "quote": "If a child has missed the scheduled doses for age, they should be vaccinated with all missed doses as appropriate for age",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "Rotavirus vaccine is not given after 24 weeks of age, so do not wait.",
+   "xh": "Isitofu se-rotavirus asinikwa emva kweeveki ezingama-24 zobudala, ngoko musa ukulinda.",
+   "zu": "Umgomo we-rotavirus awunikezwa ngemva kwamasonto angu-24 obudala, ngakho ungalindi.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Rotavirus vaccine should not be given after 24 weeks of age",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "If nobody is sure whether your child had a dose, the nurse gives it again. An extra dose is not harmful.",
+   "xh": "Ukuba akukho mntu uqinisekileyo ukuba umntwana wakho wayifumana na idosi, umongikazi uyayinika kwakhona. Idosi eyongezelelweyo ayinabungozi.",
+   "zu": "Uma kungekho muntu oqinisekayo ukuthi ingane yakho yawuthola yini umthamo, umhlengikazi uyawunikeza futhi. Umthamo owengeziwe awunangozi.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Give an extra dose if in doubt whether a child has had a certain dose or not, as extra doses are not harmful",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "Clinics should vaccinate on every day they are open, and should never turn a child away who needs a vaccine.",
+   "xh": "Iikliniki zimele zigonye yonke imihla ezivulwe ngayo, yaye azimele zimgxothe umntwana odinga isitofu.",
+   "zu": "Imitholampilo kufanele igome zonke izinsuku evulwa ngazo, futhi akufanele ixoshe ingane edinga umgomo.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Every clinic day is an immunisation day ... never turn a person away if an immunisation is needed",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "A mild illness with a temperature below 38.5°C is not a reason to delay a vaccine.",
+   "xh": "Ukugula okuncinci okunobushushu obungaphantsi kwama-38.5°C asisizathu sokulibazisa isitofu.",
+   "zu": "Ukugula okuncane okunezinga lokushisa elingaphansi kuka-38.5°C akusona isizathu sokubambezela umgomo.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Minor illness (without systemic illness and with a temperature below 38.5°C)",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/child-immunisation-schedule",
+    "services/immunisation"
+   ],
+   "urgent": false,
+   "en": "Stay at the clinic for 15 minutes after a vaccine so the nurse can watch for a reaction.",
+   "xh": "Hlala ekliniki imizuzu eli-15 emva kwesitofu ukuze umongikazi ajonge ukuba akukho kwaliwa ngumzimba na.",
+   "zu": "Hlala emtholampilo imizuzu engu-15 ngemva komgomo ukuze umhlengikazi abheke ukuthi akukho yini ukungezwani komzimba.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "observe clients for 15 minutes after a vaccination",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": true,
+   "en": "If you are pregnant, go to your clinic or hospital immediately if you have any of these 5 danger signs: severe headache; pain in your abdomen; water leaking from the vagina; any bleeding from the vagina; the baby is moving less.",
+   "xh": "Ukuba ukhulelwe, yiya ekliniki okanye esibhedlele ngoko nangoko ukuba unaluphi na kwezi mpawu zengozi zi-5: intloko ebuhlungu kakhulu; iintlungu esiswini; amanzi avuza kwilungu lobufazi; nakuphi na ukopha kwilungu lobufazi; umntwana ushukuma kancinci kunesiqhelo.",
+   "zu": "Uma ukhulelwe, iya emtholampilo noma esibhedlela ngokushesha uma unanoma yiziphi zalezi zimpawu zengozi ezingu-5: ikhanda elibuhlungu kakhulu; ubuhlungu besisu; amanzi avuza esithweni sangasese; noma yikuphi ukopha esithweni sangasese; ingane inyakaza kancane kunokujwayelekile.",
+   "publisher": "National Department of Health",
+   "document": "Maternal and Perinatal Care Guidelines, 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
+   "quote": "Five danger signs of pregnancy ... severe headache ... abdominal pain (not discomfort) ... drainage of liquor from the vagina ... vaginal bleeding irrespective of amount ... reduced fetal movements ... should report immediately to her clinic or hospital",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": true,
+   "en": "Go to a clinic or hospital the same day if you feel your unborn baby move fewer than 4 times an hour for 2 hours in a row.",
+   "xh": "Yiya ekliniki okanye esibhedlele kwangolo suku ukuba uva usana olungekazalwa lushukuma ngaphantsi kwamaxesha a-4 ngeyure kangangeeyure ezi-2 zilandelelana.",
+   "zu": "Iya emtholampilo noma esibhedlela ngalo lolo suku uma uzwa ingane engakazalwa inyakaza izikhathi ezingaphansi kuka-4 ngehora amahora angu-2 elandelana.",
+   "publisher": "National Department of Health",
+   "document": "Maternal and Perinatal Care Guidelines, 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
+   "quote": "urgent (same day) attendance at a health facility if there are reduced movements (less than 4 movements per that hour persist for 2 consecutive hours)",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": true,
+   "en": "After the birth, the mother must go to hospital immediately if she has: heavy bleeding, or bleeding that gets heavier; convulsions; fast or difficult breathing; fever and is too weak to get out of bed; severe pain in the abdomen.",
+   "xh": "Emva kokubeleka, umama makaye esibhedlele ngoko nangoko ukuba: wopha kakhulu, okanye ukopha kuyanda; uyaxhuzula; uphefumla ngokukhawuleza okanye nzima; unefiva yaye ubuthathaka kangangokuba akakwazi ukuvuka ebhedini; uneentlungu eziqatha esiswini.",
+   "zu": "Ngemva kokubeletha, umama kufanele aye esibhedlela ngokushesha uma: opha kakhulu, noma ukopha kwanda; edlikizela; ephefumula ngokushesha noma kanzima; enemfiva futhi ebuthakathaka kangangokuthi akakwazi ukuvuka embhedeni; enobuhlungu obukhulu besisu.",
+   "publisher": "National Department of Health",
+   "document": "Maternal and Perinatal Care Guidelines, 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
+   "quote": "Attention: Immediately to hospital ... bleeding increases rather than decreases after ... Convulsions ... Fast or difficult breathing ... Fever and too weak to get out of bed ... Severe abdominal pain",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity",
+    "services/child-health"
+   ],
+   "urgent": true,
+   "en": "Take a newborn baby to hospital immediately for: difficulty breathing; convulsions; fever or feeling cold; bleeding; diarrhoea; being very small; not feeding at all.",
+   "xh": "Sa usana olusandul' ukuzalwa esibhedlele ngoko nangoko ukuba: luphefumla nzima; luyaxhuzula; lunefiva okanye luyabanda; luyopha; lunorhudo; luncinci kakhulu; alutyi kwaphela.",
+   "zu": "Yisa usana olusanda kuzalwa esibhedlela ngokushesha uma: luphefumula kanzima; ludlikizela; lunemfiva noma lubanda; lopha; lunohudo; luncane kakhulu; lungadli nhlobo.",
+   "publisher": "National Department of Health",
+   "document": "Maternal and Perinatal Care Guidelines, 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
+   "quote": "Difficulty breathing ... Fever or feels cold ... Very small, just born ... Not feeding at all",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": false,
+   "en": "Go to the clinic as soon as you think you are pregnant, if possible before 14 weeks.",
+   "xh": "Yiya ekliniki kwangoko nje ukuba ucinga ukuba ukhulelwe, ukuba kunokwenzeka phambi kweeveki ezili-14.",
+   "zu": "Iya emtholampilo ngokushesha uma ucabanga ukuthi ukhulelwe, uma kungenzeka ngaphambi kwamasonto angu-14.",
+   "publisher": "National Department of Health",
+   "document": "Maternal and Perinatal Care Guidelines, 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
+   "quote": "A woman should visit her healthcare provider as soon as she suspects pregnancy ... (preferably <14 weeks)",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": false,
+   "en": "If your pregnancy has no known risks, you should have 8 clinic visits before the birth.",
+   "xh": "Ukuba ukukhulelwa kwakho akunabungozi baziwayo, umele ube notyelelo olu-8 ekliniki phambi kokubeleka.",
+   "zu": "Uma ukukhulelwa kwakho kungenazo izingozi ezaziwayo, kufanele ube nokuvakasha oku-8 emtholampilo ngaphambi kokubeletha.",
+   "publisher": "National Department of Health",
+   "document": "Maternal and Perinatal Care Guidelines, 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
+   "quote": "A Basic Antenatal Care plus schedule of 7 follow-up visits (8 visits in total) is provided for women without any risk factors",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": false,
+   "en": "State clinics must give free health services to pregnant and breastfeeding women who are not on a medical aid.",
+   "xh": "Iikliniki zikarhulumente kufuneka zinike iinkonzo zempilo simahla kwabasetyhini abakhulelweyo nabancancisayo abangekho kwi-medical aid.",
+   "zu": "Imitholampilo kahulumeni kufanele inikeze izinsizakalo zezempilo mahhala kwabesifazane abakhulelwe nabancelisayo abangekho ku-medical aid.",
+   "publisher": "South African Government",
+   "document": "National Health Act 61 of 2003",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a61-03.pdf",
+   "quote": "pregnant and lactating women and children below the age of ... who are not members or beneficiaries of medical aid schemes, with free health",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": false,
+   "en": "You should get 1 dose of the Tdap vaccine in each pregnancy, between 26 and 34 weeks.",
+   "xh": "Umele ufumane idosi e-1 yesitofu se-Tdap kukhulelwa ngakunye, phakathi kweeveki ezingama-26 nezingama-34.",
+   "zu": "Kufanele uthole umthamo o-1 womgomo we-Tdap ekukhulelweni ngakunye, phakathi kwamasonto angu-26 nangu-34.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, Chapter 13, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "a single dose of Tdap during each pregnancy between 26–34 weeks",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": false,
+   "en": "You have the right to have a person of your choice with you throughout labour.",
+   "xh": "Unelungelo lokuba nomntu omkhethileyo ecaleni kwakho ngalo lonke ixesha lokubeleka.",
+   "zu": "Unelungelo lokuba nomuntu omkhethile eduze kwakho ngaso sonke isikhathi sokubeletha.",
+   "publisher": "National Department of Health",
+   "document": "Maternal and Perinatal Care Guidelines, 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
+   "quote": "All women throughout labour have the right to a birth companion of their choice",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/free-maternity-care",
+    "services/maternity"
+   ],
+   "urgent": false,
+   "en": "After a normal birth, go to the clinic with your baby 3 to 6 days later for a check-up of you both.",
+   "xh": "Emva kokubeleka okuqhelekileyo, yiya ekliniki nosana lwakho kwiintsuku ezi-3 ukuya kwezi-6 kamva nihlolwe nobabini.",
+   "zu": "Ngemva kokubeletha okuvamile, iya emtholampilo nengane yakho ngemva kwezinsuku ezingu-3 kuya kwezingu-6 nihlolwe nobabili.",
+   "publisher": "National Department of Health",
+   "document": "Maternal and Perinatal Care Guidelines, 2024",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
+   "quote": "All mothers should attend their local clinic three to six days after normal delivery",
+   "checked": "2026-12-26"
+  }
+ ]
+}

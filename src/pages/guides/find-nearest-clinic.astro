@@ -1,4 +1,5 @@
 ---
+import { own } from '../../lib/own.mjs';
 import Base from '../../layouts/Base.astro';
 import { facilities, PROVINCES, provinceSlug } from '../../data/helpers';
 import GuideBreadcrumb from '../../components/GuideBreadcrumb.astro';
@@ -94,7 +95,7 @@ const jsonLd = [
 
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">How to Find Your Nearest Clinic</h1>
     <p style="color: var(--text-muted); margin-bottom: 32px; line-height: 1.7;">
-      This site lists {totalFacilities.toLocaleString()} health facilities — {totalClinics} clinics, {totalCHC} community health centres, and hospitals. Some are private, so ask about costs first. This guide explains how to find the right one, what to expect when you get there, and what to bring.
+      This site lists {own(totalFacilities.toLocaleString())} health facilities — {own(totalClinics)} clinics, {own(totalCHC)} community health centres, and hospitals. Some are private, so ask about costs first. This guide explains how to find the right one, what to expect when you get there, and what to bring.
     </p>
 
     <section style="margin-bottom: 32px;">
@@ -142,7 +143,7 @@ const jsonLd = [
     <section style="margin-bottom: 32px;">
       <h2 style="font-size: 1.2rem; margin-bottom: 12px; color: var(--primary-dark);">Step 3: Check opening hours and services</h2>
       <p style="line-height: 1.7; font-size: 0.95rem;">
-        Each facility page on this site shows the hours and services we have on record. {total24h} of the {totalFacilities.toLocaleString()} facilities listed here are recorded as open 24 hours; for the rest the source data does not say. If you need care outside normal hours, look for a <a href="/services/emergency">24-hour emergency facility</a> or go to the nearest hospital casualty.
+        Each facility page on this site shows the hours and services we have on record. {own(total24h)} of the {own(totalFacilities.toLocaleString())} facilities listed here are recorded as open 24 hours; for the rest the source data does not say. If you need care outside normal hours, look for a <a href="/services/emergency">24-hour emergency facility</a> or go to the nearest hospital casualty.
       </p>
       <p style="line-height: 1.7; font-size: 0.95rem; margin-top: 8px;">
         Services vary between facilities. Not every clinic offers dental care, mental health services, or ARV initiation. Filter by service on the <a href="/clinics">search page</a>, or check the facility's individual page before making the trip.
@@ -241,7 +242,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Start searching</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        Browse all {totalFacilities.toLocaleString()} health facilities across South Africa's 9 provinces.
+        Browse all {own(totalFacilities.toLocaleString())} health facilities across South Africa's 9 provinces.
       </p>
       <a href="/clinics" class="btn btn--primary" style="font-size: 0.9rem;">Find a clinic near you</a>
     </section>
@@ -274,7 +275,7 @@ const jsonLd = [
     </section>
 
     <section style="border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 24px;">
-      <strong style="color: var(--text);">Sources:</strong> South African National Health Act (Act 61 of 2003). National Department of Health — Ideal Clinic framework. District Health Information System (DHIS). National Health Insurance white paper (2017). Clinic Finder SA facility database ({totalFacilities.toLocaleString()} facilities, imported 2026).
+      <strong style="color: var(--text);">Sources:</strong> South African National Health Act (Act 61 of 2003). National Department of Health — Ideal Clinic framework. District Health Information System (DHIS). National Health Insurance white paper (2017). Clinic Finder SA facility database ({own(totalFacilities.toLocaleString())} facilities, imported 2026).
     </section>
     <section style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
       <h2 style="font-size:1.2rem;margin-bottom:1rem;">Find Clinics by Province</h2>

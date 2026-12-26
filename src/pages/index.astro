@@ -1,4 +1,5 @@
 ---
+import { own } from '../lib/own.mjs';
 import Base from '../layouts/Base.astro';
 import { facilities, PROVINCES, SERVICE_MAP, provinceSlug } from '../data/helpers';
 
@@ -54,7 +55,7 @@ const webSiteJsonLd = {
   '@type': 'WebSite',
   name: 'Clinic Finder SA',
   url: 'https://clinicfinder.co.za',
-  description: `Free directory of ${totalFacilities} health facilities across South Africa.`,
+  description: `Free directory of ${own(totalFacilities)} health facilities across South Africa.`,
   potentialAction: {
     '@type': 'SearchAction',
     target: 'https://clinicfinder.co.za/search?q={search_term_string}',
@@ -66,7 +67,7 @@ const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   'name': 'South African Public Health Facilities Directory',
-  'description': `Directory of ${totalFacilities} health facilities across all 9 South African provinces. Includes clinics, community health centres, and hospitals with services offered, operating hours, GPS coordinates, and contact information. Data sourced from OpenStreetMap and the Humanitarian OpenStreetMap Team (HOTOSM).`,
+  'description': `Directory of ${own(totalFacilities)} health facilities across all 9 South African provinces. Includes clinics, community health centres, and hospitals with services offered, operating hours, GPS coordinates, and contact information. Data sourced from OpenStreetMap and the Humanitarian OpenStreetMap Team (HOTOSM).`,
   'url': 'https://clinicfinder.co.za',
   'license': 'https://creativecommons.org/licenses/by-nc/4.0/',
   'temporalCoverage': '2026',
@@ -77,14 +78,14 @@ const datasetJsonLd = {
 ---
 <Base
   title="Clinic Finder SA — Find Your Nearest Public Clinic or Hospital"
-  description={`Search ${totalFacilities} clinics and hospitals across South Africa. Filter by province, services like ARVs, maternity, TB treatment, and get directions.`}
+  description={`Search ${own(totalFacilities)} clinics and hospitals across South Africa. Filter by province, services like ARVs, maternity, TB treatment, and get directions.`}
   jsonLd={[faqJsonLd, webSiteJsonLd, datasetJsonLd]}
 >
   <section style="background: var(--primary); color: #fff; padding: 48px 0 40px;">
     <div class="container" style="text-align: center;">
       <h1 style="font-size: 1.8rem; margin-bottom: 8px;">Find a Public Clinic Near You</h1>
       <p style="font-size: 1.1rem; opacity: 0.9; max-width: 540px; margin: 0 auto 24px;">
-        Search {totalFacilities.toLocaleString()} clinics and hospitals across South Africa. Free. No sign-up.
+        Search {own(totalFacilities.toLocaleString())} clinics and hospitals across South Africa. Free. No sign-up.
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center;">
         <button id="heroNearMe" class="btn" style="background: #fff; color: var(--primary); font-size: 1.05rem; padding: 14px 28px; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
@@ -139,7 +140,7 @@ const datasetJsonLd = {
         <a href={`/clinics/${p.slug}`} class="card" style="text-decoration: none; color: var(--text);">
           <strong>{p.name}</strong>
           <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-            {p.count} facilities
+            {own(p.count)} facilities
           </div>
         </a>
       ))}

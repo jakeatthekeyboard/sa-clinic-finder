@@ -126,7 +126,7 @@ export const PROVINCE_EDITORIAL: Record<string, ProvinceEditorial> = {
       healthDeptPhone: '011 355 3000',
       healthDeptName: 'Gauteng Department of Health (Johannesburg)',
       ambulance: '10177',
-      crisisLine: '0800 012 322 (Gauteng mental health crisis line)',
+      crisisLine: '0800 567 567 (SADAG)',
       complaintsLine: '011 355 3015',
     },
     districtHighlights: [
@@ -319,7 +319,7 @@ export const PROVINCE_EDITORIAL: Record<string, ProvinceEditorial> = {
   },
 
   'Northern Cape': {
-    intro: `The Northern Cape is South Africa's largest province by area but its least populated, with only 1.3 million people across 373,000 km of arid terrain. The public facilities listed here are spread thinly. Robert Mangaliso Sobukwe Hospital in Kimberley is the main referral centre. Distances between facilities are extreme: patients in the Namakwa or Green Kalahari regions may travel 200+ km to reach a hospital. Check the listing for <a href="/services/emergency">24-hour services</a> before setting out. For emergencies in remote areas, call 10177 — helicopter EMS is available for critical cases.`,
+    intro: `The Northern Cape is South Africa's largest province by area but its least populated, with only 1.3 million people across 373,000 km of arid terrain. The public facilities listed here are spread thinly. Robert Mangaliso Sobukwe Hospital in Kimberley is the main referral centre. Distances between facilities are extreme: patients in the Namakwa or Green Kalahari regions may travel 200+ km to reach a hospital. Check the listing for <a href="/services/emergency">24-hour services</a> before setting out. For emergencies in remote areas, call 10177.`,
     healthTips: [
       { title: 'Travel planning for appointments', text: 'In the Northern Cape, missing a clinic appointment can mean waiting weeks for the next one. Plan transport in advance, and ask your clinic about telephonic consultations for follow-ups that do not require a physical exam.' },
       { title: 'Extreme heat and dehydration', text: 'Summer temperatures in the Northern Cape regularly exceed 40 degrees Celsius. Dehydration and heat stroke are real risks, especially for the elderly and children. Drink water constantly and seek shade — clinics see a spike in heat-related illness from November to February.' },

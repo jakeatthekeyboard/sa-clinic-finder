@@ -117,7 +117,7 @@ export const PROVINCE_EDITORIAL_XH: Record<string, ProvinceEditorial> = {
       healthDeptPhone: '011 355 3000',
       healthDeptName: 'Gauteng Department of Health (Johannesburg)',
       ambulance: '10177',
-      crisisLine: '0800 012 322 (umnxeba wengxaki yempilo yengqondo waseGauteng)',
+      crisisLine: '0800 567 567 (SADAG)',
       complaintsLine: '011 355 3015',
     },
     districtHighlights: [
@@ -308,7 +308,7 @@ export const PROVINCE_EDITORIAL_XH: Record<string, ProvinceEditorial> = {
   },
 
   'Northern Cape': {
-    intro: `INorthern Cape lelona phondo likhulu loMzantsi Afrika ngobungakanani bomhlaba kodwa linabantu abambalwa kunawo onke, linabantu abazizigidi ezingama-1.3 kuphela kummandla owomileyo ongama-373,000 km. Amaziko kawonke-wonke adweliswe apha asasazeke kancinci. Isibhedlele iRobert Mangaliso Sobukwe eKimberley lelona ziko liphambili lokuthunyelwa kwezigulane. Umgama phakathi kwamaziko mkhulu kakhulu: izigulane kwimimandla yaseNamakwa okanye yaseGreen Kalahari zinokuhamba i-200+ km ukuze zifikelele esibhedlele. Jonga uluhlu ukubona <a href="/services/emergency">iinkonzo zeeyure ezingama-24</a> phambi kokuba uhambe. Kwiimeko ezingxamisekileyo kwiindawo ezikude, tsalela u-10177 — inkonzo yenqwelo-moya ye-EMS iyafumaneka kwiimeko ezimandundu.`,
+    intro: `INorthern Cape lelona phondo likhulu loMzantsi Afrika ngobungakanani bomhlaba kodwa linabantu abambalwa kunawo onke, linabantu abazizigidi ezingama-1.3 kuphela kummandla owomileyo ongama-373,000 km. Amaziko kawonke-wonke adweliswe apha asasazeke kancinci. Isibhedlele iRobert Mangaliso Sobukwe eKimberley lelona ziko liphambili lokuthunyelwa kwezigulane. Umgama phakathi kwamaziko mkhulu kakhulu: izigulane kwimimandla yaseNamakwa okanye yaseGreen Kalahari zinokuhamba i-200+ km ukuze zifikelele esibhedlele. Jonga uluhlu ukubona <a href="/services/emergency">iinkonzo zeeyure ezingama-24</a> phambi kokuba uhambe. Kwiimeko ezingxamisekileyo kwiindawo ezikude, tsalela u-10177.`,
     healthTips: [
       { title: 'Ukucwangcisa uhambo lwamadinga', text: 'ENorthern Cape, ukuphoswa lidinga lasekliniki kunokuthetha ukulinda iiveki ulinde elilandelayo. Cwangcisa isithuthi kwangaphambili, uze ubuze ikliniki yakho malunga nokubonana ngomnxeba kulandelelo olungafuni ukuhlolwa komzimba.' },
       { title: 'Ubushushu obugqithisileyo nokuphelelwa ngamanzi emzimbeni', text: 'Ubushushu behlobo eNorthern Cape budla ngokugqithisa kwi-40 degrees Celsius. Ukuphelelwa ngamanzi emzimbeni nokubethwa bubushushu yimingcipheko yokwenene, ingakumbi kubantu abadala nabantwana. Sela amanzi rhoqo uze ufune umthunzi — iikliniki zibona ukwanda kwezifo ezinxulumene nobushushu ukususela ngoNovemba ukuya kuFebruwari.' },

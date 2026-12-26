@@ -6,6 +6,7 @@
  * are still English only (/search, /clinics/<province>, /services/<slug>, /guide)
  * stay un-prefixed so the reader lands on a real page rather than a 404.
  */
+import { own } from '../../lib/own.mjs';
 import Base from '../../layouts/Base.astro';
 import { facilities, PROVINCES, SERVICE_MAP, provinceSlug } from '../../data/helpers';
 import { localePath } from '../../i18n/config';
@@ -79,7 +80,7 @@ const webSiteJsonLd = {
   '@type': 'WebSite',
   name: 'Clinic Finder SA',
   url: 'https://clinicfinder.co.za/xh',
-  description: `Uluhlu lwasimahla lwamaziko empilo angama-${totalFacilities} kuwo wonke uMzantsi Afrika.`,
+  description: `Uluhlu lwasimahla lwamaziko empilo angama-${own(totalFacilities)} kuwo wonke uMzantsi Afrika.`,
   potentialAction: {
     '@type': 'SearchAction',
     target: 'https://clinicfinder.co.za/search?q={search_term_string}',
@@ -91,7 +92,7 @@ const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   'name': 'South African Public Health Facilities Directory',
-  'description': `Uluhlu lwamaziko empilo angama-${totalFacilities} kuwo onke amaphondo ali-9 oMzantsi Afrika. Luquka iikliniki, amaziko empilo ekuhlaleni, nezibhedlele kunye neenkonzo ezinikwayo, amaxesha okuvula, ii-GPS coordinates, kunye neenkcukacha zoqhagamshelwano. Idatha ithathwe kwa-OpenStreetMap nakwiHumanitarian OpenStreetMap Team (HOTOSM).`,
+  'description': `Uluhlu lwamaziko empilo angama-${own(totalFacilities)} kuwo onke amaphondo ali-9 oMzantsi Afrika. Luquka iikliniki, amaziko empilo ekuhlaleni, nezibhedlele kunye neenkonzo ezinikwayo, amaxesha okuvula, ii-GPS coordinates, kunye neenkcukacha zoqhagamshelwano. Idatha ithathwe kwa-OpenStreetMap nakwiHumanitarian OpenStreetMap Team (HOTOSM).`,
   'url': 'https://clinicfinder.co.za/xh',
   'license': 'https://creativecommons.org/licenses/by-nc/4.0/',
   'temporalCoverage': '2026',
@@ -102,14 +103,14 @@ const datasetJsonLd = {
 ---
 <Base
   title="Clinic Finder SA — Fumana Ikliniki Karhulumente Ekufuphi Nawe"
-  description={`Khangela iikliniki nezibhedlele ezingama-${totalFacilities} kuwo wonke uMzantsi Afrika. Hlela ngephondo, ngeenkonzo ezinjenge-ARV, ukuzala umntwana, unyango lwe-TB, uze ufumane ulwalathiso.`}
+  description={`Khangela iikliniki nezibhedlele ezingama-${own(totalFacilities)} kuwo wonke uMzantsi Afrika. Hlela ngephondo, ngeenkonzo ezinjenge-ARV, ukuzala umntwana, unyango lwe-TB, uze ufumane ulwalathiso.`}
   jsonLd={[faqJsonLd, webSiteJsonLd, datasetJsonLd]}
 >
   <section style="background: var(--primary); color: #fff; padding: 48px 0 40px;">
     <div class="container" style="text-align: center;">
       <h1 style="font-size: 1.8rem; margin-bottom: 8px;">Fumana Ikliniki Karhulumente Ekufuphi Nawe</h1>
       <p style="font-size: 1.1rem; opacity: 0.9; max-width: 540px; margin: 0 auto 24px;">
-        Khangela iikliniki nezibhedlele ezingama-{totalFacilities.toLocaleString()} kuwo wonke uMzantsi Afrika. Simahla. Akukho kubhalisa.
+        Khangela iikliniki nezibhedlele ezingama-{own(totalFacilities.toLocaleString())} kuwo wonke uMzantsi Afrika. Simahla. Akukho kubhalisa.
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center;">
         <button id="heroNearMe" class="btn" style="background: #fff; color: var(--primary); font-size: 1.05rem; padding: 14px 28px; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
@@ -164,7 +165,7 @@ const datasetJsonLd = {
         <a href={`/clinics/${p.slug}`} class="card" style="text-decoration: none; color: var(--text);">
           <strong>{p.name}</strong>
           <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-            amaziko angama-{p.count}
+            amaziko angama-{own(p.count)}
           </div>
         </a>
       ))}

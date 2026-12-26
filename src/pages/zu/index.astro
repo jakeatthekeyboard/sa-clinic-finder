@@ -1,6 +1,7 @@
 ---
 // isiZulu translation of src/pages/index.astro (issue #2).
 // Sentence-for-sentence. Locale comes off the URL — no locale prop is passed.
+import { own } from '../../lib/own.mjs';
 import Base from '../../layouts/Base.astro';
 import { facilities, PROVINCES, SERVICE_MAP, provinceSlug } from '../../data/helpers';
 import { localePath } from '../../i18n/config';
@@ -60,7 +61,7 @@ const webSiteJsonLd = {
   '@type': 'WebSite',
   name: 'Clinic Finder SA',
   url: 'https://clinicfinder.co.za/zu',
-  description: `Uhlu lwamahhala lwezikhungo zezempilo ezingu-${totalFacilities} eNingizimu Afrika yonke.`,
+  description: `Uhlu lwamahhala lwezikhungo zezempilo ezingu-${own(totalFacilities)} eNingizimu Afrika yonke.`,
   potentialAction: {
     '@type': 'SearchAction',
     target: 'https://clinicfinder.co.za/search?q={search_term_string}',
@@ -72,7 +73,7 @@ const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   'name': 'Uhlu Lwezikhungo Zezempilo Zomphakathi ZaseNingizimu Afrika',
-  'description': `Uhlu lwezikhungo zezempilo ezingu-${totalFacilities} kuzo zonke izifundazwe ezingu-9 zaseNingizimu Afrika. Lufaka imitholampilo, izikhungo zezempilo zomphakathi, nezibhedlela kanye nezinsizakalo ezitholakalayo, amahora okusebenza, izikhombisi ze-GPS, nemininingwane yokuxhumana. Imininingwane ithathwe ku-OpenStreetMap nakwi-Humanitarian OpenStreetMap Team (HOTOSM).`,
+  'description': `Uhlu lwezikhungo zezempilo ezingu-${own(totalFacilities)} kuzo zonke izifundazwe ezingu-9 zaseNingizimu Afrika. Lufaka imitholampilo, izikhungo zezempilo zomphakathi, nezibhedlela kanye nezinsizakalo ezitholakalayo, amahora okusebenza, izikhombisi ze-GPS, nemininingwane yokuxhumana. Imininingwane ithathwe ku-OpenStreetMap nakwi-Humanitarian OpenStreetMap Team (HOTOSM).`,
   'url': 'https://clinicfinder.co.za/zu',
   'license': 'https://creativecommons.org/licenses/by-nc/4.0/',
   'temporalCoverage': '2026',
@@ -83,14 +84,14 @@ const datasetJsonLd = {
 ---
 <Base
   title="Clinic Finder SA — Thola Umtholampilo Noma Isibhedlela Somphakathi Eduze Nawe"
-  description={`Sesha imitholampilo nezibhedlela ezingu-${totalFacilities} eNingizimu Afrika yonke. Hlunga ngesifundazwe, ngezinsizakalo ezifana nama-ARV, ukubeletha, nokwelashwa kwe-TB, futhi uthole izikhombisi zendlela.`}
+  description={`Sesha imitholampilo nezibhedlela ezingu-${own(totalFacilities)} eNingizimu Afrika yonke. Hlunga ngesifundazwe, ngezinsizakalo ezifana nama-ARV, ukubeletha, nokwelashwa kwe-TB, futhi uthole izikhombisi zendlela.`}
   jsonLd={[faqJsonLd, webSiteJsonLd, datasetJsonLd]}
 >
   <section style="background: var(--primary); color: #fff; padding: 48px 0 40px;">
     <div class="container" style="text-align: center;">
       <h1 style="font-size: 1.8rem; margin-bottom: 8px;">Thola Umtholampilo Womphakathi Eduze Nawe</h1>
       <p style="font-size: 1.1rem; opacity: 0.9; max-width: 540px; margin: 0 auto 24px;">
-        Sesha imitholampilo nezibhedlela ezingu-{totalFacilities.toLocaleString()} eNingizimu Afrika yonke. Mahhala. Akudingeki ukubhalisa.
+        Sesha imitholampilo nezibhedlela ezingu-{own(totalFacilities.toLocaleString())} eNingizimu Afrika yonke. Mahhala. Akudingeki ukubhalisa.
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center;">
         <button id="heroNearMe" class="btn" style="background: #fff; color: var(--primary); font-size: 1.05rem; padding: 14px 28px; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
@@ -145,7 +146,7 @@ const datasetJsonLd = {
         <a href={`/clinics/${p.slug}`} class="card" style="text-decoration: none; color: var(--text);">
           <strong>{p.name}</strong>
           <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-            izikhungo ezingu-{p.count}
+            izikhungo ezingu-{own(p.count)}
           </div>
         </a>
       ))}

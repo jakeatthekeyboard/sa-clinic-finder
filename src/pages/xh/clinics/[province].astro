@@ -15,8 +15,10 @@
  * Province names, facility names, districts, phone numbers and every figure are
  * carried across unchanged.
  */
+import { own } from '../../../lib/own.mjs';
 import { recordedServices } from '../../../data/service-basis';
 import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
+import { withoutBackground } from '../../../lib/source-gate.mjs';
 import Base from '../../../layouts/Base.astro';
 import { facilities, providesService, serviceOnRecord, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
 import { registerByProvince, REGISTER_CHROME } from '../../../data/register-facilities';
@@ -58,7 +60,7 @@ const serviceBreakdown = Object.keys(SERVICE_MAP).map(key => ({
   count: provFacilities.filter(f => serviceOnRecord(f, key)).length,
 })).filter(s => s.count > 0).sort((a, b) => b.count - a.count);
 
-const editorial = PROVINCE_EDITORIAL_XH[provinceName];
+const editorial = withoutBackground(PROVINCE_EDITORIAL_XH[provinceName]) as (typeof PROVINCE_EDITORIAL_XH)[string] | undefined;
 
 const twentyFourHour = provFacilities.filter(f => f.operating_hours?.is_24_hour);
 const SB = SERVICE_BASIS_CHROME.xh;
@@ -68,7 +70,7 @@ const arvUnconfirmed = provFacilities.filter(f => providesService(f, 'arv_treatm
 const faqs = [
   {
     q: `Zingaphi iikliniki zikarhulumente ezise-${provinceName}?`,
-    a: `Kukho amaziko empilo angama-${provFacilities.length} e-${provinceName}. Kuwo kubandakanya ${Object.entries(typeBreakdown).map(([t, c]) => `${c} ${typeLabelXh(t).toLowerCase()}`).join(', ')}. ${twentyFourHour.length > 0 ? `Angama-${twentyFourHour.length} kula maziko abhalwe njengavulekileyo iiyure ezingama-24.` : 'Amaxesha okuvula ayahluka kwiziko ngeziko.'}`,
+    a: `Kukho amaziko empilo angama-${own(provFacilities.length)} e-${provinceName}. Kuwo kubandakanya ${Object.entries(typeBreakdown).map(([t, c]) => `${own(c)} ${typeLabelXh(t).toLowerCase()}`).join(', ')}. ${twentyFourHour.length > 0 ? `Angama-${own(twentyFourHour.length)} kula maziko abhalwe njengavulekileyo iiyure ezingama-24.` : 'Amaxesha okuvula ayahluka kwiziko ngeziko.'}`,
   },
   {
     q: `Ndingalufumana unyango lwe-ARV e-${provinceName}?`,
@@ -77,7 +79,7 @@ const faqs = [
   {
     q: `Zeziphi iinkonzo ezinikwa ziikliniki zikarhulumente e-${provinceName}?`,
     a: serviceBreakdown.length
-      ? SB.provinceFaq(serviceBreakdown.slice(0, 4).map(s => `${s.label.toLowerCase()} (${s.count})`).join(', '))
+      ? SB.provinceFaq(serviceBreakdown.slice(0, 4).map(s => `${s.label.toLowerCase()} (${own(s.count)})`).join(', '))
       : SB.provinceFaqNone,
   },
 ];
@@ -108,7 +110,7 @@ const howToLd = {
   name: `Indlela yokufumana ukhathalelo lwempilo karhulumente e-${provinceName}`,
   description: `Isikhokelo esinyathelo nenyathelo sokutyelela ikliniki karhulumente e-${provinceName}, eMzantsi Afrika.`,
   step: [
-    { '@type': 'HowToStep', name: 'Fumana iziko', text: `Sebenzisa isixhobo sokufumana iikliniki ukukhangela elinye lamaziko angama-${provFacilities.length} e-${provinceName}. Cwangcisa ngohlobo lwenkonzo ukuba ufuna into ethile njengee-ARV okanye ukhathalelo lokubeleka.` },
+    { '@type': 'HowToStep', name: 'Fumana iziko', text: `Sebenzisa isixhobo sokufumana iikliniki ukukhangela elinye lamaziko angama-${own(provFacilities.length)} e-${provinceName}. Cwangcisa ngohlobo lwenkonzo ukuba ufuna into ethile njengee-ARV okanye ukhathalelo lokubeleka.` },
     { '@type': 'HowToStep', name: 'Jonga ukuba uphathe ntoni', text: 'Phatha isazisi sakho saseMzantsi Afrika okanye ipasipoti, ikhadi lekliniki (ukuba unalo), nawo nawaphi na amayeza owaselayo ngoku. Fika kwangethuba — iikliniki ezininzi zisebenza ngendlela yokuba ofike kuqala uncedwe kuqala.' },
     { '@type': 'HowToStep', name: 'Tyelela ikliniki', text: 'Ngena nje kuyo nayiphi na ikliniki karhulumente — akufuneki dinga kukhathalelo lokuqala. Xelela umongikazi iimpawu zakho uze akuhlole, akunyange, okanye akuthumele.' },
     { '@type': 'HowToStep', name: 'Landela ukuba uthunyelwe', text: 'Ukuba ikliniki ikuthumela esibhedlele, gcina incwadi yakho yokuthunyelwa. Izibhedlele zesithili zifuna incwadi yokuthunyelwa evela kwikliniki yokuqala ngaphandle kokuba yingxaki engxamisekileyo.' },
@@ -135,7 +137,7 @@ const guideCards = [
 ---
 <Base
   title={`Iikliniki Zikarhulumente e-${provinceName} — Clinic Finder SA`}
-  description={`Fumana iikliniki nezibhedlele ezingama-${provFacilities.length} e-${provinceName}, eMzantsi Afrika. Cwangcisa ngee-ARV, ukubeleka, unyango lwe-TB, neenkonzo ezingxamisekileyo.`}
+  description={`Fumana iikliniki nezibhedlele ezingama-${own(provFacilities.length)} e-${provinceName}, eMzantsi Afrika. Cwangcisa ngee-ARV, ukubeleka, unyango lwe-TB, neenkonzo ezingxamisekileyo.`}
   jsonLd={[breadcrumbLd, faqJsonLd, howToLd]}
 >
   <div class="container" style="padding: 32px 0;">
@@ -143,11 +145,11 @@ const guideCards = [
       <a href={L('/')}>Ikhaya</a> &rsaquo; <a href={L('/clinics')}>Amaphondo</a> &rsaquo; {provinceName}
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Iikliniki Zikarhulumente e-{provinceName}</h1>
-    <p style="color: var(--text-muted); margin-bottom: 24px;">amaziko empilo angama-{provFacilities.length}</p>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">amaziko empilo angama-{own(provFacilities.length)}</p>
 
     {registerCount > 0 && (
       <p style="margin-bottom: 24px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg);" data-register-link>
-        <a href={`/xh/clinics/${provinceSlug(provinceName)}/register`}><strong>{RC.provinceLink}</strong></a> — {registerCount} {RC.provinceLinkNote}
+        <a href={`/xh/clinics/${provinceSlug(provinceName)}/register`}><strong>{RC.provinceLink}</strong></a> — {own(registerCount)} {RC.provinceLinkNote}
       </p>
     )}
 
@@ -161,7 +163,7 @@ const guideCards = [
 
     <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;">
       {Object.entries(typeBreakdown).map(([type, count]) => (
-        <span class="chip chip--type">{typeLabelXh(type)} ({count})</span>
+        <span class="chip chip--type">{typeLabelXh(type)} ({own(count)})</span>
       ))}
     </div>
 
@@ -169,7 +171,7 @@ const guideCards = [
       <summary style="cursor: pointer; font-weight: 600; font-size: 0.95rem;">{SB.provinceServices(provinceName)}</summary>
       <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;">
         {serviceBreakdown.map(s => (
-          <span class="chip">{s.label} ({s.count})</span>
+          <span class="chip">{s.label} ({own(s.count)})</span>
         ))}
       </div>
     </details>
@@ -211,7 +213,7 @@ const guideCards = [
         <div style="display: grid; gap: 10px; font-size: 0.9rem;">
           <div style="display: flex; gap: 12px; align-items: flex-start;">
             <strong style="min-width: 140px; color: var(--text-muted); flex-shrink: 0;">I-ambulensi:</strong>
-            <span><a href={`tel:${editorial.contacts.ambulance}`}>{editorial.contacts.ambulance}</a> (inombolo yesizwe — isebenza kuyo nayiphi na ifowuni)</span>
+            <span><a href={`tel:${editorial.contacts.ambulance}`}>{editorial.contacts.ambulance}</a> (inombolo yesizwe)</span>
           </div>
           <div style="display: flex; gap: 12px; align-items: flex-start;">
             <strong style="min-width: 140px; color: var(--text-muted); flex-shrink: 0;">Isebe lezempilo:</strong>
@@ -231,7 +233,7 @@ const guideCards = [
           )}
           <div style="display: flex; gap: 12px; align-items: flex-start;">
             <strong style="min-width: 140px; color: var(--text-muted); flex-shrink: 0;">Kuyo nayiphi na iselula:</strong>
-            <span><a href="tel:112">112</a> (ungxamiseko) — isebenza nangaphandle kwe-airtime</span>
+            <span><a href="tel:112">112</a> (ungxamiseko)</span>
           </div>
         </div>
       </section>
@@ -296,7 +298,7 @@ const guideCards = [
             translation and blocks the push. */}
         {serviceBreakdown.map(s => (
           <a href={L(`/services/${SERVICE_MAP[s.key].slug}`)} style="display: inline-block; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; color: var(--text); text-decoration: none; transition: border-color 0.15s;">
-            {s.label} <span style="color: var(--text-muted);">({s.count})</span>
+            {s.label} <span style="color: var(--text-muted);">({own(s.count)})</span>
           </a>
         ))}
       </div>

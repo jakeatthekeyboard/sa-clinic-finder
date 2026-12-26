@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { withheldKeys } from './src/data/facility-quality.mjs';
 
 const priorityPaths = new Set(
@@ -117,6 +117,8 @@ export default defineConfig({
   site: 'https://clinicfinder.co.za',
   adapter: vercel(),
   integrations: [
+    // src/middleware.ts writes every withheld sentence here; start each build afresh.
+    { name: 'source-gate', hooks: { 'astro:build:start': () => rmSync('.source-gate.jsonl', { force: true }) } },
     sitemap({
       customPages: [...registerPaths].map((p) => `https://clinicfinder.co.za${p}`),
       filter: (page) => {

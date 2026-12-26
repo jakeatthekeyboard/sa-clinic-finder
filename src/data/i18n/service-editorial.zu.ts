@@ -402,7 +402,6 @@ export const SERVICE_EDITORIAL_ZU: Record<string, ServiceEditorial> = {
       { name: 'Wits Oral Health Centre (ama-apotimende)', number: '011 488 4897', hours: 'Msombuluko-Lwesihlanu 07:30-15:30' },
       { name: 'Tygerberg Oral Health Centre', number: '021 937 3000', hours: 'Msombuluko-Lwesihlanu 07:30-16:00' },
       { name: 'UKZN Oral Health Centre', number: '031 242 3025', hours: 'Msombuluko-Lwesihlanu 08:00-15:30' },
-      { name: 'Iziphuthumayo zamazinyo ngemva kwamahora', number: '10177', hours: '24/7 — imbulense yobovu bamazinyo obunokuvuvukala kobuso' },
     ],
   },
 
@@ -600,7 +599,7 @@ export const SERVICE_EDITORIAL_ZU: Record<string, ServiceEditorial> = {
     helplines: [
       { name: 'Marie Stopes SA (ukuvimbela ukukhulelwa + TOP)', number: '0800 117 785', hours: 'Msombuluko-Lwesihlanu 08:00-17:00, mahhala' },
       { name: 'MCWH Ucingo Losizo', number: '0800 029 999', hours: 'Msombuluko-Lwesihlanu 07:00-19:00' },
-      { name: 'Rape Crisis Cape Town (ukuvimbela ukukhulelwa okuphuthumayo + PEP)', number: '021 447 9762', hours: '24/7' },
+      { name: 'Rape Crisis Cape Town', number: '021 447 9762', hours: '24/7' },
       { name: 'POWA (People Opposing Women Abuse)', number: '011 642 4345', hours: 'Msombuluko-Lwesihlanu 08:00-16:30' },
     ],
   },

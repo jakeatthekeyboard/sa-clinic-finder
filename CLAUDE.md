@@ -40,3 +40,11 @@ Ten other pages carried invented queue times, taxi directions and staffing.
   record and writes `src/data/service-basis.json`.
 - `src/data/service-basis.ts` decides whether a service is shown as recorded, shown as
   not confirmed, or hidden. Never read `facility.services` directly in a page.
+- `src/lib/source-gate.mjs` withholds every article sentence with a figure or phone number
+  that is not in `src/data/medical-sources.json`. The old text is still in the page source,
+  as the audit queue. On a page named in a claim's `pages`, none of the old medical text is
+  published, only the sourced claims: the 2026-12-26 audit found about half the checked
+  claims contradicted by the official source. **Text in the source files is not evidence: never copy it elsewhere.**
+- `tools/source-check.py` blocks a push that adds an unsourced figure. Never add sentences
+  to `data/source-backlog.json` to get past it. The gate reads digits only, so a figure in
+  words ("two weeks") and claims without figures still need you to apply this rule.

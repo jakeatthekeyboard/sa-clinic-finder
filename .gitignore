@@ -10,3 +10,6 @@ __pycache__/
 
 # Government facility-register CSV cache (7.4 MB, re-downloaded monthly)
 data/capture/govt-register/cache/
+
+# Written by the build: article sentences withheld for lack of a source
+.source-gate.jsonl

@@ -1,4 +1,5 @@
 ---
+import { own } from '../../lib/own.mjs';
 import Base from '../../layouts/Base.astro';
 import { facilities, serviceCorpus, providesService, serviceOnRecord, SERVICE_MAP } from '../../data/helpers';
 import { SERVICE_BASIS_CHROME } from '../../data/i18n/service-basis-chrome';
@@ -34,7 +35,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Health Services at Public Clinics — Clinic Finder SA',
-  description: `Find clinics by service across ${totalFacilities} facilities in South Africa.`,
+  description: `Find clinics by service across ${own(totalFacilities)} facilities in South Africa.`,
   url: 'https://clinicfinder.co.za/services',
   mainEntity: {
     '@type': 'ItemList',

@@ -3,6 +3,7 @@
 // Service labels now have an isiZulu variant (src/data/i18n/zu.ts). The shared English
 // SERVICE_MAP values are never edited in place — the English and isiXhosa pages read
 // the same map, so translating a label there would corrupt both.
+import { own } from '../../../lib/own.mjs';
 import Base from '../../../layouts/Base.astro';
 import { facilities, serviceCorpus, providesService, serviceOnRecord, SERVICE_MAP } from '../../../data/helpers';
 import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
@@ -42,7 +43,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Izinsizakalo Zezempilo Emitholampilo Yomphakathi — Clinic Finder SA',
-  description: `Thola imitholampilo yomphakathi ngensizakalo ezikhungweni ezingu-${totalFacilities} eNingizimu Afrika.`,
+  description: `Thola imitholampilo yomphakathi ngensizakalo ezikhungweni ezingu-${own(totalFacilities)} eNingizimu Afrika.`,
   url: 'https://clinicfinder.co.za/zu/services',
   mainEntity: {
     '@type': 'ItemList',

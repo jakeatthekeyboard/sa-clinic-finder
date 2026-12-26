@@ -9,6 +9,7 @@
  * Facility names, province names, district names and programme names (CCMDD, ARV, TB,
  * OpenStreetMap) stay in their source form.
  */
+import { withoutBackground } from '../../../lib/source-gate.mjs';
 import Base from '../../../layouts/Base.astro';
 import { facilities, providesService, serviceOnRecord, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
 import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
@@ -26,7 +27,7 @@ const { serviceKey } = Astro.props;
 const serviceName = servicePlainZu(serviceKey);
 const serviceLabel = serviceLabelZu(serviceKey);
 
-const editorial = SERVICE_EDITORIAL_ZU[serviceKey];
+const editorial = withoutBackground(SERVICE_EDITORIAL_ZU[serviceKey]) as (typeof SERVICE_EDITORIAL_ZU)[string] | undefined;
 const serviceFacilities = facilities
   .filter(f => providesService(f, serviceKey) && f.province !== '')
   .sort((a, b) => a.province.localeCompare(b.province) || a.name.localeCompare(b.name));

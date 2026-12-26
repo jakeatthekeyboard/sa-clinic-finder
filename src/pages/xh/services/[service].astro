@@ -16,6 +16,7 @@
  * unchanged. Service SLUGS stay English — they are the join key for hreflang, the
  * language switcher and the sitemap.
  */
+import { withoutBackground } from '../../../lib/source-gate.mjs';
 import Base from '../../../layouts/Base.astro';
 import { facilities, providesService, serviceOnRecord, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
 import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
@@ -43,7 +44,7 @@ const { serviceKey } = Astro.props;
 const serviceName = servicePlainXh(serviceKey, Astro.props.serviceName);
 const serviceLabel = serviceLabelXh(serviceKey, Astro.props.serviceLabel);
 
-const editorial = SERVICE_EDITORIAL_XH[serviceKey];
+const editorial = withoutBackground(SERVICE_EDITORIAL_XH[serviceKey]) as (typeof SERVICE_EDITORIAL_XH)[string] | undefined;
 const serviceFacilities = facilities
   .filter(f => providesService(f, serviceKey) && f.province !== '')
   .sort((a, b) => a.province.localeCompare(b.province) || a.name.localeCompare(b.name));

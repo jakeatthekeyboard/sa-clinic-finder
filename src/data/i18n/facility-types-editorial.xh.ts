@@ -1,3 +1,4 @@
+import { gateData } from '../../lib/source-gate.mjs';
 import type { FacilityTypeEditorial } from '../facility-types-editorial';
 
 export const FACILITY_TYPE_EDITORIAL_XH: Record<string, FacilityTypeEditorial> = {
@@ -181,7 +182,8 @@ export const FACILITY_TYPE_EDITORIAL_XH: Record<string, FacilityTypeEditorial> =
 };
 
 export function getFacilityTypeEditorialXh(type: string): FacilityTypeEditorial | undefined {
-  return FACILITY_TYPE_EDITORIAL_XH[type];
+  // Figures without a source are held back (src/lib/source-gate.mjs).
+  return gateData(FACILITY_TYPE_EDITORIAL_XH[type]);
 }
 
 /** isiXhosa labels for the referral hierarchy. Keys mirror REFERRAL_HIERARCHY entries in the English module. */

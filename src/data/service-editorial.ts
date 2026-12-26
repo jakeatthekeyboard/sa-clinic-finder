@@ -419,7 +419,6 @@ export const SERVICE_EDITORIAL: Record<string, ServiceEditorial> = {
       { name: 'Wits Oral Health Centre (appointments)', number: '011 488 4897', hours: 'Mon-Fri 07:30-15:30' },
       { name: 'Tygerberg Oral Health Centre', number: '021 937 3000', hours: 'Mon-Fri 07:30-16:00' },
       { name: 'UKZN Oral Health Centre', number: '031 242 3025', hours: 'Mon-Fri 08:00-15:30' },
-      { name: 'Dental emergencies after hours', number: '10177', hours: '24/7 — ambulance for dental abscess with facial swelling' },
     ],
   },
 
@@ -617,7 +616,7 @@ export const SERVICE_EDITORIAL: Record<string, ServiceEditorial> = {
     helplines: [
       { name: 'Marie Stopes SA (contraception + TOP)', number: '0800 117 785', hours: 'Mon-Fri 08:00-17:00, free' },
       { name: 'MCWH Hotline', number: '0800 029 999', hours: 'Mon-Fri 07:00-19:00' },
-      { name: 'Rape Crisis Cape Town (emergency contraception + PEP)', number: '021 447 9762', hours: '24/7' },
+      { name: 'Rape Crisis Cape Town', number: '021 447 9762', hours: '24/7' },
       { name: 'POWA (People Opposing Women Abuse)', number: '011 642 4345', hours: 'Mon-Fri 08:00-16:30' },
     ],
   },

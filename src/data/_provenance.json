@@ -111,6 +111,10 @@
     },
     "register-facilities.ts": {
       "*": "config"
+    },
+    "medical-sources.json": {
+      "numbers": "sourced",
+      "claims": "sourced"
     }
   },
   "primary_sources": [

@@ -6,6 +6,7 @@
  * All content follows Kaizen standard: every sentence creates new information.
  * No sentence restates what is visible on the page (type label, service list, etc.).
  */
+import { gateData } from '../lib/source-gate.mjs';
 
 export interface FacilityTypeEditorial {
   /** One-paragraph description of this facility level — role, capabilities, limitations */
@@ -208,7 +209,8 @@ export const FACILITY_TYPE_EDITORIAL: Record<string, FacilityTypeEditorial> = {
  * Returns the editorial for a facility type, or undefined if the type is not covered.
  */
 export function getFacilityTypeEditorial(type: string): FacilityTypeEditorial | undefined {
-  return FACILITY_TYPE_EDITORIAL[type];
+  // Figures without a source are held back (src/lib/source-gate.mjs).
+  return gateData(FACILITY_TYPE_EDITORIAL[type]);
 }
 
 /**

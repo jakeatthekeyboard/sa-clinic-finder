@@ -7,6 +7,7 @@
  * ENT, O&G, Mental Health Care Act) stay verbatim in English.
  * href values are kept exactly as in English — a render-time helper rewrites them per locale.
  */
+import { gateData } from '../../lib/source-gate.mjs';
 
 import type { FacilityTypeEditorial } from '../facility-types-editorial';
 
@@ -194,7 +195,8 @@ export const FACILITY_TYPE_EDITORIAL_ZU: Record<string, FacilityTypeEditorial> =
  * Ibuyisa okubhaliwe kohlobo lwesikhungo, noma undefined uma uhlobo lungahlanganisiwe.
  */
 export function getFacilityTypeEditorialZu(type: string): FacilityTypeEditorial | undefined {
-  return FACILITY_TYPE_EDITORIAL_ZU[type];
+  // Figures without a source are held back (src/lib/source-gate.mjs).
+  return gateData(FACILITY_TYPE_EDITORIAL_ZU[type]);
 }
 
 /**

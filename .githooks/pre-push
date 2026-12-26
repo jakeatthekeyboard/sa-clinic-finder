@@ -181,6 +181,15 @@ if ! python3 "$SITE_DIR/tools/service-basis.py" --check; then
 fi
 echo ""
 
+echo "▸ Running source check (does every new medical figure and phone number have a source?)..."
+if ! python3 "$SITE_DIR/tools/source-check.py" --check; then
+    echo ""
+    echo "✗ PUSH BLOCKED — a medical figure or phone number was added without a source."
+    echo "  Add the source to src/data/medical-sources.json, or leave the claim out."
+    exit 1
+fi
+echo ""
+
 echo "▸ Running numeric-parity check (translated pages vs English)..."
 if ! python3 "$SITE_DIR/tools/numeric-parity-check.py"; then
     echo ""
