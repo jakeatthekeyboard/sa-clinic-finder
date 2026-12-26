@@ -80,6 +80,7 @@ not be read. Exit 2 = soft skip (no network AND no capture to fall back on).
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -89,7 +90,26 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 FACILITIES = REPO / "src" / "data" / "facilities.json"
-CAPTURE_DIR = REPO / "data" / "capture" / "osm-drift"
+# #1744 — the capture lives in the PIPELINE repo, not in this tracked tree.
+#
+# This tool runs as the `cf-osm-drift` failure-watch check, and once a month its
+# Overpass pull wrote a new dated file and repointed `latest.json` inside CF's
+# tracked tree — where nothing committed it. Three pulls in a row (2026-09-27,
+# 10-28, 11-28) stranded the capture, turned `keeper-stranded-edit` red, and made
+# CF's 07:15 `sitemap-manifest-union` REFUSE on the dirty tree (#2038), costing a
+# hand commit + kickstart each time. Committing by pathspec from here was rejected:
+# a 2h check must not run CF's pre-push suite or spend a deploy on a capture that
+# changes no site output, and an unpushed capture commit only moves the alarm to
+# `unpushed-commit`. The pipeline's `commit-captures.sh` already runs at the tail
+# of every failure-watch run and commits `data/capture/**` by policy, and pushes to
+# the pipeline repo build nothing. So the producer writes where its committer is.
+# Nothing in the site build reads these captures. `OSM_DRIFT_CAPTURE_DIR` overrides
+# the location (tests, or a machine with the pipeline elsewhere). History up to
+# 2026-11-28 moved with it; see that directory's README.md.
+PIPELINE_REPO = Path(os.environ.get("CF_PIPELINE_REPO",
+                                    str(Path.home() / "dev" / "product-pipeline-1")))
+CAPTURE_DIR = Path(os.environ.get("OSM_DRIFT_CAPTURE_DIR",
+                                  str(PIPELINE_REPO / "data" / "capture" / "osm-drift")))
 # #1372 — captures are NAMED and STAMPED in SAST, not UTC.
 #
 # This ran on `datetime.now(timezone.utc)` and named the capture after the UTC date, so
