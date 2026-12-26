@@ -1,0 +1,14 @@
+---
+/**
+ * "This information could be wrong" notice, under the header of every page in every locale.
+ * It sits at the top on purpose: section 49 of the Consumer Protection Act wants a notice
+ * that limits liability to be conspicuous, in plain language, and seen before someone relies
+ * on the information. Do not move it to the footer or make it dismissible.
+ */
+import type { ChromeStrings } from '../i18n/strings';
+interface Props { t: ChromeStrings; sourceHref: string; }
+const { t, sourceHref } = Astro.props;
+---
+<aside data-source-notice style="background: #fef3cd; border-bottom: 1px solid #e6cf8b; color: #4d3b00; padding: 10px 0; font-size: 0.9rem; line-height: 1.5;">
+  <div class="container"><strong>{t.noticeWrong}</strong> {t.noticeUnchecked} <a href={sourceHref} style="color: #7f1d1d; text-decoration: underline;">{t.noticeSource}</a> {t.noticePhone}</div>
+</aside>

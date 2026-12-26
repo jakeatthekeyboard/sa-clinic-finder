@@ -201,6 +201,7 @@ const jsonLd = {
 };
 ---
 <Base
+  sourceHref="#source"
   title={notCare
     ? `${facility.name} — ${facility.province}${titleSuffix}`
     : notInSA
@@ -459,7 +460,7 @@ const jsonLd = {
       </section>
     )}
 
-    <section style="background: var(--bg-alt); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
+    <section id="source" style="background: var(--bg-alt); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 12px;">Data source</h2>
       <div style="display: grid; gap: 8px; font-size: 0.9rem;">
         <div style="display: flex; gap: 8px;">
@@ -490,7 +491,7 @@ const jsonLd = {
         </div>
       </div>
       <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
-        Facility data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License</a>. This information may not reflect the latest changes. We recommend phoning the facility to confirm services and hours before visiting. If this information is incorrect, <a href="mailto:hello@clinicfinder.co.za">email us</a> and we will update it.
+        Facility data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License</a>. This information may not reflect the latest changes. We recommend phoning the facility to confirm services and hours before visiting. If this information is incorrect, <a href="mailto:hello@clinicfinder.co.za">email us</a>.
       </p>
     </section>
   </div>

@@ -1,0 +1,87 @@
+---
+/**
+ * Terms of Use, in any locale. English is the authoritative version.
+ *
+ * Written 2026-12-26 against the Consumer Protection Act 68 of 2008 (sections 22, 49, 51) and
+ * not reviewed by an attorney. Three rules for editing it:
+ * - Never say "we do not edit the data" without the exceptions: we do change some records.
+ * - Never claim to exclude gross negligence: section 51(1)(c) forbids it.
+ * - The short notice at the top of every page (SourceNotice.astro) belongs with these terms.
+ */
+import Base from '../layouts/Base.astro';
+import { localeHrefFor } from '../i18n/links';
+interface Props { lang: 'en' | 'xh' | 'zu'; }
+const { lang } = Astro.props;
+const L = localeHrefFor(lang);
+const T = {
+  en: {
+    title: 'Terms of Use', home: 'Home', updated: 'Last updated: 26 December 2026',
+    description: 'Terms of use for Clinic Finder SA: where the information comes from, why it could be wrong, and what we are and are not responsible for.',
+    summary: 'In short: the information here could be wrong. We show what other sources list and have not checked it. Check the source and phone the facility before you travel or spend money.',
+    sections: [
+      ['Using this site', ['Clinic Finder SA is a free directory of health facilities in South Africa. It carries no advertising and is not run for profit. By using it you accept these terms. If you do not accept them, please do not use the site.', 'We are not part of any government department, and we do not run or represent any facility listed here.']],
+      ['Where the information comes from', ['We present facility information from other sources: OpenStreetMap, the Humanitarian OpenStreetMap Team and the National Department of Health facility list. We did not collect it ourselves, and we have not checked it with the facilities. Each facility page links to its source record.', 'We do not normally change what a source says. The exceptions are: we corrected a few records, such as a wrong province, name or public or private status; we worked out districts from the map point; and we leave out some map points and phone numbers that look wrong. Services marked as not confirmed are what public facilities usually offer. They do not come from the facility’s record.']],
+      ['It could be wrong: check first', ['Any detail here can be wrong, incomplete or out of date, including the name, address, map point, phone number, hours and services. A facility may have moved or closed.', 'Before you travel, spend money or rely on a detail, look at the source record and phone the facility. If you cannot reach it, do not assume that the information here is right.']],
+      ['Not medical advice', ['Health information on this site is general. AI wrote it and no person or health professional reviewed it. It does not replace a nurse or doctor. In an emergency, call 10177 or 112, or go to the nearest hospital.']],
+      ['Our responsibility', ['We offer this site free of charge and as it is. We do not promise that the information is correct, complete or up to date.', 'As far as the law allows, neither Clinic Finder SA nor the person who runs it is responsible for loss or harm that comes from using or relying on this site. This includes travel costs, lost pay, and late or missed care caused by wrong information, even if we were careless.', 'This does not limit any responsibility that the law does not let us limit, such as for gross negligence, or any right you have under the Consumer Protection Act.']],
+      ['If your facility is listed wrongly', ['Email us with the page link, what is wrong and, if you can, proof of the correct information. Please also correct the source, because our copy comes from there.']],
+      ['Who owns the information', ['OpenStreetMap data is © OpenStreetMap contributors and is available under the Open Database License. You can email us for a copy of our version of that data, including our changes. The Department of Health list belongs to the Department and has its own terms of use. The rest of this site belongs to Clinic Finder SA. You may quote it if you credit us.']],
+      ['Distances and other sites', ['Distances are straight-line estimates, not travel distances. We do not control the sites we link to.']],
+      ['Law and changes', ['South African law applies to these terms. We may change them, and the date above shows the latest version. If a translation differs from the English version, the English version applies.']],
+    ],
+    links: 'See the sources and how to correct them', contact: 'Questions about these terms? Email',
+  },
+  xh: {
+    title: 'Imiqathango Yokusebenzisa', home: 'Ikhaya', updated: 'Ihlaziywe okokugqibela: 26 Disemba 2026',
+    description: 'Imiqathango yokusebenzisa iClinic Finder SA: apho ivela khona inkcazelo, kutheni isenokungachaneki, nento esinoxanduva ngayo nesingenalo.',
+    summary: 'Ngokufutshane: inkcazelo elapha isenokungachaneki. Sibonisa oko kudweliswe yeminye imithombo kwaye asiyihlolanga. Jonga umthombo uze ufowunele iziko phambi kokuba uhambe okanye uchithe imali.',
+    sections: [
+      ['Ukusebenzisa le sayithi', ['IClinic Finder SA luluhlu lwasimahla lwamaziko empilo aseMzantsi Afrika. Ayinazo iintengiso kwaye ayiqhutywa ngenjongo yokwenza inzuzo. Ngokuyisebenzisa uyayamkela le miqathango. Ukuba awuyamkeli, nceda ungayisebenzisi le sayithi.', 'Asiyonxalenye yalo naliphi na isebe likarhulumente, kwaye asiqhubi okanye simele naliphi na iziko elidweliswe apha.']],
+      ['Apho ivela khona inkcazelo', ['Sibonisa inkcazelo yamaziko evela kweminye imithombo: i-OpenStreetMap, iHumanitarian OpenStreetMap Team noluhlu lwamaziko lweSebe leSizwe lezeMpilo. Asiyiqokelelanga thina, kwaye asiyihlolanga namaziko. Iphepha ngalinye leziko linekhonkco eliya kwirekhodi yomthombo walo.', 'Asidli ngokutshintsha oko kuthethwa ngumthombo. Okwahlukileyo koku: silungise iirekhodi ezimbalwa, ezifana nephondo, igama okanye ubume bukarhulumente okanye babucala obungachanekanga; sifumene izithili ngokusebenzisa indawo ekwimephu; kwaye sishiya ngaphandle ezinye iindawo zemephu neenombolo zefowuni ezibonakala zingachanekanga. Iinkonzo eziphawulwe njengezingaqinisekiswanga zezo zidla ngokunikwa ngamaziko karhulumente. Aziveli kwirekhodi yeziko.']],
+      ['Isenokungachaneki: jonga kuqala', ['Nayiphi na inkcukacha elapha isenokungachaneki, ingapheleli okanye ibe ndala, kuquka igama, idilesi, indawo ekwimephu, inombolo yefowuni, amaxesha neenkonzo. Iziko lisenokuba lifudukile okanye livaliwe.', 'Phambi kokuba uhambe, uchithe imali okanye uthembele kwinkcukacha, jonga irekhodi yomthombo uze ufowunele iziko. Ukuba awulifumani, musa ukucinga ukuba inkcazelo elapha ichanekile.']],
+      ['Asilocebiso lezonyango', ['Inkcazelo yezempilo ekule sayithi yeyokubanzi. Ibhalwe yi-AI kwaye akukho mntu okanye ngcali yezempilo iyihlolileyo. Ayithathi indawo yomongikazi okanye ugqirha. Kwimeko engxamisekileyo, fowunela u-10177 okanye u-112, okanye uye kwisibhedlele esikufuphi.']],
+      ['Uxanduva lwethu', ['Sinikezela ngale sayithi simahla nanjengoko injalo. Asithembisi ukuba inkcazelo ichanekile, iphelele okanye ihlaziyiwe.', 'Kangangoko umthetho uvuma, iClinic Finder SA nomntu oyiqhubayo abanaxanduva ngelahleko okanye umonakalo ovela ekusebenziseni okanye ekuthembeleni kule sayithi. Oku kuquka iindleko zokuhamba, umvuzo olahlekileyo, nonyango olufike emva kwexesha okanye oluphosiweyo ngenxa yenkcazelo engachanekanga, nokuba besingakhathalanga.', 'Oku akunciphisi naluphi na uxanduva umthetho ongasivumeli ukuba silunciphise, olufana nobudenge obugqithisileyo (gross negligence), okanye naliphi na ilungelo onalo phantsi kweConsumer Protection Act.']],
+      ['Ukuba iziko lakho lidweliswe ngokungachanekanga', ['Sithumelele i-imeyile enekhonkco lephepha, into engachanekanga kwaye, ukuba unako, ubungqina benkcazelo echanekileyo. Nceda ulungise nomthombo, kuba ikopi yethu ivela apho.']],
+      ['Ngubani umnini wenkcazelo', ['Idatha ye-OpenStreetMap yeye-© OpenStreetMap contributors kwaye ifumaneka phantsi kwe-Open Database License. Ungasithumelela i-imeyile ucele ikopi yenguqulelo yethu yaloo datha, kuquka notshintsho lwethu. Uluhlu lweSebe lezeMpilo lolweSebe kwaye lunemiqathango yalo yokusebenzisa. Okuseleyo kule sayithi kokweClinic Finder SA. Ungakucaphula ukuba uyasikhankanya.']],
+      ['Imigama nezinye iisayithi', ['Imigama luqikelelo lomgca othe ngqo, ayingomgama wokuhamba. Asilawuli iisayithi esinxibelelanisa nazo.']],
+      ['Umthetho notshintsho', ['Umthetho waseMzantsi Afrika uyasebenza kule miqathango. Sinokuyitshintsha, kwaye umhla ongentla ubonisa inguqulelo yamva. Ukuba uguqulelo lwahlukile kwinguqulelo yesiNgesi, kusebenza eyesiNgesi.']],
+    ],
+    links: 'Jonga imithombo nendlela yokuyilungisa', contact: 'Unemibuzo ngale miqathango? Thumela i-imeyile ku-',
+  },
+  zu: {
+    title: 'Imigomo Yokusebenzisa', home: 'Ikhasi Lokuqala', updated: 'Igcine ukubuyekezwa: 26 December 2026',
+    description: 'Imigomo yokusebenzisa i-Clinic Finder SA: lapho luvela khona ulwazi, kungani lungase lungabi lona, nalokho esinesibopho ngakho nesingenaso.',
+    summary: 'Ngamafuphi: ulwazi olulapha lungase lungabi lona. Sikhombisa lokho okubhalwe kweminye imithombo futhi asiluhlolanga. Bheka umthombo bese ushayela isikhungo ucingo ngaphambi kokuhamba noma ukusebenzisa imali.',
+    sections: [
+      ['Ukusebenzisa le sayithi', ['I-Clinic Finder SA uhlu lwamahhala lwezikhungo zezempilo eNingizimu Afrika. Ayinazo izikhangiso futhi ayiqhutshwa ngenhloso yokwenza inzuzo. Ngokuyisebenzisa uyayamukela le migomo. Uma ungayamukeli, sicela ungayisebenzisi le sayithi.', 'Asiyona ingxenye yanoma yimuphi umnyango kahulumeni, futhi asiphethe noma simele noma yisiphi isikhungo esibhalwe lapha.']],
+      ['Lapho luvela khona ulwazi', ['Sikhombisa ulwazi lwezikhungo oluvela kweminye imithombo: i-OpenStreetMap, i-Humanitarian OpenStreetMap Team nohlu lwezikhungo loMnyango wezeMpilo kaZwelonke. Asiluqoqanga thina, futhi asiluhlolanga nezikhungo. Ikhasi ngalinye lesikhungo linesixhumanisi esiya erekhodini lomthombo walo.', 'Asivamile ukushintsha okushiwo umthombo. Okuhlukile yilokhu: silungise amarekhodi ambalwa, njengesifundazwe, igama noma isimo sikahulumeni noma sangasese esingalungile; sithole izifunda ngokusebenzisa indawo esemephini; futhi sishiya ngaphandle ezinye izindawo zemephu nezinombolo zocingo ezibonakala zingalungile. Izinsizakalo ezimakwe njengezingaqinisekisiwe yilezo ezivame ukunikezwa yizikhungo zikahulumeni. Aziveli erekhodini lesikhungo.']],
+      ['Lungase lungabi lona: hlola kuqala', ['Noma yimuphi umniningwane olapha ungase ungabi wona, ungapheleli noma ube mdala, kuhlanganise igama, ikheli, indawo esemephini, inombolo yocingo, amahora nezinsizakalo. Isikhungo singase sibe sithuthile noma sivaliwe.', 'Ngaphambi kokuhamba, ukusebenzisa imali noma ukuthembela emniningwaneni, bheka irekhodi lomthombo bese ushayela isikhungo ucingo. Uma ungasitholi, ungacabangi ukuthi ulwazi olulapha luyiqiniso.']],
+      ['Akusona iseluleko sezokwelapha', ['Ulwazi lwezempilo kule sayithi ngolujwayelekile. Lubhalwe yi-AI futhi akekho umuntu noma uchwepheshe wezempilo oluhlolile. Aluthathi indawo yomhlengikazi noma udokotela. Esimweni esiphuthumayo, shayela u-10177 noma u-112, noma uye esibhedlela esiseduze.']],
+      ['Isibopho sethu', ['Sinikeza le sayithi mahhala nanjengoba injalo. Asithembisi ukuthi ulwazi luyiqiniso, luphelele noma lubuyekeziwe.', 'Ngokuvumela komthetho, i-Clinic Finder SA nomuntu oyiphethe abanasibopho ngokulahlekelwa noma umonakalo ovela ekusebenziseni noma ekuthembeleni kule sayithi. Lokhu kuhlanganisa izindleko zokuhamba, umholo olahlekile, nokunakekelwa okuphuzile noma okuphuthelwe ngenxa yolwazi olungalungile, noma ngabe besinganakile.', 'Lokhu akunciphisi noma yisiphi isibopho umthetho ongasivumeli ukuba sisinciphise, njengobudedengu obukhulu (gross negligence), noma yiliphi ilungelo onalo ngaphansi kwe-Consumer Protection Act.']],
+      ['Uma isikhungo sakho sibhalwe ngokungalungile', ['Sithumelele i-imeyili enesixhumanisi sekhasi, okungalungile futhi, uma ukwazi, ubufakazi bolwazi olulungile. Sicela ulungise nomthombo, ngoba ikhophi yethu ivela lapho.']],
+      ['Ubani ongumnikazi wolwazi', ['Imininingwane ye-OpenStreetMap ingeye-© OpenStreetMap contributors futhi itholakala ngaphansi kwe-Open Database License. Ungasithumelela i-imeyili ucele ikhophi yenguqulo yethu yaleyo mininingwane, kuhlanganise nezinguquko zethu. Uhlu loMnyango wezeMpilo ngolwoMnyango futhi lunemigomo yalo yokusebenzisa. Okusele kule sayithi kungokwe-Clinic Finder SA. Ungakucaphuna uma usinika udumo.']],
+      ['Amabanga namanye amasayithi', ['Amabanga ayisilinganiso somugqa oqondile, awawona amabanga okuhamba. Asiwalawuli amasayithi esixhumanisa nawo.']],
+      ['Umthetho nezinguquko', ['Umthetho waseNingizimu Afrika uyasebenza kule migomo. Singayishintsha, futhi usuku olungenhla lukhombisa inguqulo yakamuva. Uma ukuhumusha kwehlukile kunguqulo yesiNgisi, kusebenza eyesiNgisi.']],
+    ],
+    links: 'Bheka imithombo nokuthi ungayilungisa kanjani', contact: 'Unemibuzo ngale migomo? Thumela i-imeyili ku-',
+  },
+}[lang] as { title: string; home: string; updated: string; description: string; summary: string; sections: [string, string[]][]; links: string; contact: string };
+---
+<Base title={`${T.title} — Clinic Finder SA`} description={T.description} noindex={true}>
+  <div class="container" style="padding: 2rem 0 3rem;">
+    <nav style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+      <a href={L('/')} style="color: var(--primary-dark);">{T.home}</a> › {T.title}
+    </nav>
+    <h1 style="font-size: 1.8rem; margin-bottom: 0.5rem;">{T.title}</h1>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">{T.updated}</p>
+    <p style="line-height: 1.7; border: 2px solid var(--primary); border-radius: var(--radius); padding: 16px; margin-bottom: 2rem;"><strong>{T.summary}</strong></p>
+    {T.sections.map(([h, ps]) => (
+      <section style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.75rem; color: var(--primary-dark);">{h}</h2>
+        {ps.map((p) => <p style="line-height: 1.7; margin-bottom: 0.75rem;">{p}</p>)}
+      </section>
+    ))}
+    <p style="line-height: 1.7;"><a href={L('/how-this-site-is-made')}>{T.links}</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License</a> · <a href="https://dd.dhmis.org/terms.html" target="_blank" rel="noopener">dd.dhmis.org</a></p>
+    <p style="line-height: 1.7; margin-top: 0.75rem;">{T.contact} <a href="mailto:hello@clinicfinder.co.za">hello@clinicfinder.co.za</a></p>
+  </div>
+</Base>

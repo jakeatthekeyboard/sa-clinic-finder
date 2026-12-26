@@ -69,10 +69,10 @@ const updated = (provenance.updated_at ?? '').slice(0, 10);
       ))}
     </dl>
     <p>
-      Facility names, addresses and coordinates are <strong>sourced</strong> — they are
-      not estimated, and they are not adjusted by us. We do not rewrite a facility's name
-      even when it is obviously misspelled, because changing a sourced value while it
-      still reads as sourced is its own kind of error.
+      Facility names, addresses and coordinates are <strong>sourced</strong> —
+      we show what the source lists and do not estimate it. We have corrected a few records,
+      for example a wrong province, and we leave out map points and phone numbers that look
+      wrong. We do not fix spelling in facility names.
     </p>
 
     <h2>What we got wrong, and what we do not know</h2>
@@ -103,8 +103,8 @@ const updated = (provenance.updated_at ?? '').slice(0, 10);
       facility after you. Email
       <a href="mailto:hello@clinicfinder.co.za">hello@clinicfinder.co.za</a> or use the
       <a href="/contact">contact page</a> with the facility name and what is wrong —
-      a changed phone number, a closed facility, a wrong location — and it will be
-      checked and corrected.
+      a changed phone number, a closed facility, a wrong location. Please
+      also correct the source record, because our copy comes from there.
     </p>
 
     <p class="meta">Provenance manifest last updated: {updated}</p>

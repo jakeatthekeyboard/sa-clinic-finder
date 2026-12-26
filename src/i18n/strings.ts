@@ -37,6 +37,11 @@ export interface ChromeStrings {
   footerPrivacy: string;
   footerTerms: string;
   footerHowMade: string;
+  /** "Could be wrong" notice under the header of every page. See SourceNotice.astro. */
+  noticeWrong: string;
+  noticeUnchecked: string;
+  noticeSource: string;
+  noticePhone: string;
   /** AI disclosure sentence and the link that closes it. */
   footerAiDisclosure: string;
   footerAiDisclosureLink: string;
@@ -72,6 +77,10 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     footerPrivacy: 'Privacy',
     footerTerms: 'Terms',
     footerHowMade: 'How This Site Is Made',
+    noticeWrong: 'This information could be wrong.',
+    noticeUnchecked: 'It comes from other sources and no person here has checked it.',
+    noticeSource: 'Check the source',
+    noticePhone: 'and phone the facility before you travel.',
     footerAiDisclosure:
       'AI disclosure: AI wrote the text on this page. No person checked it before it was published.',
     footerAiDisclosureLink: 'How this site is made',
@@ -109,6 +118,10 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     footerPrivacy: 'Umgaqo-nkqubo Wabucala',
     footerTerms: 'Imiqathango Yokusebenzisa',
     footerHowMade: 'Indlela Eyakhiwe Ngayo Le Sayithi',
+    noticeWrong: 'Le nkcazelo isenokungachaneki.',
+    noticeUnchecked: 'Ivela kweminye imithombo kwaye akukho mntu apha uyihlolileyo.',
+    noticeSource: 'Jonga umthombo',
+    noticePhone: 'uze ufowunele iziko phambi kokuba uhambe.',
     footerAiDisclosure:
       'Isaziso se-AI: umbhalo okweli phepha ubhalwe yi-AI. Akukho mntu uwujongileyo phambi kokuba upapashwe.',
     footerAiDisclosureLink: 'Indlela eyakhiwe ngayo le sayithi',
@@ -148,6 +161,10 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     footerHowMade: 'Yakhiwe Kanjani Le Sayithi',
     // Phrasing taken from src/pages/zu/how-this-site-is-made.astro, which already
     // says "ubhalwa yi-AI bese ubuyekezwa umuntu" of this site's explanatory text.
+    noticeWrong: 'Lolu lwazi lungase lungabi lona.',
+    noticeUnchecked: 'Luvela kweminye imithombo futhi akekho umuntu lapha oluhlolile.',
+    noticeSource: 'Bheka umthombo',
+    noticePhone: 'bese ushayela isikhungo ucingo ngaphambi kokuhamba.',
     footerAiDisclosure:
       'Isaziso se-AI: umbhalo okuleli khasi ubhalwe yi-AI. Akekho umuntu owuhlolile ngaphambi kokuba ushicilelwe.',
     footerAiDisclosureLink: 'Yakhiwe kanjani le sayithi',

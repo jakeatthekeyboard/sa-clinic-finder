@@ -41,7 +41,7 @@ const rows: [string, string][] = [
 ];
 Astro.response.headers.set('Cache-Control', CACHE_CONTROL);
 ---
-<Base title={title} description={description} noindex={!INDEXABLE}>
+<Base sourceHref="#source" title={title} description={description} noindex={!INDEXABLE}>
   <div class="container" style="max-width: 820px; margin: 0 auto; padding: 24px 16px;">
     <nav style="font-size: 0.85rem; margin-bottom: 16px; color: var(--text-muted);">
       <a href={L('/')}>{C.home}</a> › <a href={L('/clinics')}>{C.provinces}</a> ›
@@ -84,7 +84,7 @@ Astro.response.headers.set('Cache-Control', CACHE_CONTROL);
 
     {area && <p style="margin-bottom: 24px;"><a href={L(registerAreaPath(area))}>{area.municipality || area.district} — {C.listCrumb}</a></p>}
 
-    <section style="background: var(--bg-alt); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
+    <section id="source" style="background: var(--bg-alt); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 12px;">{C.sourceTitle}</h2>
       <div style="display: grid; gap: 8px; font-size: 0.9rem;" data-govt-register={f.uid}>
         <div>

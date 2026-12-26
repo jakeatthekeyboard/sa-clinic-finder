@@ -236,6 +236,7 @@ const jsonLd = {
 };
 ---
 <Base
+  sourceHref="#source"
   title={notCare
     ? `I-${facility.name} — ${facility.province}${titleSuffix}`
     : notInSA
@@ -507,7 +508,7 @@ const jsonLd = {
       </section>
     )}
 
-    <section style="background: var(--bg-alt); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
+    <section id="source" style="background: var(--bg-alt); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 12px;">Umthombo wedatha</h2>
       <div style="display: grid; gap: 8px; font-size: 0.9rem;">
         <div style="display: flex; gap: 8px;">
@@ -538,7 +539,7 @@ const jsonLd = {
         </div>
       </div>
       <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
-        Idatha yamaziko &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">abanikeli be-OpenStreetMap</a>, ifumaneka phantsi kwe-<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License</a>. Le nkcazelo isenokungabonisi utshintsho lwamva nje. Sicebisa ukuba ufowunele iziko ukuqinisekisa iinkonzo namaxesha phambi kokutyelela. Ukuba le nkcazelo ayichanekanga, <a href="mailto:hello@clinicfinder.co.za">sithumelele i-imeyile</a> siza kuyihlaziya.
+        Idatha yamaziko &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">abanikeli be-OpenStreetMap</a>, ifumaneka phantsi kwe-<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License</a>. Le nkcazelo isenokungabonisi utshintsho lwamva nje. Sicebisa ukuba ufowunele iziko ukuqinisekisa iinkonzo namaxesha phambi kokutyelela. Ukuba le nkcazelo ayichanekanga, <a href="mailto:hello@clinicfinder.co.za">sithumelele i-imeyile</a>.
       </p>
     </section>
   </div>

@@ -53,3 +53,10 @@ Ten other pages carried invented queue times, taxi directions and staffing.
 - `tools/source-check.py` blocks a push that adds an unsourced figure. Never add sentences
   to `data/source-backlog.json` to get past it. The gate reads digits only, so a figure in
   words ("two weeks") and claims without figures still need you to apply this rule.
+
+## The site is free and non-commercial
+
+Garth confirmed on 2026-12-26: no charges, no ads, not run for profit. The terms page says so.
+The Department of Health's data terms (https://dd.dhmis.org/terms.html) allow only
+non-commercial use without written permission. Adding ads, affiliate links, sponsored listings
+or paid features would break both, so ask Garth first.
