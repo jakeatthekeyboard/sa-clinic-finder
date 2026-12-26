@@ -11,8 +11,8 @@ import { administrativeName } from '../../../data/administrative-name';
 import { UNNAMED_CHROME_EN } from '../../../data/i18n/unnamed.xh-zu';
 import { ADMIN_NAME_CHROME_EN } from '../../../data/i18n/administrative-name.xh-zu';
 import { OUTSIDE_SA_CHROME_EN } from '../../../data/i18n/outside-sa.xh-zu';
-import { emergencyIsInferred } from '../../../data/emergency-basis';
-import { serviceWithheld } from '../../../data/service-basis';
+import { recordedServices, unconfirmedServices, serviceUnconfirmed, publicStatus } from '../../../data/service-basis';
+import { SERVICE_BASIS_CHROME, IMPORT_DATE } from '../../../data/i18n/service-basis-chrome';
 import { renderablePhones, telephoneSchema } from '../../../data/phone';
 import { govtRecord, GOVT_REGISTER_CHROME, GOVT_REGISTER_CSV_URL, GOVT_REGISTER_CSV_MB } from '../../../data/govt-register';
 
@@ -37,7 +37,10 @@ const editorial = generateFacilityEditorial(facility);
 // Deliberately suppress only on a KNOWN private operator — 249 records are
 // operator_type "unknown" and silently stripping their editorial would be a large
 // unreviewed content deletion, not a correction.
-const isPrivate = facility.operator_type === 'private';
+// 2026-12-26: public or private only where a source says so (CLAUDE.md, service-basis.ts).
+const status = publicStatus(facility.slug);
+const isPrivate = status === 'private';
+const SB = SERVICE_BASIS_CHROME.en;
 // #1002 — three published records are not places anyone can be treated: a state
 // forensic mortuary, an office building and a bedding retailer, all three tagged
 // `healthcare` in OpenStreetMap, so no re-query separates them from a clinic. The
@@ -73,17 +76,19 @@ const unnamed = !notCare && !notInSA && nameIsPlaceholder(facility.name);
 // `unnamed` is — two red notices about one record contradict each other.
 const adminName = !notCare && !notInSA ? administrativeName(facility.slug) : null;
 const adminNameWhat = adminName ? adminName.what : null;
-const typeEditorial = isPrivate || notCare || notInSA ? null : getFacilityTypeEditorial(facility.type);
-const activeServices = Object.entries(facility.services)
-  // #2100 — a private record's public-programme default is withheld, not denied.
-  .filter(([k, v]) => v && !serviceWithheld(facility.slug, k))
-  .map(([k]) => ({ key: k, ...SERVICE_MAP[k] }))
+const typeEditorial = status !== 'public' || notCare || notInSA ? null : getFacilityTypeEditorial(facility.type);
+const describe = (keys: string[]) => keys
+  .map(k => ({ key: k, ...SERVICE_MAP[k] }))
   .filter(s => s.plain);
+// Stated as fact: the facility's own record names them. This list feeds the page
+// description and structured data; the unconfirmed one must never reach either.
+const activeServices = describe(recordedServices(facility));
+const unconfirmed = describe(unconfirmedServices(facility));
 // #1349 — the 24-hour emergency listing is a TYPE INFERENCE on 229 of the 500
 // facilities that carry it; only 271 have an OpenStreetMap emergency record.
 // Someone chooses where to travel at 2am on this listing, so the page says
 // which of the two it is rather than presenting both as the same fact.
-const emergencyInferred = facility.services.emergency_24h && emergencyIsInferred(facility.slug);
+const emergencyInferred = serviceUnconfirmed(facility, 'emergency_24h');
 
 // First sentence of the adjudicated description, for the meta description.
 const notCareSummary = notCare ? (notCare.what.match(/^[^.]*\./)?.[0] ?? '') : '';
@@ -105,9 +110,9 @@ const guideMap: Record<string, { href: string; title: string }> = {
   hiv_testing: { href: '/guides/hiv-testing-guide', title: 'HIV Testing Guide' },
   child_health: { href: '/guides/child-immunisation-schedule', title: 'Child Immunisation Schedule' },
 };
-const matchedGuides = Object.entries(facility.services)
-  .filter(([k, v]) => v && guideMap[k] && !serviceWithheld(facility.slug, k))
-  .map(([k]) => guideMap[k])
+const matchedGuides = [...recordedServices(facility), ...unconfirmedServices(facility)]
+  .filter(k => guideMap[k])
+  .map(k => guideMap[k])
   .filter((g, i, arr) => arr.findIndex(x => x.href === g.href) === i)
   .slice(0, 4);
 const extraGuides = [
@@ -204,7 +209,7 @@ const jsonLd = {
   // #1381 — `isAccessibleForFree` answers "is this free at the point of care in the
   // South African public system". For a facility in another country it is not ours to
   // answer, so it is dropped rather than claimed.
-  ...(notCare || notInSA ? {} : { isAccessibleForFree: !isPrivate }),
+  ...(notCare || notInSA || status === 'unknown' ? {} : { isAccessibleForFree: !isPrivate }),
   // #1745 — a care-role record's `services` are OSM import defaults about a place where nobody
   // is treated; the visible services section is already suppressed, so the JSON-LD must not
   // assert them to search engines either.
@@ -223,7 +228,7 @@ const jsonLd = {
     ? `${facility.name} is in ${notInSA.country}, not South Africa. ${notInSASummary} Get directions and contact details.`
     : activeServices.length
       ? `${facility.name} is a ${typeLabel(facility.type).toLowerCase()} in ${facility.province}. Services: ${activeServices.slice(0, 5).map(s => s.plain).join(', ')}. Get directions and contact details.`
-      : `${facility.name} is a ${typeLabel(facility.type).toLowerCase()} in ${facility.province}. We hold no service details for it. Get directions and contact details.`}
+      : `${facility.name} is a ${typeLabel(facility.type).toLowerCase()} in ${facility.province}. ${SB.metaNone} Get directions and contact details.`}
   jsonLd={[breadcrumbLd, jsonLd, ...(faqLd ? [faqLd] : [])]}
   noindex={Boolean(withheldReason)}
 >
@@ -344,19 +349,30 @@ const jsonLd = {
 
     {!notCare && !notInSA && (
     <section style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.1rem; margin-bottom: 12px;">Services available</h2>
-      <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-        {activeServices.map(s => (
+      <h2 style="font-size: 1.1rem; margin-bottom: 12px;">{SB.heading}</h2>
+      {activeServices.length > 0 && (
+        <div data-services="recorded">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0 8px;">{SB.recorded}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            {activeServices.map(s => (
           <a href={`/services/${s.slug}`} class="chip" style="text-decoration: none;">{s.plain}</a>
-        ))}
-      </div>
-      {activeServices.length === 0 && <p style="color: var(--text-muted); font-size: 0.9rem;">Service details not yet verified for this facility.</p>}
+            ))}
+          </div>
+        </div>
+      )}
+      {unconfirmed.length > 0 && (
+        <div data-services="unconfirmed" style="margin-top: 12px; border: 1px dashed #b8860b; border-radius: var(--radius); padding: 12px 14px;">
+          <p style="font-size: 0.85rem; font-weight: 600; margin: 0 0 6px;">{SB.unconfirmed}</p>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">{unconfirmed.map(s => s.plain).join(' · ')}</p>
+        </div>
+      )}
+      {activeServices.length === 0 && unconfirmed.length === 0 && editorial.tips.length === 0 && <p style="color: var(--text-muted); font-size: 0.9rem;">{SB.none}</p>}
       {emergencyInferred && (
         <div style="margin-top: 12px; background: #fff8e6; border-left: 4px solid #b8860b; border-radius: var(--radius); padding: 12px 14px;">
           <h3 style="font-size: 0.92rem; margin: 0 0 6px;">Why this facility is listed for emergencies</h3>
           <p style="font-size: 0.85rem; line-height: 1.65; margin: 0; color: var(--text-muted);">
-            We list this facility as offering round-the-clock emergency care because of the kind of facility it is,
-            not because of a record for this facility. OpenStreetMap, our source, holds no emergency-department entry
+            We have not confirmed that this facility offers round-the-clock emergency care. It appears under
+            emergencies because of the kind of facility it is, not because of a record for it. OpenStreetMap, our source, holds no emergency-department entry
             for it either way &mdash; that is a gap in the map, not a sign that the unit is closed. Phone before
             travelling at night, and in a life-threatening emergency call an ambulance rather than travelling yourself.
           </p>
@@ -504,12 +520,8 @@ const jsonLd = {
           </div>
         )}
         <div style="display: flex; gap: 8px;">
-          <strong style="min-width: 100px; color: var(--text-muted);">Last verified:</strong>
+          <strong style="min-width: 100px; color: var(--text-muted);">{facility.last_verified === IMPORT_DATE ? SB.imported : SB.updated}</strong>
           <span>{facility.last_verified}</span>
-        </div>
-        <div style="display: flex; gap: 8px;">
-          <strong style="min-width: 100px; color: var(--text-muted);">Data quality:</strong>
-          <span>{'★'.repeat(facility.data_quality_score)}{'☆'.repeat(5 - facility.data_quality_score)} ({facility.data_quality_score}/5)</span>
         </div>
       </div>
       <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">

@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { facilities, providesService } from '../../data/helpers';
+import { facilities, providesService, serviceOnRecord } from '../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../data/i18n/service-basis-chrome';
 import GuideBreadcrumb from '../../components/GuideBreadcrumb.astro';
 
-const hivClinics = facilities.filter(f => providesService(f, 'hiv_testing'));
+const hivClinics = facilities.filter(f => serviceOnRecord(f, 'hiv_testing'));
+const unconfirmedCount = facilities.filter(f => providesService(f, 'hiv_testing')).length - hivClinics.length;
 
 const faqs = [
   {
@@ -189,7 +191,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Find a clinic for HIV testing</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        {hivClinics.length} facilities in our database offer HIV testing.
+        {SERVICE_BASIS_CHROME.en.summary(hivClinics.length, unconfirmedCount)}
       </p>
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
         <a href="/services/hiv-testing" class="btn btn--primary" style="font-size: 0.9rem;">Browse HIV testing clinics</a>

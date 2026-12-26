@@ -10,7 +10,8 @@
  * OpenStreetMap) stay in their source form.
  */
 import Base from '../../../layouts/Base.astro';
-import { facilities, providesService, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
+import { facilities, providesService, serviceOnRecord, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
 import { SERVICE_EDITORIAL_ZU } from '../../../data/i18n/service-editorial.zu';
 import { typeLabelZu, servicePlainZu, serviceLabelZu, zuHref, zuLinks } from '../../../data/i18n/zu';
 import { servicePaths } from '../../../data/pages/paths';
@@ -25,27 +26,26 @@ const { serviceKey } = Astro.props;
 const serviceName = servicePlainZu(serviceKey);
 const serviceLabel = serviceLabelZu(serviceKey);
 
-// Services whose per-facility flag is DERIVED from national policy rather than
-// verified clinic by clinic. Every such page must say so on the page itself — see the
-// English original and TODO #1001 for why an under-listing here is the dangerous case.
-const DERIVED_SERVICES: Record<string, string> = {
-  arv_treatment:
-    'Uhlelo lukazwelonke lweNingizimu Afrika lwe-HIV (National Strategic Plan on HIV) lunikeza ama-ARV mahhala kuzo zonke izikhungo zezempilo zomphakathi, kubo bonke abantu abaphila ne-HIV, kungakhathaliseki inani lama-CD4, ubuzwe noma amaphepha abo.',
-  tb_treatment:
-    'Ukuhlonzwa nokwelashwa kwe-TB kunikezwa mahhala kuzo zonke izikhungo zezempilo zomphakathi eNingizimu Afrika ngaphansi kohlelo lukazwelonke lwe-TB (National TB Programme), kungakhathaliseki ubuzwe noma amaphepha.',
-};
 const editorial = SERVICE_EDITORIAL_ZU[serviceKey];
 const serviceFacilities = facilities
   .filter(f => providesService(f, serviceKey) && f.province !== '')
   .sort((a, b) => a.province.localeCompare(b.province) || a.name.localeCompare(b.name));
 
-const byProvince = PROVINCES.map(p => ({
+const SB = SERVICE_BASIS_CHROME.zu;
+const groupByProvince = (list: typeof facilities) => PROVINCES.map(p => ({
   name: p,
   slug: provinceSlug(p),
-  facilities: serviceFacilities.filter(f => f.province === p),
+  facilities: list.filter(f => f.province === p),
 })).filter(p => p.facilities.length > 0);
 
-const topProvinces = byProvince.slice(0, 3);
+// Recorded and unconfirmed are listed apart: only the first is stated as fact.
+const recorded = serviceFacilities.filter(f => serviceOnRecord(f, serviceKey));
+const unconfirmed = serviceFacilities.filter(f => !serviceOnRecord(f, serviceKey));
+const summary = SB.summary(recorded.length, unconfirmed.length);
+const groups = [
+  { kind: 'recorded', title: SB.recordedList(recorded.length), note: SB.recordedNote, provinces: groupByProvince(recorded) },
+  { kind: 'unconfirmed', title: SB.unconfirmedList(unconfirmed.length), note: SB.unconfirmedNote, provinces: groupByProvince(unconfirmed) },
+].filter(g => g.provinces.length > 0);
 
 const serviceGuideMap: Record<string, { slug: string; title: string }> = {
   arv_treatment: { slug: 'how-to-get-arvs', title: 'Ungawathola Kanjani Ama-ARV Emtholampilo Womphakathi' },
@@ -80,7 +80,7 @@ for (const g of [...otherGuides, ...extraServiceGuides]) {
 const genericFaqs = [
   {
     q: `Ngingakuthola kuphi ${serviceName.toLowerCase()} eNingizimu Afrika?`,
-    a: `Imitholampilo nezibhedlela zomphakathi ezingu-${serviceFacilities.length} kulo lonke elaseNingizimu Afrika zinikeza ${serviceName.toLowerCase()}. ${topProvinces.length > 0 ? `Izifundazwe ezinezikhungo eziningi kunazo zonke yi-${topProvinces.map(p => `${p.name} (${p.facilities.length})`).join(', ')}.` : ''} Zonke izinsizakalo ezikhungweni zikahulumeni zimahhala kuzakhamuzi zaseNingizimu Afrika nakwabahlala unomphela.`,
+    a: summary,
   },
   {
     q: `Ingabe ${serviceName.toLowerCase()} kumahhala emitholampilo yomphakathi?`,
@@ -127,7 +127,7 @@ const howToLd = {
   step: editorial?.whatToExpect
     ? editorial.whatToExpect.map(s => ({ '@type': 'HowToStep', name: s.step, text: s.detail.replace(/<[^>]+>/g, '') }))
     : [
-        { '@type': 'HowToStep', name: 'Thola isikhungo', text: `Sebenzisa isithombi sokuthola imitholampilo ukuze uthole esinye sezikhungo zomphakathi ezingu-${serviceFacilities.length} ezinikeza ${serviceName.toLowerCase()}.` },
+        { '@type': 'HowToStep', name: 'Thola isikhungo', text: summary },
         { '@type': 'HowToStep', name: 'Ngena uphethe umazisi wakho', text: 'Phatha umazisi wakho waseNingizimu Afrika noma ipasipoti nanoma yiliphi ikhadi lomtholampilo onalo. Ayidingeki i-apotimende emitholampilo eyisisekelo.' },
         { '@type': 'HowToStep', name: 'Bonana nesisebenzi sezempilo', text: `Tshela umhlengikazi noma udokotela ukuthi udingani. Bazokuhlola bakunike ${serviceName.toLowerCase()} noma bakuthumele esikhungweni esifanele.` },
         { '@type': 'HowToStep', name: 'Landa imithi yakho', text: 'Uma ubhalelwe imithi, uyilande ekhemisi lesikhungo. Yonke imithi esohlwini lwe-Essential Drugs List imahhala.' },
@@ -140,7 +140,7 @@ const jsonLd = editorial ? [
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: `${serviceLabel} Emitholampilo Yomphakathi eNingizimu Afrika`,
-    description: `Thola imitholampilo nezibhedlela zomphakathi ezingu-${serviceFacilities.length} ezinikeza ${serviceName.toLowerCase()} kulo lonke elaseNingizimu Afrika.`,
+    description: summary,
     url: `https://clinicfinder.co.za/zu/services/${SERVICE_MAP[serviceKey].slug}`,
     publisher: { '@type': 'Organization', name: 'Clinic Finder SA' },
     author: { '@type': 'Organization', name: 'Clinic Finder SA' },
@@ -159,7 +159,7 @@ const jsonLd = editorial ? [
 ---
 <Base
   title={editorial?.title || `${serviceLabel} — Imitholampilo Yomphakathi eNingizimu Afrika`}
-  description={editorial?.metaDescription || `Thola imitholampilo nezibhedlela zomphakathi ezingu-${serviceFacilities.length} ezinikeza ${serviceName.toLowerCase()} kulo lonke elaseNingizimu Afrika. Bheka ngesifundazwe.`}
+  description={editorial?.metaDescription || summary}
   jsonLd={jsonLd}
 >
   <div class="container" style="padding: 32px 0;">
@@ -167,7 +167,7 @@ const jsonLd = editorial ? [
       <a href={zuHref('/')}>Ikhasi Lokuqala</a> &rsaquo; <a href={zuHref('/services')}>Izinsizakalo</a> &rsaquo; {serviceName}
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">{serviceName}</h1>
-    <p style="color: var(--text-muted); margin-bottom: 24px;">izikhungo zomphakathi ezingu-{serviceFacilities.length} kulo lonke elaseNingizimu Afrika</p>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">{summary}</p>
 
     {editorial && (
       <section style="margin-bottom: 32px; max-width: 720px;">
@@ -248,13 +248,6 @@ const jsonLd = editorial ? [
             <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text);" set:html={zuLinks(section.body)} />
           </div>
         ))}
-      </section>
-    )}
-
-    {editorial?.provincialNotes && (
-      <section style="margin-bottom: 32px; max-width: 720px; background: var(--bg-alt); border-radius: var(--radius); padding: 20px;">
-        <h2 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark);">Umehluko ngokwezifundazwe</h2>
-        <p style="font-size: 0.9rem; line-height: 1.7;" set:html={zuLinks(editorial.provincialNotes)} />
       </section>
     )}
 
@@ -350,23 +343,12 @@ const jsonLd = editorial ? [
       </div>
     </section>
 
-    <h2 style="font-size: 1.2rem; margin-bottom: 16px;">izikhungo ezingu-{serviceFacilities.length} ezinikeza {serviceName.toLowerCase()}</h2>
+    {groups.map(g => (
+    <section data-services={g.kind}>
+    <h2 style="font-size: 1.2rem; margin-bottom: 8px;">{g.title}</h2>
+    <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; max-width: 720px;">{g.note}</p>
 
-    {DERIVED_SERVICES[serviceKey] && (
-      <section style="border-left: 4px solid var(--primary-dark); background: var(--bg-alt); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 24px; max-width: 720px;">
-        <h3 style="font-size: 0.95rem; margin: 0 0 8px;">Luhlanganiswe kanjani lolu hlu</h3>
-        <p style="font-size: 0.9rem; line-height: 1.7; margin: 0; color: var(--text-muted);">
-          {DERIVED_SERVICES[serviceKey]} Lezi zikhungo zifakiwe ngoba ziyizikhungo zezempilo
-          zomphakathi eziqinisekisiwe, <strong>hhayi</strong> ngoba ngasinye sihlolwe ngasinye
-          ngale nsizakalo. Isitoko semithi nabasebenzi kuyehluka ngokomtholampilo nangosuku &mdash;
-          <strong>shayela ucingo ngaphambi kokuhamba</strong>, ikakhulukazi uma kuwukuvakasha kokuqala.
-          Amarekhodi ezikhungo athathwe ku-OpenStreetMap; uma kukhona okungalungile lapha, sicela
-          <a href={zuHref('/contact')}> usazise</a> sizokulungisa.
-        </p>
-      </section>
-    )}
-
-    {byProvince.map(prov => (
+    {g.provinces.map(prov => (
       <section style="margin-bottom: 32px;">
         <h3 style="font-size: 1.1rem; margin-bottom: 12px;">
           <a href={zuHref(`/clinics/${prov.slug}`)}>{prov.name}</a>
@@ -387,6 +369,8 @@ const jsonLd = editorial ? [
           })}
         </div>
       </section>
+    ))}
+    </section>
     ))}
   </div>
 </Base>

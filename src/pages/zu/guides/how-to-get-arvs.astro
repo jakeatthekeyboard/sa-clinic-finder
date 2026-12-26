@@ -2,12 +2,12 @@
 // isiZulu translation of src/pages/guides/how-to-get-arvs.astro (issue #2).
 // Sentence-for-sentence. Locale comes off the URL — no locale prop is passed.
 import Base from '../../../layouts/Base.astro';
-import { facilities, providesService, SERVICE_MAP } from '../../../data/helpers';
+import { facilities, providesService, serviceOnRecord, SERVICE_MAP } from '../../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
 import { localePath } from '../../../i18n/config';
 
-const arvClinics = facilities.filter(f => providesService(f, 'arv_treatment'));
-const provinceCounts: Record<string, number> = {};
-arvClinics.forEach(f => { provinceCounts[f.province] = (provinceCounts[f.province] || 0) + 1; });
+const arvClinics = facilities.filter(f => serviceOnRecord(f, 'arv_treatment'));
+const unconfirmedCount = facilities.filter(f => providesService(f, 'arv_treatment')).length - arvClinics.length;
 
 const zu = (p: string) => localePath(p, 'zu');
 
@@ -181,7 +181,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Thola umtholampilo onikeza ama-ARV</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        Izikhungo ezingu-{arvClinics.length} kuhlu lwethu zinikeza ukwelashwa ngama-ARV kuzo zonke izifundazwe ezingu-9.
+        {SERVICE_BASIS_CHROME.zu.summary(arvClinics.length, unconfirmedCount)}
       </p>
       <a href="/services/arvs" class="btn btn--primary" style="font-size: 0.9rem;">Bheka imitholampilo yama-ARV</a>
     </section>

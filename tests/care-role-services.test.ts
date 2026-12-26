@@ -47,8 +47,8 @@ describe('care-role pages advertise no services (#1745)', () => {
     }
   }
 
-  it('positive control: an ordinary public clinic keeps both', () => {
-    const html = pageFor('', 'hillbrow-community-health-centre-hillbrowjohannesburg');
+  it('positive control: a hospital whose own record names ARVs keeps both', () => {
+    const html = pageFor('', 'ngwelezana-hospital-empangenikzn');
     expect(html).not.toBeNull();
     expect(html!).toContain('medicalSpecialty');
     expect(shareText(html!)).toMatch(/ARVs/);

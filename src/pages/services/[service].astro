@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { facilities, providesService, PROVINCES, SERVICE_MAP, SERVICE_SLUGS, provinceSlug, typeLabel } from '../../data/helpers';
+import { facilities, providesService, serviceOnRecord, PROVINCES, SERVICE_MAP, SERVICE_SLUGS, provinceSlug, typeLabel } from '../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../data/i18n/service-basis-chrome';
 import { SERVICE_EDITORIAL } from '../../data/service-editorial';
 
 export function getStaticPaths() {
@@ -12,31 +13,26 @@ export function getStaticPaths() {
 
 const { serviceKey, serviceName, serviceLabel } = Astro.props;
 
-// Services whose per-facility flag is DERIVED from national policy rather than
-// verified clinic by clinic. Every such page must say so on the page itself — the
-// listing otherwise reads as a per-facility confirmation we have not done.
-// See TODO #1001: before this, arv_treatment was true for 2 of 1,076 facilities and
-// tb_treatment for 9, so the page contradicted its own editorial (and national policy)
-// by implying ARVs were available at two clinics nationally — an under-listing that is
-// more dangerous than an over-listing on a service people travel to reach.
-const DERIVED_SERVICES: Record<string, string> = {
-  arv_treatment:
-    'South Africa’s National Strategic Plan on HIV provides ARVs free at all public health facilities, to everyone living with HIV, regardless of CD4 count, nationality or documentation status.',
-  tb_treatment:
-    'TB diagnosis and treatment are provided free at all public health facilities in South Africa under the National TB Programme, regardless of nationality or documentation status.',
-};
 const editorial = SERVICE_EDITORIAL[serviceKey];
 const serviceFacilities = facilities
   .filter(f => providesService(f, serviceKey) && f.province !== '')
   .sort((a, b) => a.province.localeCompare(b.province) || a.name.localeCompare(b.name));
 
-const byProvince = PROVINCES.map(p => ({
+const SB = SERVICE_BASIS_CHROME.en;
+const groupByProvince = (list: typeof facilities) => PROVINCES.map(p => ({
   name: p,
   slug: provinceSlug(p),
-  facilities: serviceFacilities.filter(f => f.province === p),
+  facilities: list.filter(f => f.province === p),
 })).filter(p => p.facilities.length > 0);
 
-const topProvinces = byProvince.slice(0, 3);
+// Recorded and unconfirmed are listed apart: only the first is stated as fact.
+const recorded = serviceFacilities.filter(f => serviceOnRecord(f, serviceKey));
+const unconfirmed = serviceFacilities.filter(f => !serviceOnRecord(f, serviceKey));
+const summary = SB.summary(recorded.length, unconfirmed.length);
+const groups = [
+  { kind: 'recorded', title: SB.recordedList(recorded.length), note: SB.recordedNote, provinces: groupByProvince(recorded) },
+  { kind: 'unconfirmed', title: SB.unconfirmedList(unconfirmed.length), note: SB.unconfirmedNote, provinces: groupByProvince(unconfirmed) },
+].filter(g => g.provinces.length > 0);
 
 const serviceGuideMap: Record<string, { href: string; title: string }> = {
   arv_treatment: { href: '/guides/how-to-get-arvs', title: 'How to Get ARVs' },
@@ -71,7 +67,7 @@ for (const g of [...otherGuides, ...extraServiceGuides]) {
 const genericFaqs = [
   {
     q: `Where can I get ${serviceName.toLowerCase()} in South Africa?`,
-    a: `${serviceFacilities.length} public clinics and hospitals across South Africa offer ${serviceName.toLowerCase()}. ${topProvinces.length > 0 ? `The provinces with the most facilities are ${topProvinces.map(p => `${p.name} (${p.facilities.length})`).join(', ')}.` : ''} All services at government facilities are free for South African citizens and permanent residents.`,
+    a: summary,
   },
   {
     q: `Is ${serviceName.toLowerCase()} free at public clinics?`,
@@ -118,7 +114,7 @@ const howToLd = {
   step: editorial?.whatToExpect
     ? editorial.whatToExpect.map(s => ({ '@type': 'HowToStep', name: s.step, text: s.detail.replace(/<[^>]+>/g, '') }))
     : [
-        { '@type': 'HowToStep', name: 'Find a facility', text: `Use the clinic finder to locate one of ${serviceFacilities.length} public facilities offering ${serviceName.toLowerCase()}.` },
+        { '@type': 'HowToStep', name: 'Find a facility', text: summary },
         { '@type': 'HowToStep', name: 'Walk in with your ID', text: 'Bring your South African ID or passport and any existing clinic card. No appointment is needed at primary clinics.' },
         { '@type': 'HowToStep', name: 'See the healthcare worker', text: `Tell the nurse or doctor what you need. They will assess you and provide ${serviceName.toLowerCase()} or refer you to the appropriate facility.` },
         { '@type': 'HowToStep', name: 'Collect your medication', text: 'If prescribed, collect medication from the facility pharmacy. All medication on the Essential Drugs List is free.' },
@@ -131,7 +127,7 @@ const jsonLd = editorial ? [
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: `${serviceName} at Public Clinics in South Africa`,
-    description: `Find ${serviceFacilities.length} public clinics and hospitals offering ${serviceName.toLowerCase()} across South Africa.`,
+    description: summary,
     url: `https://clinicfinder.co.za/services/${SERVICE_MAP[serviceKey].slug}`,
     publisher: { '@type': 'Organization', name: 'Clinic Finder SA' },
     author: { '@type': 'Organization', name: 'Clinic Finder SA' },
@@ -150,7 +146,7 @@ const jsonLd = editorial ? [
 ---
 <Base
   title={editorial?.title || `${serviceName} — Public Clinics in South Africa`}
-  description={editorial?.metaDescription || `Find ${serviceFacilities.length} public clinics and hospitals offering ${serviceName.toLowerCase()} across South Africa. Browse by province.`}
+  description={editorial?.metaDescription || summary}
   jsonLd={jsonLd}
 >
   <div class="container" style="padding: 32px 0;">
@@ -158,7 +154,7 @@ const jsonLd = editorial ? [
       <a href="/">Home</a> &rsaquo; <a href="/services">Services</a> &rsaquo; {serviceName}
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">{serviceName}</h1>
-    <p style="color: var(--text-muted); margin-bottom: 24px;">{serviceFacilities.length} public facilities across South Africa</p>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">{summary}</p>
 
     {editorial && (
       <section style="margin-bottom: 32px; max-width: 720px;">
@@ -239,13 +235,6 @@ const jsonLd = editorial ? [
             <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text);" set:html={section.body} />
           </div>
         ))}
-      </section>
-    )}
-
-    {editorial?.provincialNotes && (
-      <section style="margin-bottom: 32px; max-width: 720px; background: var(--bg-alt); border-radius: var(--radius); padding: 20px;">
-        <h2 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark);">Provincial differences</h2>
-        <p style="font-size: 0.9rem; line-height: 1.7;" set:html={editorial.provincialNotes} />
       </section>
     )}
 
@@ -341,23 +330,12 @@ const jsonLd = editorial ? [
       </div>
     </section>
 
-    <h2 style="font-size: 1.2rem; margin-bottom: 16px;">{serviceFacilities.length} facilities offering {serviceName.toLowerCase()}</h2>
+    {groups.map(g => (
+    <section data-services={g.kind}>
+    <h2 style="font-size: 1.2rem; margin-bottom: 8px;">{g.title}</h2>
+    <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; max-width: 720px;">{g.note}</p>
 
-    {DERIVED_SERVICES[serviceKey] && (
-      <section style="border-left: 4px solid var(--primary-dark); background: var(--bg-alt); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 24px; max-width: 720px;">
-        <h3 style="font-size: 0.95rem; margin: 0 0 8px;">How this list was compiled</h3>
-        <p style="font-size: 0.9rem; line-height: 1.7; margin: 0; color: var(--text-muted);">
-          {DERIVED_SERVICES[serviceKey]} These facilities are listed because they are confirmed
-          public health facilities, <strong>not</strong> because each one was individually checked
-          for this service. Stock and staffing vary by clinic and by day &mdash;
-          <strong>phone ahead before travelling</strong>, especially for a first visit.
-          Facility records come from OpenStreetMap; if something here is wrong, please
-          <a href="/contact"> tell us</a> and we will correct it.
-        </p>
-      </section>
-    )}
-
-    {byProvince.map(prov => (
+    {g.provinces.map(prov => (
       <section style="margin-bottom: 32px;">
         <h3 style="font-size: 1.1rem; margin-bottom: 12px;">
           <a href={`/clinics/${prov.slug}`}>{prov.name}</a>
@@ -378,6 +356,8 @@ const jsonLd = editorial ? [
           })}
         </div>
       </section>
+    ))}
+    </section>
     ))}
   </div>
 </Base>

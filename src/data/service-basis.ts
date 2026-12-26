@@ -1,37 +1,43 @@
 /**
- * service-basis.ts — is a private facility's public-programme service listing a
- * RECORD or the import's public-clinic DEFAULT? (#2100)
+ * service-basis.ts: does a service claim, or a "public" label, have a source?
  *
- * The OSM import set ARV, TB, HIV-testing, family-planning and immunisation flags
- * from facility TYPE ("public clinics in SA generally offer these baseline
- * services"), before `operator_type` was known, so private pharmacies, day hospitals
- * and GP practices listed them beside public clinics where they are free. The split
- * is DERIVED by tools/service-basis.py from the newest Overpass capture; its --check
- * mode runs in the pre-push hook.
- *
- * NOTHING HERE CHANGES A FLAG. An inferred flag on a private record is withheld from
- * rendering, not denied: we do not know the facility lacks the service, only that we
- * have no record of it. Public and unknown-operator records are untouched.
+ * Reads service-basis.json, which tools/service-basis.py derives from each facility's own
+ * OpenStreetMap record and the Department of Health register. See the hard rule in
+ * CLAUDE.md. Pages must use these helpers and never read `facility.services` directly:
+ * most of those flags are defaults the first import gave every clinic or hospital.
  */
 import basis from './service-basis.json';
 
-const WITHHELD: Record<string, Set<string>> = Object.fromEntries(
-  Object.entries(basis.withheld_private as Record<string, string[]>)
-    .map(([k, v]) => [k, new Set(v)]),
-);
+type Bucket = Record<string, string[]>;
+const index = (b: Bucket): Record<string, Set<string>> =>
+  Object.fromEntries(Object.entries(b).map(([k, v]) => [k, new Set(v)]));
 
-/** True when this facility's listing of `serviceKey` must not render (#2100). */
-export function serviceWithheld(slug: string, serviceKey: string): boolean {
-  return WITHHELD[serviceKey]?.has(slug) ?? false;
+const RECORDED = index(basis.recorded as Bucket);
+const INFERRED = index(basis.inferred as Bucket);
+const PUBLIC = new Set(basis.status.public);
+const PRIVATE = new Set(basis.status.private);
+
+type WithServices = { slug: string; services: Record<string, boolean> };
+
+/** The facility's own OpenStreetMap record names this service. */
+export function serviceRecorded(f: WithServices, key: string): boolean {
+  return Boolean(f.services[key]) && Boolean(RECORDED[key]?.has(f.slug));
 }
 
-/**
- * A copy of `services` with every withheld flag set false. Use this wherever a page
- * enumerates a record's services (chips, search index, editorial tips) so they agree
- * with `providesService` and the listings. Never written back to facilities.json.
- */
-export function visibleServices<T extends Record<string, boolean>>(f: { slug: string; services: T }): T {
-  const out = { ...f.services };
-  for (const k of Object.keys(out)) if (out[k] && serviceWithheld(f.slug, k)) (out as Record<string, boolean>)[k] = false;
-  return out;
+/** No record, but the facility is known to be public. Show only as NOT CONFIRMED. */
+export function serviceUnconfirmed(f: WithServices, key: string): boolean {
+  return Boolean(f.services[key]) && Boolean(INFERRED[key]?.has(f.slug));
+}
+
+export function recordedServices(f: WithServices): string[] {
+  return Object.keys(f.services).filter(k => serviceRecorded(f, k));
+}
+
+export function unconfirmedServices(f: WithServices): string[] {
+  return Object.keys(f.services).filter(k => serviceUnconfirmed(f, k));
+}
+
+/** Public or private only where a source says so. */
+export function publicStatus(slug: string): 'public' | 'private' | 'unknown' {
+  return PUBLIC.has(slug) ? 'public' : PRIVATE.has(slug) ? 'private' : 'unknown';
 }

@@ -15,7 +15,7 @@
  */
 import Base from '../../../../layouts/Base.astro';
 import { facilities, SERVICE_MAP, provinceSlug, nearbyFacilities, mapsUrl, whatsappShareUrl } from '../../../../data/helpers';
-import { generateFacilityEditorialZu } from '../../../../data/i18n/facility-editorial.zu';
+import { generateFacilityEditorial } from '../../../../data/facility-editorial';
 import { getFacilityTypeEditorialZu } from '../../../../data/i18n/facility-types-editorial.zu';
 import { typeLabelZu, servicePlainZu, serviceLabelZu, zuHref, zuLinks } from '../../../../data/i18n/zu';
 import { facilityPaths } from '../../../../data/pages/paths';
@@ -32,8 +32,8 @@ import {
   careRoleWhatZu,
   firstSentence,
 } from '../../../../data/i18n/care-role.xh-zu';
-import { emergencyIsInferred } from '../../../../data/emergency-basis';
-import { serviceWithheld } from '../../../../data/service-basis';
+import { recordedServices, unconfirmedServices, serviceUnconfirmed, publicStatus } from '../../../../data/service-basis';
+import { SERVICE_BASIS_CHROME, IMPORT_DATE } from '../../../../data/i18n/service-basis-chrome';
 import { renderablePhones, telephoneSchema } from '../../../../data/phone';
 import { govtRecord, GOVT_REGISTER_CHROME, GOVT_REGISTER_CSV_URL, GOVT_REGISTER_CSV_MB } from '../../../../data/govt-register';
 
@@ -43,7 +43,7 @@ export function getStaticPaths() {
 
 const { facility, titleSuffix, withheldReason } = Astro.props;
 const nearby = nearbyFacilities(facility, 3);
-const editorial = generateFacilityEditorialZu(facility);
+const editorial = generateFacilityEditorial(facility, 'zu');
 // #1150 — the public-system editorial is gated on OPERATOR, not on `type`.
 // `type` is an OSM-derived shape label: 16 retail pharmacies (Clicks, Dis-Chem,
 // Medicross, independent chemists) import as type="clinic", and the clinic block
@@ -54,7 +54,10 @@ const editorial = generateFacilityEditorialZu(facility);
 // Deliberately suppress only on a KNOWN private operator — 249 records are
 // operator_type "unknown" and silently stripping their editorial would be a large
 // unreviewed content deletion, not a correction.
-const isPrivate = facility.operator_type === 'private';
+// 2026-12-26: public or private only where a source says so (CLAUDE.md, service-basis.ts).
+const status = publicStatus(facility.slug);
+const isPrivate = status === 'private';
+const SB = SERVICE_BASIS_CHROME.zu;
 // #1002 — three published records are not places anyone can be treated (a state
 // forensic mortuary, an office building, a bedding retailer). The type editorial
 // describes a clinic, which on those pages is a false description of the place, so
@@ -75,7 +78,7 @@ const isPrivate = facility.operator_type === 'private';
 // it is not a reason to leave a reader arriving at two in the morning with no caveat.
 // DIGIT-FREE, deliberately: "imini nobusuku" rather than a numeral, so this notice
 // cannot move the numeric multiset tools/numeric-parity-check.py compares.
-const emergencyInferred = facility.services.emergency_24h && emergencyIsInferred(facility.slug);
+const emergencyInferred = serviceUnconfirmed(facility, 'emergency_24h');
 const notCare = careRole(facility.slug);
 // #1367 — the #1002 "this is not a care facility" notice, in isiZulu.
 // It was withheld from this route under the same rule #1361 reversed: "a safety
@@ -108,12 +111,14 @@ const adminName = !notCare && !notInSA ? administrativeName(facility.slug) : nul
 const adminNameWhat = adminName ? adminNameWhatZu(facility.slug) : null;
 const notInSAWhat = notInSA ? outsideSaWhatZu(facility.slug) : null;
 const notInSASummary = firstSentence(notInSAWhat);
-const typeEditorial = isPrivate || notCare || notInSA ? null : getFacilityTypeEditorialZu(facility.type);
-const activeServices = Object.entries(facility.services)
-  // #2100 — a private record's public-programme default is withheld, not denied.
-  .filter(([k, v]) => v && !serviceWithheld(facility.slug, k))
-  .map(([k]) => ({ key: k, slug: SERVICE_MAP[k]?.slug, plain: servicePlainZu(k), label: serviceLabelZu(k) }))
+const typeEditorial = status !== 'public' || notCare || notInSA ? null : getFacilityTypeEditorialZu(facility.type);
+const describe = (keys: string[]) => keys
+  .map(k => ({ key: k, slug: SERVICE_MAP[k]?.slug, plain: servicePlainZu(k), label: serviceLabelZu(k) }))
   .filter(s => s.slug);
+// Stated as fact: the facility's own record names them. This list feeds the page
+// description and structured data; the unconfirmed one must never reach either.
+const activeServices = describe(recordedServices(facility));
+const unconfirmed = describe(unconfirmedServices(facility));
 
 const directionsUrl = mapsUrl(facility.coordinates.lat, facility.coordinates.lng, facility.name);
 const shareUrl = whatsappShareUrl(facility);
@@ -131,9 +136,9 @@ const guideMap: Record<string, { slug: string; title: string }> = {
   hiv_testing: { slug: 'hiv-testing-guide', title: 'Ukuhlolela I-HIV — Kuphi, Kanjani & Okufanele Ukulindele' },
   child_health: { slug: 'child-immunisation-schedule', title: 'Ishejuli Yemijovo Yezingane (ENingizimu Afrika)' },
 };
-const matchedGuides = Object.entries(facility.services)
-  .filter(([k, v]) => v && guideMap[k] && !serviceWithheld(facility.slug, k))
-  .map(([k]) => guideMap[k])
+const matchedGuides = [...recordedServices(facility), ...unconfirmedServices(facility)]
+  .filter(k => guideMap[k])
+  .map(k => guideMap[k])
   .filter((g, i, arr) => arr.findIndex(x => x.slug === g.slug) === i)
   .slice(0, 4);
 const extraGuides = [
@@ -226,7 +231,7 @@ const jsonLd = {
       ? { openingHours: 'Mo-Su 00:00-23:59' }
       : {}),
   // #1381 — not ours to answer for a facility in another country's health system.
-  ...(notCare || notInSA ? {} : { isAccessibleForFree: !isPrivate }),
+  ...(notCare || notInSA || status === 'unknown' ? {} : { isAccessibleForFree: !isPrivate }),
   // #1745 — a care-role record's `services` are OSM import defaults about a place where nobody
   // is treated; the visible services section is already suppressed, so the JSON-LD must not
   // assert them to search engines either.
@@ -246,7 +251,7 @@ const jsonLd = {
       ? `${facility.name} ise-${notInSA.country}, ayikho eNingizimu Afrika.`
         + (notInSASummary ? ` ${notInSASummary}` : '')
       : `${facility.name} ${typeName} e-${facility.province}.`
-        + (activeServices.length ? ` Izinsizakalo: ${activeServices.slice(0, 5).map(s => s.plain).join(', ')}.` : ''))
+        + (activeServices.length ? ` Izinsizakalo: ${activeServices.slice(0, 5).map(s => s.plain).join(', ')}.` : ` ${SB.metaNone}`))
     + ' Thola indlela nemininingwane yokuxhumana.'}
   jsonLd={[breadcrumbLd, jsonLd, ...(faqLd ? [faqLd] : [])]}
   noindex={Boolean(withheldReason)}
@@ -381,19 +386,30 @@ const jsonLd = {
         three routes against each other. */}
     {!notCare && !notInSA && (
     <section style="margin-bottom: 32px;">
-      <h2 style="font-size: 1.1rem; margin-bottom: 12px;">Izinsizakalo ezitholakalayo</h2>
-      <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-        {activeServices.map(s => (
+      <h2 style="font-size: 1.1rem; margin-bottom: 12px;">{SB.heading}</h2>
+      {activeServices.length > 0 && (
+        <div data-services="recorded">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0 8px;">{SB.recorded}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            {activeServices.map(s => (
           <a href={zuHref(`/services/${s.slug}`)} class="chip" style="text-decoration: none;">{s.plain}</a>
-        ))}
-      </div>
-      {activeServices.length === 0 && <p style="color: var(--text-muted); font-size: 0.9rem;">Imininingwane yezinsizakalo yalesi sikhungo ayikaqinisekiswa.</p>}
+            ))}
+          </div>
+        </div>
+      )}
+      {unconfirmed.length > 0 && (
+        <div data-services="unconfirmed" style="margin-top: 12px; border: 1px dashed #b8860b; border-radius: var(--radius); padding: 12px 14px;">
+          <p style="font-size: 0.85rem; font-weight: 600; margin: 0 0 6px;">{SB.unconfirmed}</p>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">{unconfirmed.map(s => s.plain).join(' · ')}</p>
+        </div>
+      )}
+      {activeServices.length === 0 && unconfirmed.length === 0 && editorial.tips.length === 0 && <p style="color: var(--text-muted); font-size: 0.9rem;">{SB.none}</p>}
       {emergencyInferred && (
         <div style="margin-top: 12px; background: #fff8e6; border-left: 4px solid #b8860b; border-radius: var(--radius); padding: 12px 14px;">
           <h3 style="font-size: 0.92rem; margin: 0 0 6px;">Kungani lesi sikhungo sifakwe ezinsizakalweni eziphuthumayo</h3>
           <p style="font-size: 0.85rem; line-height: 1.65; margin: 0; color: var(--text-muted);">
-            Sithi lesi sikhungo sinokwelashwa kwezimo eziphuthumayo imini nobusuku ngenxa yohlobo
-            lwesikhungo esiyilo, hhayi ngenxa yerekhodi ethile yalesi sikhungo. Ku-OpenStreetMap,
+            Asiqinisekisile ukuthi lesi sikhungo sinokwelashwa kwezimo eziphuthumayo imini nobusuku. Sibaliwe
+            ngenxa yohlobo lwesikhungo esiyilo, hhayi ngenxa yerekhodi laso. Ku-OpenStreetMap,
             umthombo wethu, ayikho imininingwane yomnyango wezimo eziphuthumayo yalesi sikhungo
             nganoma yiluphi uhlangothi &mdash; lokho kuyisikhala emephini, akulona uphawu lokuthi
             lo mnyango uvaliwe. Shayela ucingo ngaphambi kokuhamba ebusuku, futhi esimweni
@@ -539,12 +555,8 @@ const jsonLd = {
           </div>
         )}
         <div style="display: flex; gap: 8px;">
-          <strong style="min-width: 100px; color: var(--text-muted);">Kugcine ukuqinisekiswa:</strong>
+          <strong style="min-width: 100px; color: var(--text-muted);">{facility.last_verified === IMPORT_DATE ? SB.imported : SB.updated}</strong>
           <span>{facility.last_verified}</span>
-        </div>
-        <div style="display: flex; gap: 8px;">
-          <strong style="min-width: 100px; color: var(--text-muted);">Izinga lemininingwane:</strong>
-          <span>{'★'.repeat(facility.data_quality_score)}{'☆'.repeat(5 - facility.data_quality_score)} ({facility.data_quality_score}/5)</span>
         </div>
       </div>
       <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">

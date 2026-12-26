@@ -15,9 +15,10 @@
  * Province names, facility names, districts, phone numbers and every figure are
  * carried across unchanged.
  */
-import { visibleServices } from '../../../data/service-basis';
+import { recordedServices } from '../../../data/service-basis';
+import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
 import Base from '../../../layouts/Base.astro';
-import { facilities, providesService, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
+import { facilities, providesService, serviceOnRecord, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
 import { registerByProvince, REGISTER_CHROME } from '../../../data/register-facilities';
 import { PROVINCE_EDITORIAL_XH } from '../../../data/i18n/province-editorial.xh';
 import { typeLabelXh, servicePlainXh } from '../../../data/i18n/labels.xh';
@@ -54,31 +55,30 @@ const typeBreakdown = provFacilities.reduce((acc, f) => {
 const serviceBreakdown = Object.keys(SERVICE_MAP).map(key => ({
   key,
   label: servicePlainXh(key, SERVICE_MAP[key].plain),
-  count: provFacilities.filter(f => providesService(f, key)).length,
+  count: provFacilities.filter(f => serviceOnRecord(f, key)).length,
 })).filter(s => s.count > 0).sort((a, b) => b.count - a.count);
 
 const editorial = PROVINCE_EDITORIAL_XH[provinceName];
 
 const twentyFourHour = provFacilities.filter(f => f.operating_hours?.is_24_hour);
-const withARVs = provFacilities.filter(f => f.services?.arvs);
-const topService = serviceBreakdown[0];
+const SB = SERVICE_BASIS_CHROME.xh;
+const arvRecorded = provFacilities.filter(f => serviceOnRecord(f, 'arv_treatment')).length;
+const arvUnconfirmed = provFacilities.filter(f => providesService(f, 'arv_treatment')).length - arvRecorded;
 
 const faqs = [
   {
     q: `Zingaphi iikliniki zikarhulumente ezise-${provinceName}?`,
-    a: `Kukho amaziko empilo karhulumente angama-${provFacilities.length} e-${provinceName}. Kuwo kubandakanya ${Object.entries(typeBreakdown).map(([t, c]) => `${c} ${typeLabelXh(t).toLowerCase()}`).join(', ')}. ${twentyFourHour.length > 0 ? `Angama-${twentyFourHour.length} kula maziko abhalwe njengavulekileyo iiyure ezingama-24.` : 'Amaxesha okuvula ayahluka kwiziko ngeziko.'}`,
+    a: `Kukho amaziko empilo angama-${provFacilities.length} e-${provinceName}. Kuwo kubandakanya ${Object.entries(typeBreakdown).map(([t, c]) => `${c} ${typeLabelXh(t).toLowerCase()}`).join(', ')}. ${twentyFourHour.length > 0 ? `Angama-${twentyFourHour.length} kula maziko abhalwe njengavulekileyo iiyure ezingama-24.` : 'Amaxesha okuvula ayahluka kwiziko ngeziko.'}`,
   },
   {
     q: `Ndingalufumana unyango lwe-ARV e-${provinceName}?`,
-    a: withARVs.length > 0
-      ? `Ewe. Amaziko karhulumente angama-${withARVs.length} kuma-${provFacilities.length} e-${provinceName} anikezela ngeenkonzo ze-ARV. Unyango lusimahla kumaziko karhulumente — akufuneki ncwadi yokuthunyelwa ukuze uqale, tyelela nje nayiphi na ikliniki enika ii-ARV uphethe isazisi sakho.`
-      : `Ukufumaneka kwee-ARV kuyahluka. Jonga amaphepha amaziko ngamanye ukubona uluhlu lweenkonzo lwangoku. Zonke iikliniki zikarhulumente zaseMzantsi Afrika zinika iincwadi zokuthunyelwa ze-ARV nokuba azizikhupheli apho.`,
+    a: SB.provinceArv(arvRecorded, arvUnconfirmed),
   },
   {
     q: `Zeziphi iinkonzo ezinikwa ziikliniki zikarhulumente e-${provinceName}?`,
-    a: topService
-      ? `Eyona nkonzo ifumaneka kakhulu ${topService.label.toLowerCase()} (inikwa kumaziko angama-${topService.count} kuma-${provFacilities.length}). Ezinye iinkonzo eziqhelekileyo zibandakanya ${serviceBreakdown.slice(1, 4).map(s => `${s.label.toLowerCase()} (${s.count})`).join(', ')}. Zonke iinkonzo kumaziko karhulumente zisimahla kubemi baseMzantsi Afrika.`
-      : `Iinkonzo ziyahluka kwiziko ngeziko. Zonke iikliniki zikarhulumente zinika ukhathalelo lwempilo lokuqala olusisiseko. Jonga amaphepha amaziko ngamanye ukubona iinkonzo ezithile.`,
+    a: serviceBreakdown.length
+      ? SB.provinceFaq(serviceBreakdown.slice(0, 4).map(s => `${s.label.toLowerCase()} (${s.count})`).join(', '))
+      : SB.provinceFaqNone,
   },
 ];
 
@@ -108,7 +108,7 @@ const howToLd = {
   name: `Indlela yokufumana ukhathalelo lwempilo karhulumente e-${provinceName}`,
   description: `Isikhokelo esinyathelo nenyathelo sokutyelela ikliniki karhulumente e-${provinceName}, eMzantsi Afrika.`,
   step: [
-    { '@type': 'HowToStep', name: 'Fumana iziko', text: `Sebenzisa isixhobo sokufumana iikliniki ukukhangela elinye lamaziko karhulumente angama-${provFacilities.length} e-${provinceName}. Cwangcisa ngohlobo lwenkonzo ukuba ufuna into ethile njengee-ARV okanye ukhathalelo lokubeleka.` },
+    { '@type': 'HowToStep', name: 'Fumana iziko', text: `Sebenzisa isixhobo sokufumana iikliniki ukukhangela elinye lamaziko angama-${provFacilities.length} e-${provinceName}. Cwangcisa ngohlobo lwenkonzo ukuba ufuna into ethile njengee-ARV okanye ukhathalelo lokubeleka.` },
     { '@type': 'HowToStep', name: 'Jonga ukuba uphathe ntoni', text: 'Phatha isazisi sakho saseMzantsi Afrika okanye ipasipoti, ikhadi lekliniki (ukuba unalo), nawo nawaphi na amayeza owaselayo ngoku. Fika kwangethuba — iikliniki ezininzi zisebenza ngendlela yokuba ofike kuqala uncedwe kuqala.' },
     { '@type': 'HowToStep', name: 'Tyelela ikliniki', text: 'Ngena nje kuyo nayiphi na ikliniki karhulumente — akufuneki dinga kukhathalelo lokuqala. Xelela umongikazi iimpawu zakho uze akuhlole, akunyange, okanye akuthumele.' },
     { '@type': 'HowToStep', name: 'Landela ukuba uthunyelwe', text: 'Ukuba ikliniki ikuthumela esibhedlele, gcina incwadi yakho yokuthunyelwa. Izibhedlele zesithili zifuna incwadi yokuthunyelwa evela kwikliniki yokuqala ngaphandle kokuba yingxaki engxamisekileyo.' },
@@ -135,7 +135,7 @@ const guideCards = [
 ---
 <Base
   title={`Iikliniki Zikarhulumente e-${provinceName} — Clinic Finder SA`}
-  description={`Fumana iikliniki nezibhedlele zikarhulumente ezingama-${provFacilities.length} e-${provinceName}, eMzantsi Afrika. Cwangcisa ngee-ARV, ukubeleka, unyango lwe-TB, neenkonzo ezingxamisekileyo.`}
+  description={`Fumana iikliniki nezibhedlele ezingama-${provFacilities.length} e-${provinceName}, eMzantsi Afrika. Cwangcisa ngee-ARV, ukubeleka, unyango lwe-TB, neenkonzo ezingxamisekileyo.`}
   jsonLd={[breadcrumbLd, faqJsonLd, howToLd]}
 >
   <div class="container" style="padding: 32px 0;">
@@ -143,7 +143,7 @@ const guideCards = [
       <a href={L('/')}>Ikhaya</a> &rsaquo; <a href={L('/clinics')}>Amaphondo</a> &rsaquo; {provinceName}
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Iikliniki Zikarhulumente e-{provinceName}</h1>
-    <p style="color: var(--text-muted); margin-bottom: 24px;">amaziko empilo karhulumente angama-{provFacilities.length}</p>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">amaziko empilo angama-{provFacilities.length}</p>
 
     {registerCount > 0 && (
       <p style="margin-bottom: 24px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg);" data-register-link>
@@ -166,7 +166,7 @@ const guideCards = [
     </div>
 
     <details style="margin-bottom: 24px;">
-      <summary style="cursor: pointer; font-weight: 600; font-size: 0.95rem;">Iinkonzo ezifumanekayo e-{provinceName}</summary>
+      <summary style="cursor: pointer; font-weight: 600; font-size: 0.95rem;">{SB.provinceServices(provinceName)}</summary>
       <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;">
         {serviceBreakdown.map(s => (
           <span class="chip">{s.label} ({s.count})</span>
@@ -337,7 +337,7 @@ const guideCards = [
             </div>
           </div>
           <div style="display: flex; gap: 4px; flex-shrink: 0;">
-            {Object.entries(visibleServices(f)).filter(([,v]) => v).slice(0, 3).map(([k]) => (
+            {recordedServices(f).slice(0, 3).map(k => (
               <span class="chip" style="font-size: 0.7rem; padding: 2px 6px;">{servicePlainXh(k, SERVICE_MAP[k]?.plain || k)}</span>
             ))}
           </div>

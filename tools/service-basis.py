@@ -1,75 +1,60 @@
 #!/usr/bin/env python3
-"""service-basis.py — derive, and then GUARD, the basis of the public-programme
-service flags, and withhold the type-inferred ones on PRIVATE facilities (#2100).
+"""service-basis.py: which service claims have a source, and which facilities do we
+have evidence are public? (Garth, 2026-12-26; replaces the private-only #2100 rule.)
 
-WHY
----
-The original OSM import (projects/sa-clinic-finder-idea_2026_0257/data/scripts/
-merge_facilities.py ~L120-L135, in the pipeline repo) set `immunisation`,
-`family_planning` and `hiv_testing` on ANY `amenity=clinic`, and a hospital block
-set `chronic_medication` and `immunisation`; ARV/TB come from the same type
-defaults. Its own comment says why: "Public clinics in SA generally offer these
-baseline services". That is defensible for the PUBLIC system, where the national
-programmes put ARVs, TB care, HIV testing, contraception and the EPI schedule in
-every clinic. It ran before `operator_type` was known, so the same defaults landed
-on private pharmacies, day hospitals, a rehab and a GP practice, and those pages
-listed them under /services/arv-treatment and friends beside public clinics where
-the treatment is free. #2095 (Changes Addiction Rehab) was an owner-reported case.
+The first import (merge_facilities.py in the pipeline repo) gave every clinic and
+hospital a default set of services and called any plain "clinic" public. Neither was
+evidence. This script compares every true service flag, and the public/private status,
+with sources we hold for THAT facility, and writes src/data/service-basis.json.
 
-WHAT THIS DOES, AND DELIBERATELY DOES NOT DO
---------------------------------------------
-It does NOT edit `services` in facilities.json. Setting a flag false asserts the
-facility does NOT offer the service, and we do not know that — a Clicks clinic may
-well test for HIV. What we know is that the claim on a private record rests on a
-default written for public clinics, so it is not ours to publish.
+EACH TRUE FLAG LANDS IN EXACTLY ONE BUCKET
+  recorded   the facility's own OpenStreetMap record names the service
+  inferred   no record, but we hold evidence the facility is public. Pages show it
+             apart from recorded services, labelled as not confirmed
+  withheld   no record, and no evidence the facility is public. Never shown
 
-For each scoped flag it records the records whose OWN OpenStreetMap element names
-that service in `healthcare:speciality` (`osm_confirmed`). Everything else holding
-the flag is type-inferred. src/data/service-basis.ts reads this file and
-src/data/helpers.ts `providesService` withholds an INFERRED flag on a record whose
-`operator_type` is `private`, so the chip, the service listing and every count drop
-it together. Public and unknown-operator records are untouched: the inference is
-the national programme, and the 227 `unknown` records are mostly public clinics
-whose operator OSM never recorded (#1150 made the same call for the type editorial).
+PUBLIC STATUS (`status`)
+  public     OpenStreetMap operator:type or operator names government, or the Department
+             of Health register gives government ownership
+  private    our record says private, or the register does
+  unknown    no evidence either way, or the two sources disagree
+`operator_type: public` in facilities.json is NOT evidence: the import defaulted it.
 
-THE MAPPING IS DELIBERATELY NARROW
-----------------------------------
-A token counts only when it names the service itself. `general`, `community`,
-`primary_health_care` and `infectious_diseases` do NOT confirm ARVs or HIV testing
-— nothing in OSM evidences those two, so on a private record they are always
-withheld, which is the honest measurement rather than a defect of the map.
-`emergency_24h` is out of scope: it has its own basis file and guard (#1349,
-tools/emergency-basis.py), and a private hospital's casualty is a different claim.
+No flag in facilities.json is edited. Withholding is not a denial.
 
 MODES
------
-  (default)  regenerate src/data/service-basis.json from the newest capture
-  --check    exit 1 if the committed file disagrees with a fresh derivation —
-             i.e. facilities.json or the OSM capture moved and the withheld set
-             was not re-derived. A capture that exists but does not parse is a
-             hard failure, never "absent" (feedback_unreadable_is_not_absent).
+  (default)  regenerate src/data/service-basis.json
+  --check    exit 1 if the committed file differs from a fresh derivation. A source that
+             exists but does not parse is a hard failure, never "absent".
 """
-import argparse, json, pathlib, re, sys
+import argparse, gzip, json, pathlib, re, sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 FAC = REPO / "src/data/facilities.json"
 OUT = REPO / "src/data/service-basis.json"
 CAPS = REPO / "data/capture/osm-tags"
+MATCHES = REPO / "src/data/govt-register.json"
+REGISTER = REPO / "data/capture/govt-register/register-latest.json.gz"
 ID_RE = re.compile(r"^zaf_(node|way|relation|nodes)_(\d+)$")
 
-# flag -> the healthcare:speciality tokens that name it. An EMPTY tuple is a
-# decision, not an omission: no OSM token evidences the service.
+# flag -> pattern tested against each healthcare:speciality token. It must name the
+# service itself: "general" or "infectious_diseases" evidences nothing here.
 EVIDENCE = {
-    "arv_treatment": (),
-    "hiv_testing": (),
-    "tb_treatment": ("tb_treatment", "tb_hospital", "tuberculosis"),
-    "family_planning": ("family_planning",),
-    "immunisation": ("vaccination", "immunisation", "immunization"),
+    "arv_treatment": r"\barvs?\b|anti-?retro",
+    "hiv_testing": r"hiv (counselling and )?test|\bvct\b|\bhct\b",
+    "tb_treatment": r"^tb\b(?! screening)|tubercul",
+    "family_planning": r"family planning|contracep",
+    "immunisation": r"vaccinat|immuni[sz]ation",
+    "chronic_medication": r"^chronic",
+    "maternity_antenatal": r"matern|obstet|antenatal|midwi",
+    "dental": r"^dent|dental",
+    "mental_health": r"psychiat|\bmental health",
+    "child_health": r"paediat|pediat|child health",
+    "emergency_24h": r"^emergency|casualty",
 }
-# `chronic_medication` is deliberately NOT in scope: a retail pharmacy dispensing
-# chronic scripts (and acting as a CCMDD pickup point) is the one service the
-# private records here most plausibly DO offer, and the #2100 defect is the five
-# public-PROGRAMME flags above.
+PUBLIC_OPERATOR = re.compile(
+    r"department of health|dept\.? of health|government|municipal", re.I)
+BUCKETS = ("recorded", "inferred", "withheld")
 
 
 def osm_key(rec):
@@ -87,46 +72,78 @@ def newest_capture():
     return caps[-1]
 
 
+def read_json(path, gz=False):
+    try:
+        raw = path.read_bytes()
+        return json.loads(gzip.decompress(raw) if gz else raw)
+    except (OSError, ValueError) as e:
+        print(f"[FAILED] {path.name} is missing or unreadable: {e}", file=sys.stderr)
+        raise SystemExit(1)
+
+
+def names_service(flag, tags):
+    if flag == "emergency_24h" and (tags.get("emergency") or "").lower() == "yes":
+        return True
+    toks = [re.sub(r"[_\s]+", " ", t).strip().lower()
+            for t in (tags.get("healthcare:speciality") or "").split(";")]
+    return any(re.search(EVIDENCE[flag], t) for t in toks if t)
+
+
+def status(rec, tags, ownership):
+    if rec.get("operator_type") == "private":
+        return "private"
+    op_type = (tags.get("operator:type") or "").lower()
+    osm_private = "private" in op_type
+    osm_public = not osm_private and (
+        "government" in op_type or "public" in op_type
+        or bool(PUBLIC_OPERATOR.search(tags.get("operator") or "")))
+    reg_public = ownership.startswith("Gov ")
+    reg_private = ownership == "Private"
+    if osm_public and reg_private or osm_private and reg_public:
+        return "unknown"
+    if osm_private or reg_private:
+        return "private"
+    return "public" if osm_public or reg_public else "unknown"
+
+
 def derive():
     cap_path = newest_capture()
-    try:
-        cap = json.loads(cap_path.read_text(encoding="utf-8"))
-        tags = cap["tags"]
-    except (json.JSONDecodeError, KeyError) as e:
-        print(f"[FAILED] {cap_path.name} exists but is unreadable: {e}", file=sys.stderr)
+    cap = read_json(cap_path)
+    if "tags" not in cap:
+        print(f"[FAILED] {cap_path.name} has no tags", file=sys.stderr)
         raise SystemExit(1)
-    facs = json.loads(FAC.read_text(encoding="utf-8"))
+    matches = read_json(MATCHES)["matches"]
+    register = read_json(REGISTER, gz=True)
 
-    confirmed = {k: [] for k in EVIDENCE}
-    withheld = {k: [] for k in EVIDENCE}
-    for r in facs:
-        spec = (tags.get(osm_key(r) or "", {}).get("healthcare:speciality") or "")
-        toks = {t.strip().lower() for t in spec.split(";") if t.strip()}
-        for flag, words in EVIDENCE.items():
-            if not r["services"].get(flag):
+    buckets = {b: {k: [] for k in EVIDENCE} for b in BUCKETS}
+    statuses = {"public": [], "private": [], "unknown": []}
+    for r in read_json(FAC):
+        tags = cap["tags"].get(osm_key(r) or "", {})
+        uid = matches.get(r["facility_id"], {}).get("uid")
+        st = status(r, tags, (register.get(uid) or {}).get("ownership") or "")
+        statuses[st].append(r["slug"])
+        for flag, on in r["services"].items():
+            if not on:
                 continue
-            if toks & set(words):
-                confirmed[flag].append(r["slug"])
-            elif r.get("operator_type") == "private":
-                withheld[flag].append(r["slug"])
+            if flag not in EVIDENCE:
+                print(f"[FAILED] no evidence rule for service {flag!r}", file=sys.stderr)
+                raise SystemExit(1)
+            b = ("recorded" if names_service(flag, tags)
+                 else "inferred" if st == "public" else "withheld")
+            buckets[b][flag].append(r["slug"])
 
     return {
-        "_comment": "GENERATED by tools/service-basis.py — do not hand-edit (#2100). "
-                    "osm_confirmed: the record's own OSM healthcare:speciality names "
-                    "the service. Every other true flag in scope rests on the import's "
-                    "public-clinic type default; on operator_type=private records those "
-                    "are WITHHELD from rendering (listed in withheld_private). No flag in "
-                    "facilities.json is edited — withholding is not a denial.",
+        "_comment": "GENERATED by tools/service-basis.py. Do not hand-edit. recorded: the "
+                    "facility's own OpenStreetMap record names the service. inferred: no "
+                    "record, but evidence the facility is public; shown as not confirmed. "
+                    "withheld: neither; never shown. Withholding is not a denial.",
         "derived_from": cap_path.name,
-        "captured_at": cap.get("captured_at"),
-        "scope": sorted(EVIDENCE),
         "counts": {
-            "osm_confirmed": {k: len(v) for k, v in confirmed.items()},
-            "withheld_private": {k: len(v) for k, v in withheld.items()},
-            "withheld_private_records": len({s for v in withheld.values() for s in v}),
+            "status": {k: len(v) for k, v in statuses.items()},
+            **{b: {k: len(v) for k, v in buckets[b].items()} for b in BUCKETS},
         },
-        "osm_confirmed": {k: sorted(v) for k, v in confirmed.items()},
-        "withheld_private": {k: sorted(v) for k, v in withheld.items()},
+        "status": {k: sorted(v) for k, v in statuses.items()},
+        **{b: {k: sorted(v) for k, v in buckets[b].items()} for b in BUCKETS},
     }
 
 
@@ -135,42 +152,24 @@ def main():
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     fresh = derive()
-
     if not a.check:
         OUT.write_text(json.dumps(fresh, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        c = fresh["counts"]
-        print(f"[OK] wrote {OUT.relative_to(REPO)} — withheld on "
-              f"{c['withheld_private_records']} private records: {c['withheld_private']}")
+        print(f"[OK] wrote {OUT.relative_to(REPO)}: {json.dumps(fresh['counts'])}")
         return 0
-
-    if not OUT.exists():
-        print(f"[FAILED] {OUT.relative_to(REPO)} is missing — private records would "
-              "publish public-clinic default services", file=sys.stderr)
-        return 1
-    try:
-        have = json.loads(OUT.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        print(f"[FAILED] {OUT.relative_to(REPO)} exists but does not parse: {e}", file=sys.stderr)
-        return 1
-
+    have = read_json(OUT)
     problems = []
-    for bucket in ("osm_confirmed", "withheld_private"):
-        for flag in EVIDENCE:
-            want, got = set(fresh[bucket][flag]), set(have.get(bucket, {}).get(flag, []))
-            for s in sorted(want - got):
-                problems.append(f"MISSING  {bucket}.{flag}: {s}")
-            for s in sorted(got - want):
-                problems.append(f"STALE    {bucket}.{flag}: {s}")
+    for section in ("status", *BUCKETS):
+        for key, want in fresh[section].items():
+            moved = set(want) ^ set(have.get(section, {}).get(key, []))
+            problems += [f"{section}.{key}: {s}" for s in sorted(moved)]
     if problems:
-        print(f"[FAILED] service-basis: {len(problems)} entr(ies) disagree with a fresh "
-              "derivation", file=sys.stderr)
-        for p in problems:
+        print(f"[FAILED] service-basis: {len(problems)} entries differ from the sources",
+              file=sys.stderr)
+        for p in problems[:50]:
             print("  " + p, file=sys.stderr)
         print("  Regenerate with: python3 tools/service-basis.py", file=sys.stderr)
         return 1
-    print(f"[PASS] service-basis — matches {fresh['derived_from']}; "
-          f"{fresh['counts']['withheld_private_records']} private records withhold "
-          "type-inferred public-programme services")
+    print(f"[PASS] service-basis matches {fresh['derived_from']} and the DoH register")
     return 0
 
 

@@ -79,7 +79,7 @@ const webSiteJsonLd = {
   '@type': 'WebSite',
   name: 'Clinic Finder SA',
   url: 'https://clinicfinder.co.za/xh',
-  description: `Uluhlu lwasimahla lwamaziko empilo karhulumente angama-${totalFacilities} kuwo wonke uMzantsi Afrika.`,
+  description: `Uluhlu lwasimahla lwamaziko empilo angama-${totalFacilities} kuwo wonke uMzantsi Afrika.`,
   potentialAction: {
     '@type': 'SearchAction',
     target: 'https://clinicfinder.co.za/search?q={search_term_string}',
@@ -91,7 +91,7 @@ const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   'name': 'South African Public Health Facilities Directory',
-  'description': `Uluhlu lwamaziko empilo karhulumente angama-${totalFacilities} kuwo onke amaphondo ali-9 oMzantsi Afrika. Luquka iikliniki, amaziko empilo ekuhlaleni, nezibhedlele kunye neenkonzo ezinikwayo, amaxesha okuvula, ii-GPS coordinates, kunye neenkcukacha zoqhagamshelwano. Idatha ithathwe kwa-OpenStreetMap nakwiHumanitarian OpenStreetMap Team (HOTOSM).`,
+  'description': `Uluhlu lwamaziko empilo angama-${totalFacilities} kuwo onke amaphondo ali-9 oMzantsi Afrika. Luquka iikliniki, amaziko empilo ekuhlaleni, nezibhedlele kunye neenkonzo ezinikwayo, amaxesha okuvula, ii-GPS coordinates, kunye neenkcukacha zoqhagamshelwano. Idatha ithathwe kwa-OpenStreetMap nakwiHumanitarian OpenStreetMap Team (HOTOSM).`,
   'url': 'https://clinicfinder.co.za/xh',
   'license': 'https://creativecommons.org/licenses/by-nc/4.0/',
   'temporalCoverage': '2026',
@@ -102,14 +102,14 @@ const datasetJsonLd = {
 ---
 <Base
   title="Clinic Finder SA — Fumana Ikliniki Karhulumente Ekufuphi Nawe"
-  description={`Khangela iikliniki nezibhedlele zikarhulumente ezingama-${totalFacilities} kuwo wonke uMzantsi Afrika. Hlela ngephondo, ngeenkonzo ezinjenge-ARV, ukuzala umntwana, unyango lwe-TB, uze ufumane ulwalathiso.`}
+  description={`Khangela iikliniki nezibhedlele ezingama-${totalFacilities} kuwo wonke uMzantsi Afrika. Hlela ngephondo, ngeenkonzo ezinjenge-ARV, ukuzala umntwana, unyango lwe-TB, uze ufumane ulwalathiso.`}
   jsonLd={[faqJsonLd, webSiteJsonLd, datasetJsonLd]}
 >
   <section style="background: var(--primary); color: #fff; padding: 48px 0 40px;">
     <div class="container" style="text-align: center;">
       <h1 style="font-size: 1.8rem; margin-bottom: 8px;">Fumana Ikliniki Karhulumente Ekufuphi Nawe</h1>
       <p style="font-size: 1.1rem; opacity: 0.9; max-width: 540px; margin: 0 auto 24px;">
-        Khangela iikliniki nezibhedlele zikarhulumente ezingama-{totalFacilities.toLocaleString()} kuwo wonke uMzantsi Afrika. Simahla. Akukho kubhalisa.
+        Khangela iikliniki nezibhedlele ezingama-{totalFacilities.toLocaleString()} kuwo wonke uMzantsi Afrika. Simahla. Akukho kubhalisa.
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center;">
         <button id="heroNearMe" class="btn" style="background: #fff; color: var(--primary); font-size: 1.05rem; padding: 14px 28px; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
@@ -233,7 +233,7 @@ const datasetJsonLd = {
       <div style="max-width: 640px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
         <p>Abemi boMzantsi Afrika abangama-84% baxhomekeke kwinkqubo yempilo karhulumente. Ukufumana ikliniki efanelekileyo akufanelanga kube nzima.</p>
         <p style="margin-top: 12px;">I-Clinic Finder SA luluhlu lwasimahla, oluzimeleyo, lweekliniki nezibhedlele zikarhulumente. Sikubonisa iinkonzo ezikhoyo, ukuba liphi eli ziko, nendlela yokufika khona — nakweyiphi na ifowuni, kusetyenziswa idatha encinci.</p>
-        <p style="margin-top: 12px;">Asinabudlelwane naliphi na isebe likarhulumente. Idatha yethu ivela kwa-OpenStreetMap nakwi-Humanitarian Data Exchange, iqinisekiswe ngokuchasaniswa nemithombo esemthethweni apho kunokwenzeka.</p>
+        <p style="margin-top: 12px;">Asinabudlelwane naliphi na isebe likarhulumente. Idatha yethu ivela kwa-OpenStreetMap nakwi-Humanitarian Data Exchange. Asikhange siqinisekise lonke uluhlu namaziko, ngoko fowuna phambi kokuba uhambe.</p>
         <p style="margin-top: 12px;"><a href="/guide">Funda indlela yokusebenzisa eli phepha</a> — khangela, jonga, hlela, fumana ulwalathiso, uze wabelane nge-WhatsApp.</p>
       </div>
     </div>

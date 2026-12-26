@@ -135,9 +135,10 @@ describe("AI-transparency page", () => {
     expect(flat).toMatch(/are <strong>sourced<\/strong>/);
   });
 
-  it("frames the real caveat as COVERAGE, not invention", () => {
+  it("states the coverage caveat and owns up to the assumed services", () => {
     expect(flat).toMatch(/community-maintained/);
-    expect(flat).toMatch(/not that figures are made up/);
+    // Until 2026-12-26 this page said nothing was made up. Services had been assumed.
+    expect(flat).toMatch(/we had only assumed them/);
   });
 
   it("carries the phone-ahead safety line — this is a humanitarian site", () => {

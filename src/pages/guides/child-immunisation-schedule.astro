@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { facilities, providesService } from '../../data/helpers';
+import { facilities, providesService, serviceOnRecord } from '../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../data/i18n/service-basis-chrome';
 import GuideBreadcrumb from '../../components/GuideBreadcrumb.astro';
 
-const immunClinics = facilities.filter(f => providesService(f, 'immunisation'));
+const immunClinics = facilities.filter(f => serviceOnRecord(f, 'immunisation'));
+const unconfirmedCount = facilities.filter(f => providesService(f, 'immunisation')).length - immunClinics.length;
 
 const schedule = [
   { age: 'Birth', vaccines: 'BCG (tuberculosis), OPV 0 (oral polio)', notes: 'Given before discharge from hospital or at first clinic visit.' },
@@ -215,7 +217,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Find a clinic that offers vaccinations</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        {immunClinics.length} facilities in our database offer immunisation services.
+        {SERVICE_BASIS_CHROME.en.summary(immunClinics.length, unconfirmedCount)}
       </p>
       <a href="/services/immunisation" class="btn btn--primary" style="font-size: 0.9rem;">Browse vaccination clinics</a>
     </section>

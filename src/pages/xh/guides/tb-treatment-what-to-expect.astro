@@ -1,11 +1,13 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { facilities, providesService } from '../../../data/helpers';
+import { facilities, providesService, serviceOnRecord } from '../../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
 import { localePath } from '../../../i18n/config';
 
 const L = (p: string) => localePath(p, 'xh');
 
-const tbClinics = facilities.filter(f => providesService(f, 'tb_treatment'));
+const tbClinics = facilities.filter(f => serviceOnRecord(f, 'tb_treatment'));
+const unconfirmedCount = facilities.filter(f => providesService(f, 'tb_treatment')).length - tbClinics.length;
 
 const faqs = [
   {
@@ -186,7 +188,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Fumana ikliniki enyanga i-TB</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        Amaziko angu-{tbClinics.length} kwidatabase yethu anikeza unyango lwe-TB.
+        {SERVICE_BASIS_CHROME.xh.summary(tbClinics.length, unconfirmedCount)}
       </p>
       <a href="/services/tb" class="btn btn--primary" style="font-size: 0.9rem;">Khangela iikliniki ze-TB</a>
     </section>

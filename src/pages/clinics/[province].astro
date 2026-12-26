@@ -1,7 +1,8 @@
 ---
-import { visibleServices } from '../../data/service-basis';
+import { recordedServices } from '../../data/service-basis';
+import { SERVICE_BASIS_CHROME } from '../../data/i18n/service-basis-chrome';
 import Base from '../../layouts/Base.astro';
-import { facilities, providesService, PROVINCES, SERVICE_MAP, provinceSlug, typeLabel } from '../../data/helpers';
+import { facilities, providesService, serviceOnRecord, PROVINCES, SERVICE_MAP, provinceSlug, typeLabel } from '../../data/helpers';
 import { registerByProvince, REGISTER_CHROME } from '../../data/register-facilities';
 import { PROVINCE_EDITORIAL } from '../../data/province-editorial';
 
@@ -27,31 +28,30 @@ const typeBreakdown = provFacilities.reduce((acc, f) => {
 const serviceBreakdown = Object.keys(SERVICE_MAP).map(key => ({
   key,
   label: SERVICE_MAP[key].plain,
-  count: provFacilities.filter(f => providesService(f, key)).length,
+  count: provFacilities.filter(f => serviceOnRecord(f, key)).length,
 })).filter(s => s.count > 0).sort((a, b) => b.count - a.count);
 
 const editorial = PROVINCE_EDITORIAL[provinceName];
 
 const twentyFourHour = provFacilities.filter(f => f.operating_hours?.is_24_hour);
-const withARVs = provFacilities.filter(f => f.services?.arvs);
-const topService = serviceBreakdown[0];
+const SB = SERVICE_BASIS_CHROME.en;
+const arvRecorded = provFacilities.filter(f => serviceOnRecord(f, 'arv_treatment')).length;
+const arvUnconfirmed = provFacilities.filter(f => providesService(f, 'arv_treatment')).length - arvRecorded;
 
 const faqs = [
   {
     q: `How many public clinics are in ${provinceName}?`,
-    a: `There are ${provFacilities.length} public health facilities in ${provinceName}. These include ${Object.entries(typeBreakdown).map(([t, c]) => `${c} ${typeLabel(t).toLowerCase()}${c !== 1 ? 's' : ''}`).join(', ')}. ${twentyFourHour.length > 0 ? `${twentyFourHour.length} of these facilities are recorded as open 24 hours.` : 'Operating hours vary by facility.'}`,
+    a: `There are ${provFacilities.length} health facilities in ${provinceName}. These include ${Object.entries(typeBreakdown).map(([t, c]) => `${c} ${typeLabel(t).toLowerCase()}${c !== 1 ? 's' : ''}`).join(', ')}. ${twentyFourHour.length > 0 ? `${twentyFourHour.length} of these facilities are recorded as open 24 hours.` : 'Operating hours vary by facility.'}`,
   },
   {
     q: `Can I get ARV treatment in ${provinceName}?`,
-    a: withARVs.length > 0
-      ? `Yes. ${withARVs.length} of ${provFacilities.length} public facilities in ${provinceName} offer ARV services. Treatment is free at government facilities — you do not need a referral to start, just visit any clinic offering ARVs with your ID.`
-      : `ARV availability varies. Check individual facility pages for current service listings. All South African public clinics provide ARV referrals even if they don't dispense on-site.`,
+    a: SB.provinceArv(arvRecorded, arvUnconfirmed),
   },
   {
     q: `What services do public clinics in ${provinceName} offer?`,
-    a: topService
-      ? `The most widely available service is ${topService.label.toLowerCase()} (offered at ${topService.count} of ${provFacilities.length} facilities). Other common services include ${serviceBreakdown.slice(1, 4).map(s => `${s.label.toLowerCase()} (${s.count})`).join(', ')}. All services at government facilities are free for South African citizens.`
-      : `Services vary by facility. All government clinics provide basic primary healthcare. Check individual facility pages for specific services.`,
+    a: serviceBreakdown.length
+      ? SB.provinceFaq(serviceBreakdown.slice(0, 4).map(s => `${s.label.toLowerCase()} (${s.count})`).join(', '))
+      : SB.provinceFaqNone,
   },
 ];
 
@@ -81,7 +81,7 @@ const howToLd = {
   name: `How to Access Public Healthcare in ${provinceName}`,
   description: `Step-by-step guide to visiting a public clinic in ${provinceName}, South Africa.`,
   step: [
-    { '@type': 'HowToStep', name: 'Find a facility', text: `Use the clinic finder to locate one of the ${provFacilities.length} public facilities in ${provinceName}. Filter by service type if you need something specific like ARVs or maternity care.` },
+    { '@type': 'HowToStep', name: 'Find a facility', text: `Use the clinic finder to locate one of the ${provFacilities.length} facilities in ${provinceName}. Filter by service type if you need something specific like ARVs or maternity care.` },
     { '@type': 'HowToStep', name: 'Check what to bring', text: 'Bring your South African ID or passport, clinic card (if you have one), and any current medication. Arrive early — most clinics operate on a first-come, first-served basis.' },
     { '@type': 'HowToStep', name: 'Visit the clinic', text: 'Walk in to any public clinic — no appointment needed for primary care. Tell the nurse your symptoms and they will assess, treat, or refer you.' },
     { '@type': 'HowToStep', name: 'Follow up if referred', text: 'If the clinic refers you to a hospital, keep your referral letter. District hospitals require a referral from a primary clinic unless it is an emergency.' },
@@ -90,7 +90,7 @@ const howToLd = {
 ---
 <Base
   title={`Public Clinics in ${provinceName} — Clinic Finder SA`}
-  description={`Find ${provFacilities.length} public clinics and hospitals in ${provinceName}, South Africa. Filter by ARVs, maternity, TB treatment, emergency services.`}
+  description={`Find ${provFacilities.length} clinics and hospitals in ${provinceName}, South Africa. Filter by ARVs, maternity, TB treatment, emergency services.`}
   jsonLd={[breadcrumbLd, faqJsonLd, howToLd]}
 >
   <div class="container" style="padding: 32px 0;">
@@ -98,7 +98,7 @@ const howToLd = {
       <a href="/">Home</a> &rsaquo; <a href="/clinics">Provinces</a> &rsaquo; {provinceName}
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Public Clinics in {provinceName}</h1>
-    <p style="color: var(--text-muted); margin-bottom: 24px;">{provFacilities.length} government health facilities</p>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">{provFacilities.length} health facilities</p>
 
     {registerCount > 0 && (
       <p style="margin-bottom: 24px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg);" data-register-link>
@@ -121,7 +121,7 @@ const howToLd = {
     </div>
 
     <details style="margin-bottom: 24px;">
-      <summary style="cursor: pointer; font-weight: 600; font-size: 0.95rem;">Services available in {provinceName}</summary>
+      <summary style="cursor: pointer; font-weight: 600; font-size: 0.95rem;">{SB.provinceServices(provinceName)}</summary>
       <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;">
         {serviceBreakdown.map(s => (
           <span class="chip">{s.label} ({s.count})</span>
@@ -307,7 +307,7 @@ const howToLd = {
             </div>
           </div>
           <div style="display: flex; gap: 4px; flex-shrink: 0;">
-            {Object.entries(visibleServices(f)).filter(([,v]) => v).slice(0, 3).map(([k]) => (
+            {recordedServices(f).slice(0, 3).map(k => (
               <span class="chip" style="font-size: 0.7rem; padding: 2px 6px;">{SERVICE_MAP[k]?.plain || k}</span>
             ))}
           </div>

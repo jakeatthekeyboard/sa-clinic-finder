@@ -3,12 +3,14 @@
  * isiXhosa — inguqulelo yesivakalisi-nge-sivakalisi ye src/pages/guides/family-planning-contraception.astro
  */
 import Base from '../../../layouts/Base.astro';
-import { facilities, providesService } from '../../../data/helpers';
+import { facilities, providesService, serviceOnRecord } from '../../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
 import { localePath } from '../../../i18n/config';
 
 const L = (p: string) => localePath(p, 'xh');
 
-const fpClinics = facilities.filter(f => providesService(f, 'family_planning'));
+const fpClinics = facilities.filter(f => serviceOnRecord(f, 'family_planning'));
+const unconfirmedCount = facilities.filter(f => providesService(f, 'family_planning')).length - fpClinics.length;
 
 const methods = [
   { name: 'Inaliti (Depo-Provera / Nur-Isterate)', duration: 'Rhoqo ngeenyanga ezi-2-3', how: 'Inaliti ekliniki. I-Depo-Provera rhoqo ngeenyanga ezi-3, i-Nur-Isterate rhoqo ngeenyanga ezi-2.', pros: 'Eyona ithandwayo eMzantsi Afrika. Iyimfihlo. Akukho pilisi yemihla ngemihla. Isebenza kakhulu (99.7%).', cons: 'Isenokubangela ukopha okungahambelaniyo, ukonyuka kobunzima. Ukubuya kwamandla okumitha kuthatha iinyanga ezi-6-12 emva kokuyeka. Kufuneka ubuyele ekliniki kwinaliti nganye.' },
@@ -179,7 +181,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Fumana ikliniki eneenkonzo zocwangciso losapho</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        Amaziko angu-{fpClinics.length} kwidatabase yethu anikeza ucwangciso losapho.
+        {SERVICE_BASIS_CHROME.xh.summary(fpClinics.length, unconfirmedCount)}
       </p>
       <a href="/services/family-planning" class="btn btn--primary" style="font-size: 0.9rem;">Khangela iikliniki zocwangciso losapho</a>
     </section>

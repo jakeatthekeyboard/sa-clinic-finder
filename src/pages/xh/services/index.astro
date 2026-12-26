@@ -6,16 +6,19 @@
  * un-prefixed.
  */
 import Base from '../../../layouts/Base.astro';
-import { facilities, serviceCorpus, providesService, SERVICE_MAP } from '../../../data/helpers';
+import { facilities, serviceCorpus, providesService, serviceOnRecord, SERVICE_MAP } from '../../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
 import { SERVICE_EDITORIAL } from '../../../data/service-editorial';
 import { localePath } from '../../../i18n/config';
 
 const L = (p: string) => localePath(p, 'xh');
 
+const SB = SERVICE_BASIS_CHROME.xh;
 const services = Object.entries(SERVICE_MAP).map(([key, svc]) => ({
   key,
   ...svc,
-  count: serviceCorpus.filter(f => providesService(f, key)).length,
+  count: serviceCorpus.filter(f => serviceOnRecord(f, key)).length,
+  unconfirmed: serviceCorpus.filter(f => providesService(f, key) && !serviceOnRecord(f, key)).length,
   hasEditorial: !!SERVICE_EDITORIAL[key],
   guideSlug: SERVICE_EDITORIAL[key]?.guideSlug,
 })).sort((a, b) => b.count - a.count);
@@ -79,7 +82,7 @@ const jsonLd = {
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Fumana Iikliniki ngeNkonzo</h1>
     <p style="color: var(--text-muted); margin-bottom: 32px; max-width: 640px; line-height: 1.6;">
-      Zonke iinkonzo zempilo zoqala kwiikliniki zikarhulumente zisimahla kubantu abahlala eMzantsi Afrika. Khetha inkonzo apha ngezantsi ukufumana amaziko ayinikayo, kunye neenkcukacha zoko omawukulindele nokuba ngubani ofanelekayo.
+      Zonke iinkonzo zempilo zoqala kwiikliniki zikarhulumente zisimahla kubantu abahlala eMzantsi Afrika. Khetha inkonzo apha ngezantsi ukufumana amaziko anerekhodi yayo okanye anokuyinika, kunye neenkcukacha zoko omawukulindele nokuba ngubani ofanelekayo.
     </p>
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;">
       {services.map(s => (
@@ -91,7 +94,7 @@ const jsonLd = {
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">{SERVICE_DESCRIPTIONS[s.key]}</p>
               )}
               <div style="font-size: 0.85rem; color: var(--primary-dark); margin-top: 8px; font-weight: 600;">
-                amaziko angama-{s.count} &rarr;
+                {SB.countRecorded(s.count)}{s.unconfirmed > 0 && ` · ${SB.countUnconfirmed(s.unconfirmed)}`} &rarr;
               </div>
             </div>
           </div>

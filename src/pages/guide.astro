@@ -8,7 +8,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to find a public clinic using Clinic Finder SA',
-  description: `Use Clinic Finder SA to search ${totalFacilities} public health facilities across South Africa by province, service, or location.`,
+  description: `Use Clinic Finder SA to search ${totalFacilities} health facilities across South Africa by province, service, or location.`,
   step: [
     {
       '@type': 'HowToStep',
@@ -40,7 +40,7 @@ const jsonLd = {
 ---
 <Base
   title="How to Use Clinic Finder SA — Guide"
-  description={`Learn how to search ${totalFacilities} public clinics and hospitals across South Africa. Find facilities by name, province, service, or GPS location.`}
+  description={`Learn how to search ${totalFacilities} clinics and hospitals across South Africa. Find facilities by name, province, service, or GPS location.`}
   jsonLd={[jsonLd, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://clinicfinder.co.za/' }, { '@type': 'ListItem', position: 2, name: 'Guide' }] }]}
 >
   <div class="container" style="padding: 32px 0; max-width: 720px;">
@@ -107,7 +107,7 @@ const jsonLd = {
     <section style="border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;">
       <h2 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark);">About our data</h2>
       <p style="font-size: 0.95rem; line-height: 1.7;">
-        Clinic Finder SA draws from OpenStreetMap and the Humanitarian Data Exchange (HOTOSM). We verify against official Department of Health listings where possible, but we are not a government site and cannot guarantee 100% accuracy. If a facility has moved, changed its hours, or added new services, <a href="mailto:hello@clinicfinder.co.za">email us</a> and we will update it.
+        Clinic Finder SA draws from OpenStreetMap and the Humanitarian Data Exchange (HOTOSM). We are not a government site and have not checked every listing, so phone before you travel. If a facility has moved, changed its hours, or added new services, <a href="mailto:hello@clinicfinder.co.za">email us</a> and we will update it.
       </p>
     </section>
   </div>

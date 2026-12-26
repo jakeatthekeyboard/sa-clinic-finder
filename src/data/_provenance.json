@@ -1,6 +1,6 @@
 {
   "$comment": "Provenance manifest for clinicfinder.co.za data. Declares, per VALUE CLASS, where each value came from. Modelled on SDMX observation-status flags (Eurostat/IMF/FAO).",
-  "updated_at": "2026-12-22T23:10:00+02:00",
+  "updated_at": "2026-12-26T11:49:44+02:00",
   "levels": {
     "sourced": "Taken from a named third-party open-data source.",
     "derived": "Computed from other values in this dataset.",
@@ -30,7 +30,7 @@
       "sub_district": "not_collected"
     },
     "facility-editorial.ts": {
-      "*": "ai_authored"
+      "*": "derived"
     },
     "province-editorial.ts": {
       "*": "ai_authored"
@@ -81,12 +81,13 @@
       "*": "derived"
     },
     "service-basis.json": {
-      "osm_confirmed": "observed",
-      "withheld_private": "derived",
-      "scope": "derived",
-      "counts": "derived",
+      "_comment": "observed",
       "derived_from": "observed",
-      "captured_at": "observed"
+      "counts": "derived",
+      "status": "derived",
+      "recorded": "observed",
+      "inferred": "derived",
+      "withheld": "derived"
     },
     "service-basis.ts": {
       "*": "derived"
@@ -142,6 +143,6 @@
     "2026-10-29 03:30 SAST (#1916) — `facility_id` and `coordinates` re-read from OpenStreetMap for duncan-village-community-health-clinic-east-london-eastern-cape, flagged by tools/osm-drift-check.py on 2026-10-28 as 'object no longer returned by Overpass'. NOT A CLOSURE — a MERGE: node:2306374071 (v3, Eastern Cape DoH, +27 43 742 4762) was deleted in changeset 189781674 (Atlas401, 2026-09-30, 'updated sidewalks', iD) and in the SAME changeset way:1563845610 was created over the building at the same spot carrying every one of the node's tags (name, Douglas Smith Highway, operator, phone, healthcare:speciality) plus operator:wikidata Q116648805. Repointed zaf_node_2306374071 -> zaf_way_1563845610; coordinate moved 23 m to the way's centre. last_verified set to 2026-10-29. No URL, slug, name or service changed.",
     "govt-register.json is a CROSS-REFERENCE, not a source of any facility value: tools/govt-register-check.py matches each facility by name and location to an open record in the National Department of Health facility list (dd.dhmis.org, public CSV, synced from the Master Facility List) and the page links that record by its OU5uid. Nothing shown on a page is copied from it. Facilities whose only match is a CLOSED record are not linked; they are reported for a by-hand verdict.",
     "register-facilities.json is SOURCED from the National Department of Health facility list (dd.dhmis.org public CSV): the open facilities that have no OpenStreetMap page here. Values are the register's own (name, type, ownership, address, phone, location, opening date); no services or hours are inferred, and each page says so.",
-    "2026-12-22 23:10 SAST (#2100) — `service-basis.json` is DERIVED by tools/service-basis.py from facilities.json and the newest OSM tag capture. The import set ARV/TB/HIV-testing/family-planning/immunisation from facility TYPE (\"public clinics in SA generally offer these baseline services\") before `operator_type` was known, so 26 operator_type=private records (pharmacies, day hospitals, GP practices) were listed beside free public sites for services we hold no record of. On a private record a flag in that scope is now WITHHELD from rendering unless the record's own OSM `healthcare:speciality` names the service (`osm_confirmed`); `general`/`community`/`infectious_diseases` deliberately evidence neither ARVs nor HIV testing. NO flag in facilities.json was edited — withholding is not a denial. Public and unknown-operator records are untouched. `providesService` and a new `visibleServices` apply it to chips, listings, counts, guides, search and editorial tips in en/xh/zu; the private type phrase now reads \"private healthcare\" rather than \"walk-in primary healthcare\". The ARV provincial note's hand-typed counts were already stale (Gauteng 202 vs 198 before this change) and now read the built corpus: 193/276 Gauteng, 138 KZN, 111 WC, 78 EC, 65 MP, 56 NW, 59 LP, 46 FS, 35 NC."
+    "2026-12-26 11:49 SAST — most `services` flags and many `operator_type: public` values in facilities.json are DEFAULTS the first import set from the facility type, not sourced facts. `service-basis.json` (tools/service-basis.py) sorts them into recorded (the facility's own OSM record names the service), inferred (known public facility, shown only as not confirmed) and withheld (private or unknown status, never shown). The flags are left as imported and decided at render. Ten unsourced handwritten facility descriptions were deleted the same day. See the hard rule in CLAUDE.md."
   ]
 }

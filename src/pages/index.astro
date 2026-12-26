@@ -54,7 +54,7 @@ const webSiteJsonLd = {
   '@type': 'WebSite',
   name: 'Clinic Finder SA',
   url: 'https://clinicfinder.co.za',
-  description: `Free directory of ${totalFacilities} public health facilities across South Africa.`,
+  description: `Free directory of ${totalFacilities} health facilities across South Africa.`,
   potentialAction: {
     '@type': 'SearchAction',
     target: 'https://clinicfinder.co.za/search?q={search_term_string}',
@@ -66,7 +66,7 @@ const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   'name': 'South African Public Health Facilities Directory',
-  'description': `Directory of ${totalFacilities} public health facilities across all 9 South African provinces. Includes clinics, community health centres, and hospitals with services offered, operating hours, GPS coordinates, and contact information. Data sourced from OpenStreetMap and the Humanitarian OpenStreetMap Team (HOTOSM).`,
+  'description': `Directory of ${totalFacilities} health facilities across all 9 South African provinces. Includes clinics, community health centres, and hospitals with services offered, operating hours, GPS coordinates, and contact information. Data sourced from OpenStreetMap and the Humanitarian OpenStreetMap Team (HOTOSM).`,
   'url': 'https://clinicfinder.co.za',
   'license': 'https://creativecommons.org/licenses/by-nc/4.0/',
   'temporalCoverage': '2026',
@@ -77,14 +77,14 @@ const datasetJsonLd = {
 ---
 <Base
   title="Clinic Finder SA — Find Your Nearest Public Clinic or Hospital"
-  description={`Search ${totalFacilities} public clinics and hospitals across South Africa. Filter by province, services like ARVs, maternity, TB treatment, and get directions.`}
+  description={`Search ${totalFacilities} clinics and hospitals across South Africa. Filter by province, services like ARVs, maternity, TB treatment, and get directions.`}
   jsonLd={[faqJsonLd, webSiteJsonLd, datasetJsonLd]}
 >
   <section style="background: var(--primary); color: #fff; padding: 48px 0 40px;">
     <div class="container" style="text-align: center;">
       <h1 style="font-size: 1.8rem; margin-bottom: 8px;">Find a Public Clinic Near You</h1>
       <p style="font-size: 1.1rem; opacity: 0.9; max-width: 540px; margin: 0 auto 24px;">
-        Search {totalFacilities.toLocaleString()} government clinics and hospitals across South Africa. Free. No sign-up.
+        Search {totalFacilities.toLocaleString()} clinics and hospitals across South Africa. Free. No sign-up.
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center;">
         <button id="heroNearMe" class="btn" style="background: #fff; color: var(--primary); font-size: 1.05rem; padding: 14px 28px; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
@@ -208,7 +208,7 @@ const datasetJsonLd = {
       <div style="max-width: 640px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
         <p>84% of South Africans rely on the public health system. Finding the right clinic should not be hard.</p>
         <p style="margin-top: 12px;">Clinic Finder SA is a free, independent directory of public clinics and hospitals. We show you what services are available, where the facility is, and how to get there — on any phone, using minimal data.</p>
-        <p style="margin-top: 12px;">We are not affiliated with any government department. Our data comes from OpenStreetMap and the Humanitarian Data Exchange, verified against official sources where possible.</p>
+        <p style="margin-top: 12px;">We are not affiliated with any government department. Our data comes from OpenStreetMap and the Humanitarian Data Exchange. We have not checked every listing with the facility, so phone before you travel.</p>
         <p style="margin-top: 12px;"><a href="/guide">Learn how to use this site</a> — search, browse, filter, get directions, and share on WhatsApp.</p>
       </div>
     </div>

@@ -50,7 +50,7 @@ const faqJsonLd = {
 ---
 <Base
   title="Public Clinics by Province — Clinic Finder SA"
-  description={`Browse ${totalFacilities} public clinics and hospitals across all 9 South African provinces. Find facilities with ARVs, maternity, TB treatment, emergency services.`}
+  description={`Browse ${totalFacilities} clinics and hospitals across all 9 South African provinces. Find facilities with ARVs, maternity, TB treatment, emergency services.`}
   jsonLd={[faqJsonLd, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://clinicfinder.co.za/' }, { '@type': 'ListItem', position: 2, name: 'Provinces' }] }]}
 >
   <div class="container" style="padding: 32px 0;">
@@ -59,7 +59,7 @@ const faqJsonLd = {
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Public Clinics by Province</h1>
     <p style="color: var(--text-muted); margin-bottom: 24px; max-width: 640px; line-height: 1.6;">
-      South Africa's public health system serves approximately 84% of the population through {totalFacilities.toLocaleString()} facilities across 9 provinces. Of these, {total24h} are recorded as open 24 hours. Select a province below to see every clinic, community health centre, and hospital in that area — with service details, health tips, and emergency contacts.
+      This site lists {totalFacilities.toLocaleString()} facilities across 9 provinces. Of these, {total24h} are recorded as open 24 hours. Select a province below to see every clinic, community health centre, and hospital in that area that we list.
     </p>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px;">
@@ -98,7 +98,7 @@ const faqJsonLd = {
         ))}
       </div>
       <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
-        Data sourced from OpenStreetMap and the Humanitarian Data Exchange. Facilities marked as 24-hour have been verified against available official listings. Service availability is based on facility type and provincial data — confirm specific services by phoning the facility before visiting.
+        Data sourced from OpenStreetMap and the Humanitarian Data Exchange. 24-hour labels come from the opening hours on OpenStreetMap. We have not checked services or hours with each facility, so phone before you travel.
       </p>
     </section>
 

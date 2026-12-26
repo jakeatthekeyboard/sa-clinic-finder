@@ -15,6 +15,9 @@ import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { execSync } from 'child_process';
 import * as cheerio from 'cheerio';
+import serviceBasis from '../src/data/service-basis.json';
+
+const KNOWN_PUBLIC = new Set(serviceBasis.status.public);
 
 const DIST = join(__dirname, '..', 'dist');
 
@@ -179,8 +182,11 @@ describe('FAQ schema compliance — facility pages', () => {
     for (const fp of facilityPaths) {
       const $ = loadPage(fp);
       const questions = extractFaqJsonLdQuestions($);
-      if (questions.length === 0) missing.push(fp);
+      // Type FAQs describe public facilities, so a page appears here only if we know it is one.
+      const slug = fp.split('/').at(-1)!;
+      if (questions.length === 0 && KNOWN_PUBLIC.has(slug)) missing.push(fp);
     }
+    expect(facilityPaths.some(fp => KNOWN_PUBLIC.has(fp.split('/').at(-1)!))).toBe(true);
     expect(
       missing,
       `Facility pages missing FAQPage JSON-LD:\n${missing.join('\n')}`

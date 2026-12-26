@@ -1,7 +1,7 @@
 import facilitiesRaw from './facilities.json';
 import { careRole } from './care-role';
 import { outsideSouthAfrica } from './outside-sa';
-import { serviceWithheld } from './service-basis';
+import { serviceRecorded, serviceUnconfirmed, recordedServices } from './service-basis';
 import { fieldFill } from './facility-quality.mjs';
 import { duplicateOf } from './duplicate-record';
 import { closedPerRegister } from './register-closed';
@@ -182,14 +182,17 @@ export function providesService(f: Facility, serviceKey: string): boolean {
   // care-role ones do. They are already absent from `facilities`; this predicate is
   // also called on a single record, where that filter cannot help.
   //
-  // #2100 — a public-programme flag (ARV, TB, HIV testing, family planning,
-  // immunisation) on a PRIVATE record that rests only on the import's public-clinic
-  // type default is withheld: listing a Clicks beside free public ARV sites is the
-  // harm, and we hold no record either way. See service-basis.ts.
-  return Boolean(f.services[serviceKey])
+  // A flag alone is not evidence. This is true when the facility's own record names the
+  // service, or when the facility is known to be public and the service is usual there.
+  // Pages must keep those two apart: use `serviceOnRecord` for anything stated as fact.
+  return (serviceRecorded(f, serviceKey) || serviceUnconfirmed(f, serviceKey))
     && careRole(f.slug) === null
-    && outsideSouthAfrica(f.slug) === null
-    && !serviceWithheld(f.slug, serviceKey);
+    && outsideSouthAfrica(f.slug) === null;
+}
+
+/** The facility's own record names this service, and it is somewhere people are treated. */
+export function serviceOnRecord(f: Facility, serviceKey: string): boolean {
+  return serviceRecorded(f, serviceKey) && providesService(f, serviceKey);
 }
 
 /**
@@ -289,9 +292,8 @@ export function whatsappShareUrl(facility: Facility): string {
   // #1745 — a care-role record is a place where nobody is treated, so its `services`
   // flags are import defaults, not claims. Sharing "HIV / ARVs, TB treatment" for a
   // mortuary or a moved private business sends the recipient there for care.
-  const services = careRole(facility.slug) ? '' : Object.entries(facility.services)
-    .filter(([k, v]) => v && !serviceWithheld(facility.slug, k))
-    .map(([k]) => SERVICE_MAP[k]?.plain || k)
+  const services = careRole(facility.slug) ? '' : recordedServices(facility)
+    .map(k => SERVICE_MAP[k]?.plain || k)
     .slice(0, 4)
     .join(', ');
   const text = `${facility.name} — ${services ? `${services} — ` : ''}https://clinicfinder.co.za${facility.url_path}`;
