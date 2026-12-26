@@ -35,10 +35,19 @@ describe('source gate', () => {
   });
 });
 
-const AUDITED = [...new Set(sources.claims.flatMap((c) => c.pages))];
+/** Written out, so removing a page's last claim fails here instead of republishing its old text. */
+const AUDITED = [
+  'guides/child-immunisation-schedule', 'guides/free-maternity-care', 'guides/hiv-testing-guide',
+  'guides/how-to-get-arvs', 'guides/medical-emergency-guide', 'guides/tb-treatment-what-to-expect',
+  'services/arvs', 'services/child-health', 'services/emergency', 'services/hiv-testing',
+  'services/immunisation', 'services/maternity', 'services/tb',
+];
 const facts = (s: string) => (s.match(/<section data-sourced-facts/g) || []).length;
 
 describe('built pages', () => {
+  it('the audited page list matches medical-sources.json', () => {
+    expect([...new Set(sources.claims.flatMap((c) => c.pages))].sort()).toEqual(AUDITED);
+  });
   it('every guide says what has and has not been checked', () => {
     for (const dir of ['', 'xh/', 'zu/']) {
       for (const g of readdirSync(`dist/${dir}guides`)) {
