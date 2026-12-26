@@ -16,7 +16,6 @@
 import Base from '../../../../layouts/Base.astro';
 import { facilities, SERVICE_MAP, provinceSlug, nearbyFacilities, mapsUrl, whatsappShareUrl } from '../../../../data/helpers';
 import { generateFacilityEditorial } from '../../../../data/facility-editorial';
-import { getFacilityTypeEditorialZu } from '../../../../data/i18n/facility-types-editorial.zu';
 import { typeLabelZu, servicePlainZu, serviceLabelZu, zuHref, zuLinks } from '../../../../data/i18n/zu';
 import { facilityPaths } from '../../../../data/pages/paths';
 import { facilitiesTranslated } from '../../../../i18n/translated';
@@ -111,7 +110,6 @@ const adminName = !notCare && !notInSA ? administrativeName(facility.slug) : nul
 const adminNameWhat = adminName ? adminNameWhatZu(facility.slug) : null;
 const notInSAWhat = notInSA ? outsideSaWhatZu(facility.slug) : null;
 const notInSASummary = firstSentence(notInSAWhat);
-const typeEditorial = status !== 'public' || notCare || notInSA ? null : getFacilityTypeEditorialZu(facility.type);
 const describe = (keys: string[]) => keys
   .map(k => ({ key: k, slug: SERVICE_MAP[k]?.slug, plain: servicePlainZu(k), label: serviceLabelZu(k) }))
   .filter(s => s.slug);
@@ -177,21 +175,6 @@ const breadcrumbLd = {
   ],
 };
 
-// FACILITY_TYPE_EDITORIAL_ZU prose carries inline <a href="/guides/…"> links. The
-// rendered page emits them as HTML (set:html below); schema.org FAQ answer text must be
-// plain, so strip the tags here rather than shipping markup into the structured data.
-const plain = (s: string) => s.replace(/<[^>]+>/g, '');
-
-const faqLd = typeEditorial ? {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: `Kufanele ngiye nini ${typeName}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.whenToGo) } },
-    { '@type': 'Question', name: `Basebenza bobani ${typeName}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.staffing) } },
-    { '@type': 'Question', name: `Lusebenza kanjani uhlelo lokuthunyelwa ${typeName}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.referralFlow) } },
-  ],
-} : null;
-
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': notCare ? 'LocalBusiness' : ['MedicalClinic', 'LocalBusiness'],
@@ -254,7 +237,7 @@ const jsonLd = {
       : `${facility.name} ${typeName} e-${facility.province}.`
         + (activeServices.length ? ` Izinsizakalo: ${activeServices.slice(0, 5).map(s => s.plain).join(', ')}.` : ` ${SB.metaNone}`))
     + ' Thola indlela nemininingwane yokuxhumana.'}
-  jsonLd={[breadcrumbLd, jsonLd, ...(faqLd ? [faqLd] : [])]}
+  jsonLd={[breadcrumbLd, jsonLd]}
   noindex={Boolean(withheldReason)}
 >
   <div class="container" style="padding: 32px 0;">
@@ -433,25 +416,6 @@ const jsonLd = {
         </div>
       )}
     </section>
-    )}
-
-    {typeEditorial && (
-      <section style="margin-bottom: 32px;">
-        <h2 style="font-size: 1.1rem; margin-bottom: 12px;">Uyini {typeName}?</h2>
-        <p style="font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px;" set:html={zuLinks(typeEditorial.description)} />
-        <details style="margin-bottom: 12px;">
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">Kufanele ngiye nini {typeName}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={zuLinks(typeEditorial.whenToGo)} />
-        </details>
-        <details style="margin-bottom: 12px;">
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">Basebenza bobani {typeName}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={zuLinks(typeEditorial.staffing)} />
-        </details>
-        <details>
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">Lusebenza kanjani uhlelo lokuthunyelwa {typeName}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={zuLinks(typeEditorial.referralFlow)} />
-        </details>
-      </section>
     )}
 
     {isPrivate && !notCare && (

@@ -15,13 +15,11 @@ import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { execSync } from 'child_process';
 import * as cheerio from 'cheerio';
-import serviceBasis from '../src/data/service-basis.json';
 import sources from '../src/data/medical-sources.json';
 
 /** Pages in the source audit show sourced facts only: no FAQ or how-to steps (CLAUDE.md). */
 const AUDITED = new Set(sources.claims.flatMap((c) => c.pages));
 
-const KNOWN_PUBLIC = new Set(serviceBasis.status.public);
 
 const DIST = join(__dirname, '..', 'dist');
 
@@ -181,20 +179,13 @@ describe('FAQ schema compliance — facility pages', () => {
     expect(facilityPaths.length).toBeGreaterThanOrEqual(9);
   });
 
-  it('every sampled facility page has FAQPage JSON-LD', () => {
-    const missing: string[] = [];
-    for (const fp of facilityPaths) {
-      const $ = loadPage(fp);
-      const questions = extractFaqJsonLdQuestions($);
-      // Type FAQs describe public facilities, so a page appears here only if we know it is one.
-      const slug = fp.split('/').at(-1)!;
-      if (questions.length === 0 && KNOWN_PUBLIC.has(slug)) missing.push(fp);
-    }
-    expect(facilityPaths.some(fp => KNOWN_PUBLIC.has(fp.split('/').at(-1)!))).toBe(true);
-    expect(
-      missing,
-      `Facility pages missing FAQPage JSON-LD:\n${missing.join('\n')}`
-    ).toHaveLength(0);
+  // Until 2026-12-26 every public facility page carried generic "What is a clinic?" answers.
+  // They were unsourced, and told readers that hospitals turn away people without a letter.
+  it('no facility page carries the unsourced "what is a clinic/hospital" answers', () => {
+    const found = facilityPaths.filter((fp) =>
+      /What is a (clinic|hospital|community health|district|regional|tertiary)/i.test(loadPage(fp)('main').text())
+      || extractFaqJsonLdQuestions(loadPage(fp)).some((q) => /what is a/i.test(q)));
+    expect(found, `Generic answers on:\n${found.join('\n')}`).toHaveLength(0);
   });
 
   it('every JSON-LD FAQ question has a matching visible summary', () => {

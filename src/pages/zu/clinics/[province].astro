@@ -13,11 +13,9 @@
 import { own } from '../../../lib/own.mjs';
 import { recordedServices } from '../../../data/service-basis';
 import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
-import { withoutBackground } from '../../../lib/source-gate.mjs';
 import Base from '../../../layouts/Base.astro';
 import { facilities, providesService, serviceOnRecord, PROVINCES, SERVICE_MAP, provinceSlug } from '../../../data/helpers';
 import { registerByProvince, REGISTER_CHROME } from '../../../data/register-facilities';
-import { PROVINCE_EDITORIAL_ZU } from '../../../data/i18n/province-editorial.zu';
 import { typeLabelZu, servicePlainZu, zuHref, zuLinks } from '../../../data/i18n/zu';
 import { provincePaths } from '../../../data/pages/paths';
 import { translatedProvinces } from '../../../i18n/translated';
@@ -44,8 +42,6 @@ const serviceBreakdown = Object.keys(SERVICE_MAP).map(key => ({
   label: servicePlainZu(key),
   count: provFacilities.filter(f => serviceOnRecord(f, key)).length,
 })).filter(s => s.count > 0).sort((a, b) => b.count - a.count);
-
-const editorial = withoutBackground(PROVINCE_EDITORIAL_ZU[provinceName]) as (typeof PROVINCE_EDITORIAL_ZU)[string] | undefined;
 
 const twentyFourHour = provFacilities.filter(f => f.operating_hours?.is_24_hour);
 const SB = SERVICE_BASIS_CHROME.zu;
@@ -89,19 +85,6 @@ const faqJsonLd = {
   })),
 };
 
-const howToLd = {
-  '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: `Ungakuthola Kanjani Ukunakekelwa Kwezempilo Komphakathi e-${provinceName}`,
-  description: `Umhlahlandlela onezinyathelo wokuvakashela umtholampilo womphakathi e-${provinceName}, eNingizimu Afrika.`,
-  step: [
-    { '@type': 'HowToStep', name: 'Thola isikhungo', text: `Sebenzisa isithombi sokuthola imitholampilo ukuze uthole esinye sezikhungo ezingu-${own(provFacilities.length)} e-${provinceName}. Hlunga ngohlobo lwensizakalo uma udinga into ethile njengama-ARV noma ukunakekelwa kokubeletha.` },
-    { '@type': 'HowToStep', name: 'Bheka okufanele ukuphathe', text: 'Phatha umazisi wakho waseNingizimu Afrika noma ipasipoti, ikhadi lomtholampilo (uma unalo), nanoma yimuphi umuthi owusebenzisayo njengamanje. Fika ekuseni — imitholampilo eminingi isebenza ngendlela yokuthi ofike kuqala usizakala kuqala.' },
-    { '@type': 'HowToStep', name: 'Vakashela umtholampilo', text: 'Ngena nje kunoma yimuphi umtholampilo womphakathi — ayidingeki i-apotimende ekunakekelweni okuyisisekelo. Tshela umhlengikazi izimpawu zakho, uzokuhlola, akwelaphe noma akuthumele.' },
-    { '@type': 'HowToStep', name: 'Landela uma uthunyelwe', text: 'Uma umtholampilo ukuthumela esibhedlela, gcina incwadi yakho yokuthunyelwa. Izibhedlela zesifunda zidinga incwadi yokuthunyelwa evela emtholampilo oyisisekelo ngaphandle uma kuyisimo esiphuthumayo.' },
-  ],
-};
-
 const guideLinks = [
   { title: 'Ungawuthola Kanjani Umtholampilo Oseduze Nawe', slug: 'find-nearest-clinic' },
   { title: 'Okufanele Ukwenze Esimweni Esiphuthumayo Sezempilo', slug: 'medical-emergency-guide' },
@@ -114,7 +97,7 @@ const guideLinks = [
 <Base
   title={`Imitholampilo Yomphakathi e-${provinceName} — Clinic Finder SA`}
   description={`Thola imitholampilo nezibhedlela ezingu-${own(provFacilities.length)} e-${provinceName}, eNingizimu Afrika. Hlunga ngama-ARV, ukubeletha, ukwelashwa kwe-TB, nezinsizakalo eziphuthumayo.`}
-  jsonLd={[breadcrumbLd, faqJsonLd, howToLd]}
+  jsonLd={[breadcrumbLd, faqJsonLd]}
 >
   <div class="container" style="padding: 32px 0;">
     <nav style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
@@ -129,13 +112,7 @@ const guideLinks = [
       </p>
     )}
 
-    {editorial && (
-      <section style="margin-bottom: 32px; line-height: 1.7;">
-        <div style="max-width: 720px; color: var(--text); font-size: 0.95rem;">
-          <p set:html={zuLinks(editorial.intro)} />
-        </div>
-      </section>
-    )}
+    <div data-facts-here></div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;">
       {Object.entries(typeBreakdown).map(([type, count]) => (
@@ -151,94 +128,6 @@ const guideLinks = [
         ))}
       </div>
     </details>
-
-    {editorial && (
-      <section style="background: var(--bg-alt); border-radius: var(--radius); padding: 24px; margin-bottom: 32px;">
-        <h2 style="font-size: 1.15rem; margin-bottom: 16px; color: var(--primary-dark);">Amathiphu ezempilo e-{provinceName}</h2>
-        <div style="display: grid; gap: 16px;">
-          {editorial.healthTips.map(tip => (
-            <div>
-              <strong style="font-size: 0.95rem;">{tip.title}</strong>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; line-height: 1.6;" set:html={zuLinks(tip.text)} />
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {editorial && (
-      <section style="border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 32px;">
-        <h2 style="font-size: 1.15rem; margin-bottom: 16px; color: var(--primary-dark);">Okufanele ukuphathe emtholampilo womphakathi</h2>
-        <ol style="list-style: none; padding: 0; display: grid; gap: 12px;">
-          {editorial.whatToBring.map((item, i) => (
-            <li style="display: flex; gap: 12px; font-size: 0.9rem;">
-              <span style="flex-shrink: 0; width: 24px; height: 24px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">{i + 1}</span>
-              <div>
-                <strong>{item.item}</strong>
-                <p style="color: var(--text-muted); margin-top: 2px; line-height: 1.5;">{item.note}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )}
-
-    {editorial?.contacts && (
-      <section style="background: var(--bg-alt); border-radius: var(--radius); padding: 24px; margin-bottom: 32px;">
-        <h2 style="font-size: 1.15rem; margin-bottom: 16px; color: var(--primary-dark);">Iziphuthumayo nabantu ongabathinta emnyangweni wezempilo</h2>
-        <div style="display: grid; gap: 10px; font-size: 0.9rem;">
-          <div style="display: flex; gap: 12px; align-items: flex-start;">
-            <strong style="min-width: 140px; color: var(--text-muted); flex-shrink: 0;">I-ambulensi:</strong>
-            <span><a href={`tel:${editorial.contacts.ambulance}`}>{editorial.contacts.ambulance}</a> (inombolo kazwelonke)</span>
-          </div>
-          <div style="display: flex; gap: 12px; align-items: flex-start;">
-            <strong style="min-width: 140px; color: var(--text-muted); flex-shrink: 0;">Umnyango wezempilo:</strong>
-            <span>{editorial.contacts.healthDeptName} — <a href={`tel:${editorial.contacts.healthDeptPhone.replace(/\s/g, '')}`}>{editorial.contacts.healthDeptPhone}</a></span>
-          </div>
-          {editorial.contacts.crisisLine && (
-            <div style="display: flex; gap: 12px; align-items: flex-start;">
-              <strong style="min-width: 140px; color: var(--text-muted); flex-shrink: 0;">Ucingo losizo:</strong>
-              <span>{editorial.contacts.crisisLine}</span>
-            </div>
-          )}
-          {editorial.contacts.complaintsLine && (
-            <div style="display: flex; gap: 12px; align-items: flex-start;">
-              <strong style="min-width: 140px; color: var(--text-muted); flex-shrink: 0;">Izikhalazo:</strong>
-              <span><a href={`tel:${editorial.contacts.complaintsLine.replace(/\s/g, '')}`}>{editorial.contacts.complaintsLine}</a> (amalungelo eziguli nezikhalazo ngezinsizakalo)</span>
-            </div>
-          )}
-          <div style="display: flex; gap: 12px; align-items: flex-start;">
-            <strong style="min-width: 140px; color: var(--text-muted); flex-shrink: 0;">Kunoma yiluphi ucingo lwesandla:</strong>
-            <span><a href="tel:112">112</a> (iziphuthumayo)</span>
-          </div>
-        </div>
-      </section>
-    )}
-
-    {editorial?.districtHighlights && editorial.districtHighlights.length > 0 && (
-      <section style="margin-bottom: 32px;">
-        <h2 style="font-size: 1.15rem; margin-bottom: 16px; color: var(--primary-dark);">Izifunda zezempilo e-{provinceName}</h2>
-        <div style="display: grid; gap: 16px;">
-          {editorial.districtHighlights.map(d => (
-            <div style="border-left: 3px solid var(--primary); padding-left: 16px;">
-              <strong style="font-size: 0.95rem;">{d.name}</strong>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; line-height: 1.6;">{d.context}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {editorial?.deepDive && editorial.deepDive.length > 0 && (
-      <section style="margin-bottom: 32px; max-width: 720px;">
-        {editorial.deepDive.map(section => (
-          <div style="margin-bottom: 28px;">
-            <h2 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark);">{section.heading}</h2>
-            <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text);" set:html={zuLinks(section.body)} />
-          </div>
-        ))}
-      </section>
-    )}
 
     <section style="margin-bottom: 32px;">
       <h2 style="font-size: 1.15rem; margin-bottom: 12px;">Imihlahlandlela Ewusizo</h2>

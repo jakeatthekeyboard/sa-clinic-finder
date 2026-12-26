@@ -1,6 +1,6 @@
 ---
 name: site-keeper
-description: Autonomous ClinicFinder site maintenance — health checks + editorial deepening (province intros, guides, service pages). Self-throttles via keeper-log.json.
+description: Autonomous ClinicFinder site maintenance — health checks, facility register refresh and internal links. Never writes unsourced medical text. Self-throttles via keeper-log.json.
 user_invocable: true
 ---
 
@@ -71,27 +71,19 @@ it to our facilities by name and location, and diffs it against last month's cop
      closed, changed_linked.
 3. Exit code 1 means a NEW possible closure — that is the TODO above, not a failed run.
 
-### 3. Province Editorial Intros (if < 9 provinces have intros)
+### 3. Medical and facility text: never write it without a source
 
-Check `src/data/province-editorial.ts` for which provinces have editorial content. Write intros for provinces that lack them. Each intro: 2-3 paragraphs covering healthcare infrastructure, key hospitals, clinic density, and access challenges specific to that province. Use real data from facilities.json.
+Do NOT write province intros, guides, tips, waiting times, opening hours, "what to bring"
+lists or any other health or facility text from general knowledge. `CLAUDE.md` has the hard
+rule. Until 2026-12-26 this section asked for exactly that text, and about half of what was
+checked proved wrong.
 
-### 4. Guide Articles (rotating)
+The only way to add a medical fact is an entry in `src/data/medical-sources.json`: the
+statement in three languages, the official page, the exact words quoted from it, and the date
+you read it. If you did not open the source in this run, do not add the fact. Never add
+sentences to `data/source-backlog.json`. Skipping this task is always acceptable.
 
-Check `src/pages/guides/` for existing guides. Write new guides on topics relevant to SA public healthcare users:
-- How to find your nearest clinic
-- Emergency vs non-emergency: where to go
-- Children's vaccination schedule explained
-- Chronic medication collection (CCMDD)
-- TB treatment process
-- Mental health services access
-
-Only write 1 guide per run. Skip if all planned topics are covered.
-
-### 5. Service Page Depth
-
-Check `src/pages/services/` pages for content quality. Add editorial depth where pages are thin — real facility counts by province, wait time expectations, what documents to bring, common questions.
-
-### 6. Internal Linking Audit
+### 4. Internal Linking Audit
 
 Check that province pages link to relevant guides, guides link back to province/service pages, and the search page is accessible from all key pages.
 
@@ -120,7 +112,6 @@ the commit message describes only the data fix. A second run the same week nearl
 a working copy that would have deleted another session's edit.
 
 Files this keeper typically writes (stage only the ones you actually changed this run):
-- `src/data/province-editorial.ts`, `src/data/cities.json`
 - `ops/keeper-log.json` — the run log
 
 ```bash
@@ -262,7 +253,7 @@ only way anyone can see it: a fabricated 103 is precisely what hid 98 days of co
   "internal_links_added": 0,
   "editorial_sections_added": 0,
   "content_actions": [
-    {"type": "editorial_deep_dive", "path": "/province/gauteng", "description": "CCMDD pickup-point context"}
+    {"type": "data_correction", "path": "/clinics/gauteng", "description": "Refreshed register links"}
   ],
   "issues": [],
   "checks": [],

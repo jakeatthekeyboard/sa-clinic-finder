@@ -10,46 +10,6 @@ const provinceStats = PROVINCES.map(p => ({
   count: facilities.filter(f => f.province === p).length,
 }));
 
-const faqs = [
-  {
-    question: 'Are public clinics in South Africa free?',
-    answer: 'Yes. Under the National Health Act, public clinics and community health centres must provide free primary health care to all persons, whatever their nationality. The only exceptions are members of a medical aid scheme (and their dependants) and people receiving compensation for an occupational disease. This includes consultations, basic medication, HIV testing, TB treatment, immunisations, family planning, and antenatal care. You do not need medical aid. Hospital visits may charge a means-tested fee, but emergency treatment is never refused.',
-  },
-  {
-    question: 'What services do public clinics offer?',
-    answer: 'Public clinics provide primary healthcare including chronic medication (blood pressure, diabetes, epilepsy), HIV testing and ARV treatment, TB screening and treatment, maternity and antenatal care, immunisations for children, family planning, dental care, mental health services, and child health (growth monitoring, nutrition support). Not every clinic offers every service — use Clinic Finder SA to check what is available at a specific facility.',
-  },
-  {
-    question: 'Do I need an appointment to visit a public clinic?',
-    answer: 'Most public clinics operate on a walk-in basis — no appointment needed. Arrive early (before 07:00 if possible) to avoid long queues. Some services like dental care and mental health counselling may require an appointment or referral. Chronic medication patients can sometimes book specific collection times through the CCMDD programme.',
-  },
-  {
-    question: 'What are the operating hours of public clinics?',
-    answer: 'Standard clinic hours are Monday to Friday, 07:00 to 16:00. Some clinics extend hours to 19:00. Community health centres and district hospitals typically offer 24-hour services including emergency care. Check the specific facility page on Clinic Finder SA to see if it is open 24 hours.',
-  },
-  {
-    question: 'Can foreign nationals use public clinics in South Africa?',
-    answer: 'Yes. Emergency medical treatment cannot be refused regardless of nationality or documentation status. Primary health care at public clinics is free for all persons under the National Health Act, not only for citizens. Children under 6, pregnant women, and people with notifiable conditions (like TB) are entitled to free treatment. Some provinces charge foreign nationals for hospital care, so ask at reception if a clinic refers you to a hospital. Bring your passport, asylum permit, or refugee status documentation.',
-  },
-  {
-    question: 'What should I bring to a clinic visit?',
-    answer: 'Bring your South African ID or passport, your green clinic card (patient-held record), and any current medication you are taking. For children under 5, bring the Road to Health booklet. If you are visiting a hospital rather than a primary clinic, you will usually need a referral letter from a clinic. Pregnant women should bring their maternity case record after the first antenatal visit.',
-  },
-];
-
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map(faq => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
-
 const webSiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -79,7 +39,7 @@ const datasetJsonLd = {
 <Base
   title="Clinic Finder SA — Find Your Nearest Public Clinic or Hospital"
   description={`Search ${own(totalFacilities)} clinics and hospitals across South Africa. Filter by province, services like ARVs, maternity, TB treatment, and get directions.`}
-  jsonLd={[faqJsonLd, webSiteJsonLd, datasetJsonLd]}
+  jsonLd={[webSiteJsonLd, datasetJsonLd]}
 >
   <section style="background: var(--primary); color: #fff; padding: 48px 0 40px;">
     <div class="container" style="text-align: center;">
@@ -158,23 +118,8 @@ const datasetJsonLd = {
     </div>
   </section>
 
-  <section style="background: var(--bg-alt); padding: 40px 0;">
-    <div class="container">
-      <h2 style="font-size: 1.3rem; margin-bottom: 24px;">Frequently Asked Questions</h2>
-      <div style="max-width: 720px; display: grid; gap: 20px;">
-        {faqs.map(faq => (
-          <details style="border: 1px solid var(--border); border-radius: var(--radius); padding: 0;">
-            <summary style="cursor: pointer; font-weight: 600; font-size: 0.95rem; padding: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-              {faq.question}
-              <span style="font-size: 1.2rem; color: var(--text-muted); flex-shrink: 0; margin-left: 12px;">+</span>
-            </summary>
-            <div style="padding: 0 16px 16px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.7;">
-              {faq.answer}
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
+  <section class="container" style="padding: 0 0 40px;">
+    <div data-facts-here></div>
   </section>
 
   <section style="padding: 40px 0;">
@@ -184,19 +129,15 @@ const datasetJsonLd = {
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 16px;">
         <a href="/guides/how-to-get-arvs" class="card" style="text-decoration: none; color: var(--text);">
           <strong>How to Get ARVs</strong>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Same-day initiation, what to bring, follow-up visits</div>
         </a>
         <a href="/guides/tb-treatment-what-to-expect" class="card" style="text-decoration: none; color: var(--text);">
           <strong>TB Treatment</strong>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Diagnosis, 6-month regimen, DOTS, side effects</div>
         </a>
         <a href="/guides/free-maternity-care" class="card" style="text-decoration: none; color: var(--text);">
           <strong>Free Maternity Care</strong>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Antenatal visits, delivery, postnatal care</div>
         </a>
         <a href="/guides/medical-emergency-guide" class="card" style="text-decoration: none; color: var(--text);">
           <strong>Medical Emergencies</strong>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Who to call, where to go, your rights</div>
         </a>
       </div>
       <a href="/guides" style="font-size: 0.9rem; font-weight: 600;">Browse all guides &rarr;</a>
@@ -207,8 +148,7 @@ const datasetJsonLd = {
     <div class="container">
       <h2 style="font-size: 1.3rem; margin-bottom: 16px;">About Clinic Finder SA</h2>
       <div style="max-width: 640px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-        <p>84% of South Africans rely on the public health system. Finding the right clinic should not be hard.</p>
-        <p style="margin-top: 12px;">Clinic Finder SA is a free, independent directory of public clinics and hospitals. We show you what services are available, where the facility is, and how to get there — on any phone, using minimal data.</p>
+        <p style="margin-top: 12px;">Clinic Finder SA is a free, independent directory of public clinics and hospitals. We show you which services are on record, where the facility is, and how to get there — on any phone, using minimal data.</p>
         <p style="margin-top: 12px;">We are not affiliated with any government department. Our data comes from OpenStreetMap and the Humanitarian Data Exchange. We have not checked every listing with the facility, so phone before you travel.</p>
         <p style="margin-top: 12px;"><a href="/guide">Learn how to use this site</a> — search, browse, filter, get directions, and share on WhatsApp.</p>
       </div>

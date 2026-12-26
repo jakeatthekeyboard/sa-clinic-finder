@@ -37,16 +37,19 @@ describe('source gate', () => {
 
 /** Written out, so removing a page's last claim fails here instead of republishing its old text. */
 const AUDITED = [
-  'guides/child-immunisation-schedule', 'guides/free-maternity-care', 'guides/hiv-testing-guide',
-  'guides/how-to-get-arvs', 'guides/medical-emergency-guide', 'guides/tb-treatment-what-to-expect',
-  'services/arvs', 'services/child-health', 'services/emergency', 'services/hiv-testing',
-  'services/immunisation', 'services/maternity', 'services/tb',
+  'guides/ccmdd-chronic-meds-pickup', 'guides/child-immunisation-schedule', 'guides/chronic-medication-management',
+  'guides/dental-care-public-clinics', 'guides/family-planning-contraception', 'guides/find-nearest-clinic',
+  'guides/free-maternity-care', 'guides/hiv-testing-guide', 'guides/hospital-referral-system',
+  'guides/how-to-get-arvs', 'guides/medical-emergency-guide', 'guides/mental-health-services',
+  'guides/tb-treatment-what-to-expect', 'services/arvs', 'services/child-health',
+  'services/chronic-medication', 'services/dental', 'services/emergency', 'services/family-planning',
+  'services/hiv-testing', 'services/immunisation', 'services/maternity', 'services/mental-health', 'services/tb',
 ];
 const facts = (s: string) => (s.match(/<section data-sourced-facts/g) || []).length;
 
 describe('built pages', () => {
   it('the audited page list matches medical-sources.json', () => {
-    expect([...new Set(sources.claims.flatMap((c) => c.pages))].sort()).toEqual(AUDITED);
+    expect([...new Set(sources.claims.flatMap((c) => c.pages))].filter((p) => /^(guides|services)\//.test(p)).sort()).toEqual(AUDITED);
   });
   it('every guide says what has and has not been checked', () => {
     for (const dir of ['', 'xh/', 'zu/']) {

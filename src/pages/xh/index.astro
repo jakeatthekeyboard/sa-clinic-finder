@@ -35,46 +35,6 @@ const SERVICE_PLAIN_XH: Record<string, string> = {
   hiv_testing: 'Uvavanyo lwe-HIV',
 };
 
-const faqs = [
-  {
-    question: 'Ngaba iikliniki zikarhulumente eMzantsi Afrika zisimahla?',
-    answer: 'Ewe. Zonke iinkonzo zempilo zoqala kwiikliniki zikarhulumente zisimahla kubo bonke abantu, kuquka nabantu bamanye amazwe, ngaphandle kwabo bane-medical aid. Oku kubandakanya ukubonana nomongikazi, amayeza asisiseko, uvavanyo lwe-HIV, unyango lwe-TB, izitofu zokugonya, ucwangciso losapho, kunye nokhathalelo lwabakhulelweyo. Akufuneki ube ne-medical aid. Izibhedlele zinokukubiza imali exhomekeke kwingeniso yakho, kodwa unyango olungxamisekileyo alusoze lwaliwe.',
-  },
-  {
-    question: 'Zeziphi iinkonzo ezifumaneka kwiikliniki zikarhulumente?',
-    answer: 'Iikliniki zikarhulumente zinika ukhathalelo lwempilo lokuqala oluquka amayeza aqhubekayo (uxinzelelo lwegazi, iswekile, isifo sokuwa), uvavanyo lwe-HIV nonyango lwee-ARV, ukujongwa nokunyangwa kwe-TB, ukhathalelo lwabakhulelweyo nolokuzala, izitofu zokugonya zabantwana, ucwangciso losapho, unyango lwamazinyo, iinkonzo zempilo yengqondo, kunye nempilo yomntwana (ukujongwa kokukhula, uncedo lwesondlo). Ayizizo zonke iikliniki ezinika zonke iinkonzo — sebenzisa i-Clinic Finder SA ukujonga ukuba yintoni efumanekayo kwiziko elithile.',
-  },
-  {
-    question: 'Ngaba ndifuna i-appointment ukuya ekliniki karhulumente?',
-    answer: 'Uninzi lweekliniki zikarhulumente lusebenza ngokungena nje — akufuneki i-appointment. Fika kwangethuba (phambi ko-07:00 ukuba kunokwenzeka) ukuze uphephe imigca emide. Ezinye iinkonzo ezinjengonyango lwamazinyo nokucetyiswa kwempilo yengqondo zinokufuna i-appointment okanye incwadi yokuthunyelwa. Abaguli abasela amayeza aqhubekayo bangakwazi ngamanye amaxesha ukubhukisha amaxesha athile okulanda amayeza ngenkqubo ye-CCMDD.',
-  },
-  {
-    question: 'Ngawaphi amaxesha okuvula kwiikliniki zikarhulumente?',
-    answer: 'Amaxesha aqhelekileyo eekliniki nguMvulo ukuya kuLwesihlanu, 07:00 ukuya ku-16:00. Ezinye iikliniki zolula ixesha zize kuvala ngo-19:00. Amaziko empilo ekuhlaleni nezibhedlele zesithili zidla ngokusebenza iiyure ezingama-24 kubandakanya nonyango olungxamisekileyo. Jonga iphepha leziko elithile kwi-Clinic Finder SA ukubona ukuba livulile na iiyure ezingama-24.',
-  },
-  {
-    question: 'Ngaba abantu bamanye amazwe bangazisebenzisa iikliniki zikarhulumente eMzantsi Afrika?',
-    answer: 'Ewe. Unyango olungxamisekileyo alunakwaliwa nokuba ungowaliphi ilizwe okanye unawaphi amaxwebhu. Abantwana abangaphantsi kweminyaka emi-6, abafazi abakhulelweyo, kunye nabantu abanezifo ezimele zixelwe (njenge-TB) banelungelo lonyango lwasimahla. Iinkonzo zempilo zoqala kwiikliniki zisimahla nakubantu bamanye amazwe. Ezinye izibhedlele zinokubiza abantu bamanye amazwe, ngoko buza xa uthunyelwa esibhedlele. Yiza nepasipoti yakho, imvume yokukhusela, okanye amaxwebhu obumbacu.',
-  },
-  {
-    question: 'Ndimele ndize nantoni xa ndisiya ekliniki?',
-    answer: 'Yiza ne-ID yakho yaseMzantsi Afrika okanye ipasipoti, ikhadi lakho eliluhlaza lekliniki (irekhodi eliphathwa nguwe), kunye nawo nawaphi na amayeza owaselayo ngoku. Kubantwana abangaphantsi kweminyaka emi-5, yiza nencwadi ye-Road to Health. Ukuba uya esibhedlele endaweni yekliniki yoqala, uya kufuna incwadi yokuthunyelwa evela ekliniki. Abafazi abakhulelweyo mabeze nerekhodi labo lokukhulelwa emva kotyelelo lokuqala.',
-  },
-];
-
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map(faq => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
-
 const webSiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -104,7 +64,7 @@ const datasetJsonLd = {
 <Base
   title="Clinic Finder SA — Fumana Ikliniki Karhulumente Ekufuphi Nawe"
   description={`Khangela iikliniki nezibhedlele ezingama-${own(totalFacilities)} kuwo wonke uMzantsi Afrika. Hlela ngephondo, ngeenkonzo ezinjenge-ARV, ukuzala umntwana, unyango lwe-TB, uze ufumane ulwalathiso.`}
-  jsonLd={[faqJsonLd, webSiteJsonLd, datasetJsonLd]}
+  jsonLd={[webSiteJsonLd, datasetJsonLd]}
 >
   <section style="background: var(--primary); color: #fff; padding: 48px 0 40px;">
     <div class="container" style="text-align: center;">
@@ -183,23 +143,8 @@ const datasetJsonLd = {
     </div>
   </section>
 
-  <section style="background: var(--bg-alt); padding: 40px 0;">
-    <div class="container">
-      <h2 style="font-size: 1.3rem; margin-bottom: 24px;">Imibuzo Ebuzwa Rhoqo</h2>
-      <div style="max-width: 720px; display: grid; gap: 20px;">
-        {faqs.map(faq => (
-          <details style="border: 1px solid var(--border); border-radius: var(--radius); padding: 0;">
-            <summary style="cursor: pointer; font-weight: 600; font-size: 0.95rem; padding: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-              {faq.question}
-              <span style="font-size: 1.2rem; color: var(--text-muted); flex-shrink: 0; margin-left: 12px;">+</span>
-            </summary>
-            <div style="padding: 0 16px 16px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.7;">
-              {faq.answer}
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
+  <section class="container" style="padding: 0 0 40px;">
+    <div data-facts-here></div>
   </section>
 
   <section style="padding: 40px 0;">
@@ -209,19 +154,15 @@ const datasetJsonLd = {
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 16px;">
         <a href={L('/guides/how-to-get-arvs')} class="card" style="text-decoration: none; color: var(--text);">
           <strong>Indlela Yokufumana Ii-ARV</strong>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Ukuqala ngayo loo mini, into omawuze nayo, utyelelo lokulandelela</div>
         </a>
         <a href={L('/guides/tb-treatment-what-to-expect')} class="card" style="text-decoration: none; color: var(--text);">
           <strong>Unyango lwe-TB</strong>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Ukufunyaniswa, unyango lweenyanga ezi-6, i-DOTS, iziphumo ezingafunwayo</div>
         </a>
         <a href={L('/guides/free-maternity-care')} class="card" style="text-decoration: none; color: var(--text);">
           <strong>Ukhathalelo Lwasimahla Lokukhulelwa</strong>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Utyelelo lwangaphambi kokubeleka, ukubeleka, ukhathalelo emva kokubeleka</div>
         </a>
         <a href={L('/guides/medical-emergency-guide')} class="card" style="text-decoration: none; color: var(--text);">
           <strong>Iingxaki Ezingxamisekileyo Zempilo</strong>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Umawufowunele bani, umawuye phi, amalungelo akho</div>
         </a>
       </div>
       <a href={L('/guides')} style="font-size: 0.9rem; font-weight: 600;">Jonga zonke izikhokelo &rarr;</a>
@@ -232,8 +173,7 @@ const datasetJsonLd = {
     <div class="container">
       <h2 style="font-size: 1.3rem; margin-bottom: 16px;">Malunga ne-Clinic Finder SA</h2>
       <div style="max-width: 640px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-        <p>Abemi boMzantsi Afrika abangama-84% baxhomekeke kwinkqubo yempilo karhulumente. Ukufumana ikliniki efanelekileyo akufanelanga kube nzima.</p>
-        <p style="margin-top: 12px;">I-Clinic Finder SA luluhlu lwasimahla, oluzimeleyo, lweekliniki nezibhedlele zikarhulumente. Sikubonisa iinkonzo ezikhoyo, ukuba liphi eli ziko, nendlela yokufika khona — nakweyiphi na ifowuni, kusetyenziswa idatha encinci.</p>
+        <p style="margin-top: 12px;">I-Clinic Finder SA luluhlu lwasimahla, oluzimeleyo, lweekliniki nezibhedlele zikarhulumente. Sikubonisa iinkonzo ezirekhodiweyo, ukuba liphi eli ziko, nendlela yokufika khona — nakweyiphi na ifowuni, kusetyenziswa idatha encinci.</p>
         <p style="margin-top: 12px;">Asinabudlelwane naliphi na isebe likarhulumente. Idatha yethu ivela kwa-OpenStreetMap nakwi-Humanitarian Data Exchange. Asikhange siqinisekise lonke uluhlu namaziko, ngoko fowuna phambi kokuba uhambe.</p>
         <p style="margin-top: 12px;"><a href="/guide">Funda indlela yokusebenzisa eli phepha</a> — khangela, jonga, hlela, fumana ulwalathiso, uze wabelane nge-WhatsApp.</p>
       </div>

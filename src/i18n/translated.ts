@@ -15,7 +15,7 @@ import { provinceSlug, SERVICE_MAP, allFacilityRecords } from '../data/helpers';
  *     page shipping under a disclaimer that claims it was translated.
  *
  * FAMILIES, not a path list. The site has ~1,000 facility pages generated from
- * facility metadata plus the facility-type editorial and the shared UI strings — so a
+ * facility metadata plus the shared UI strings — so a
  * locale earns the whole facility family at once, when those shared sources are
  * translated, not one entry per facility. Enumerating 1,000 paths per locale by hand
  * would rot the moment a facility is added to the OSM extract.
@@ -27,12 +27,12 @@ import { provinceSlug, SERVICE_MAP, allFacilityRecords } from '../data/helpers';
 export interface LocaleCoverage {
   /** Exact canonical English paths: static pages, guides, index pages. */
   paths: string[];
-  /** Province names (not slugs) whose PROVINCE_EDITORIAL is translated. */
+  /** Province names (not slugs) whose page is translated. */
   provinces: string[];
   /** Service keys (SERVICE_MAP keys) whose SERVICE_EDITORIAL is translated. */
   services: string[];
   /**
-   * True once the facility-type editorial, the generated facility editorial and the
+   * True once the generated facility editorial and the
    * facility-page UI strings are all translated. Unlocks the whole /clinics/<p>/<slug>
    * family for this locale — see the note above on why this is a flag, not a list.
    */
@@ -72,8 +72,8 @@ export const COVERAGE: Record<Exclude<Locale, 'en'>, LocaleCoverage> = {
       '/guide',
       '/how-this-site-is-made',
     ],
-    // All 9. PROVINCE_EDITORIAL is translated in full in
-    // src/data/i18n/province-editorial.xh.ts, so every province page may ship.
+    // All 9. The sourced facts on them are in all three languages in
+    // src/data/medical-sources.json, so every province page may ship.
     // NAMES, not slugs — these are the data join key (see provinceSlug below).
     provinces: [
       'Eastern Cape',
@@ -107,8 +107,7 @@ export const COVERAGE: Record<Exclude<Locale, 'en'>, LocaleCoverage> = {
       'immunisation',
       'hiv_testing',
     ],
-    // The three sources a facility page renders from are all translated:
-    // src/data/i18n/facility-types-editorial.xh.ts (the referral-hierarchy editorial),
+    // The two sources a facility page renders from are both translated:
     // src/data/facility-editorial.ts (the facility description, all three languages in one
     // file) and the facility-page UI strings in the route itself.
     // Per the note above this is a FAMILY flag, not a list — the locale earns all ~1,000
@@ -172,8 +171,7 @@ export const COVERAGE: Record<Exclude<Locale, 'en'>, LocaleCoverage> = {
       'immunisation',
       'hiv_testing',
     ],
-    // The three sources a facility page renders from are all translated:
-    // src/data/i18n/facility-types-editorial.zu.ts (the referral-hierarchy editorial),
+    // The two sources a facility page renders from are both translated:
     // src/data/facility-editorial.ts (the facility description, all three languages in one
     // file) and the facility-page UI strings in the route itself.
     // Per the note above this is a FAMILY flag, not a list — the locale earns all ~1,000

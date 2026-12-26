@@ -45,6 +45,9 @@ Ten other pages carried invented queue times, taxi directions and staffing.
   as the audit queue. On a page named in a claim's `pages`, none of the old medical text is
   published, only the sourced claims: the 2026-12-26 audit found about half the checked
   claims contradicted by the official source. **Text in the source files is not evidence: never copy it elsewhere.**
+- A listing page (home, `clinics`, `services`, provinces) shows sourced facts where its template
+  has `<div data-facts-here></div>`. The build fails if that page has no facts, so never remove
+  the facts for a page without removing the placeholder.
 - `tools/source-check.py` blocks a push that adds an unsourced figure. Never add sentences
   to `data/source-backlog.json` to get past it. The gate reads digits only, so a figure in
   words ("two weeks") and claims without figures still need you to apply this rule.

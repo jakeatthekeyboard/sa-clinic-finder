@@ -19,7 +19,6 @@
 import Base from '../../../../layouts/Base.astro';
 import { SERVICE_MAP, nearbyFacilities, mapsUrl, whatsappShareUrl } from '../../../../data/helpers';
 import { generateFacilityEditorial } from '../../../../data/facility-editorial';
-import { getFacilityTypeEditorialXh } from '../../../../data/i18n/facility-types-editorial.xh';
 import { typeLabelXh, servicePlainXh, serviceLabelXh } from '../../../../data/i18n/labels.xh';
 import { facilityPaths } from '../../../../data/pages/paths';
 import { facilitiesTranslated } from '../../../../i18n/translated';
@@ -122,7 +121,6 @@ const adminName = !notCare && !notInSA ? administrativeName(facility.slug) : nul
 const adminNameWhat = adminName ? adminNameWhatXh(facility.slug) : null;
 const notInSAWhat = notInSA ? outsideSaWhatXh(facility.slug) : null;
 const notInSASummary = firstSentence(notInSAWhat);
-const typeEditorial = status !== 'public' || notCare || notInSA ? null : getFacilityTypeEditorialXh(facility.type);
 const describe = (keys: string[]) => keys
   .map(k => ({ key: k, ...SERVICE_MAP[k] }))
   .filter(s => s.plain)
@@ -190,22 +188,6 @@ const breadcrumbLd = {
   ],
 };
 
-// Iprozi ye-FACILITY_TYPE_EDITORIAL iphethe amakhonkco e-<a href="/guides/…"> angaphakathi.
-// Iphepha elirendiweyo liwakhupha njenge-HTML (set:html ngezantsi); umbhalo wempendulo
-// ye-FAQ ye-schema.org kufuneka ucace, ngoko sisusa iithegi apha endaweni yokuthumela
-// imarkup kwidatha eyakhiweyo.
-const plain = (s: string) => s.replace(/<[^>]+>/g, '');
-
-const faqLd = typeEditorial ? {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: `Mandiye nini kwi-${typeNameLower}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.whenToGo) } },
-    { '@type': 'Question', name: `Ngoobani abasebenzi abasebenza kwi-${typeNameLower}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.staffing) } },
-    { '@type': 'Question', name: `Isebenza njani inkqubo yokuthunyelwa kwi-${typeNameLower}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.referralFlow) } },
-  ],
-} : null;
-
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': notCare ? 'LocalBusiness' : ['MedicalClinic', 'LocalBusiness'],
@@ -268,7 +250,7 @@ const jsonLd = {
       : `I-${facility.name} yi-${typeNameLower} e-${facility.province}.`
         + (activeServices.length ? ` Iinkonzo: ${activeServices.slice(0, 5).map(s => s.plain).join(', ')}.` : ` ${SB.metaNone}`))
     + ' Fumana ulwalathiso neenkcukacha zoqhagamshelwano.'}
-  jsonLd={[breadcrumbLd, jsonLd, ...(faqLd ? [faqLd] : [])]}
+  jsonLd={[breadcrumbLd, jsonLd]}
   noindex={Boolean(withheldReason)}
 >
   <div class="container" style="padding: 32px 0;">
@@ -447,25 +429,6 @@ const jsonLd = {
         </div>
       )}
     </section>
-    )}
-
-    {typeEditorial && (
-      <section style="margin-bottom: 32px;">
-        <h2 style="font-size: 1.1rem; margin-bottom: 12px;">Iyintoni i-{typeNameLower}?</h2>
-        <p style="font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px;" set:html={LH(typeEditorial.description)} />
-        <details style="margin-bottom: 12px;">
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">Mandiye nini kwi-{typeNameLower}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={LH(typeEditorial.whenToGo)} />
-        </details>
-        <details style="margin-bottom: 12px;">
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">Ngoobani abasebenzi abasebenza kwi-{typeNameLower}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={LH(typeEditorial.staffing)} />
-        </details>
-        <details>
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">Isebenza njani inkqubo yokuthunyelwa kwi-{typeNameLower}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={LH(typeEditorial.referralFlow)} />
-        </details>
-      </section>
     )}
 
     {isPrivate && !notCare && (

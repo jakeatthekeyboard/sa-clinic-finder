@@ -21,7 +21,9 @@ const NOTICE = {
  * official source, many with no figure in them. On these pages none of the old medical text
  * is published. The reader gets only the sourced facts from medical-sources.json.
  */
-const AUDITED = new Set(sources.claims.flatMap((c) => c.pages));
+const AUDITED = new Set(sources.claims.flatMap((c) => c.pages).filter((p) => /^(guides|services)\//.test(p)));
+/** Listing pages (home, provinces, services) keep their own text and show their facts at [data-facts-here]. */
+const TRANSLATED = { xh: 'Iinyaniso ziguqulelwe zisuka esiNgesini ngekhompyutha: <a href="{en}">isiNgesi sesona siqinisekisiweyo</a>.', zu: 'Amaqiniso ahunyushwe esuselwa esiNgisini ngekhompyutha: <a href="{en}">isiNgisi yiso esihloliwe</a>.' };
 const FACTS = {
   en: { urgent: 'Get help now', facts: 'What the official guidelines say', source: 'Source', checked: 'checked', notice: 'Every medical fact on this page has an official source, linked beside it. We removed the older text because we had not checked it, so this page does not cover everything. Ask a nurse or doctor about your own care.', desc: 'Facts from official South African health guidelines, each with its source, and facilities by province.' },
   xh: { urgent: 'Fumana uncedo ngoku', facts: 'Okuthethwa zizikhokelo ezisemthethweni', source: 'Umthombo', checked: 'ijongwe', notice: 'Yonke inyaniso yonyango kweli phepha inomthombo osemthethweni, odityaniswe ecaleni kwayo. Siwususile umbhalo omdala kuba besingawuqinisekisanga, ngoko eli phepha aliquki yonke into. Iinyaniso ziguqulelwe zisuka esiNgesini ngekhompyutha: <a href="{en}">isiNgesi sesona siqinisekisiweyo</a>. Buza umongikazi okanye ugqirha ngonyango lwakho.', desc: 'Iinyaniso ezivela kwizikhokelo zempilo ezisemthethweni zaseMzantsi Afrika, nganye inomthombo wayo, namaziko ngephondo.' },
@@ -116,7 +118,7 @@ export function gatePage(html, lang, page = '') {
     if (JSON.stringify(JSON.parse(was)) !== now) $(s).text(now);
   });
 
-  const slug = page.replace(/^\/(?:xh|zu)(?=\/)/, '').replace(/^\/|\/$/g, '');
+  const slug = page.replace(/^\/(?:xh|zu)(?=\/|$)/, '').replace(/^\/|\/$/g, '');
   // "lastReviewed" says a person reviewed the page. Nobody recorded that.
   $('script[type="application/ld+json"]').each((_, s) => {
     const was = JSON.parse($(s).text());
@@ -124,6 +126,12 @@ export function gatePage(html, lang, page = '') {
     const now = [].concat(was).filter((x) => !drop.includes(x['@type'])).map((x) => (AUDITED.has(slug) && x['@type'] === 'Article' ? { ...x, description: FACTS[lang].desc } : x));
     if (now.length === 0) $(s).remove();
     else $(s).text(JSON.stringify(Array.isArray(was) ? now : now[0]).replace(/</g, '\\u003c'));
+  });
+  $('[data-facts-here]').each((_, el) => {
+    const facts = sourcedFacts(slug, lang);
+    const note = TRANSLATED[lang] ? `<p style="font-size:0.85rem;margin-bottom:12px;">${TRANSLATED[lang].replace('{en}', `/${slug}`)}</p>` : '';
+    if (!facts) throw new Error(`no sourced facts for /${slug}`);
+    $(el).replaceWith(note + facts);
   });
   if (AUDITED.has(slug)) {
     const h1 = $('main h1').first();

@@ -32,13 +32,7 @@
     "facility-editorial.ts": {
       "*": "derived"
     },
-    "province-editorial.ts": {
-      "*": "ai_authored"
-    },
     "service-editorial.ts": {
-      "*": "ai_authored"
-    },
-    "facility-types-editorial.ts": {
       "*": "ai_authored"
     },
     "sitemap-priority-paths.json": {

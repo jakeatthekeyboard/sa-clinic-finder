@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import { SERVICE_MAP, provinceSlug, typeLabel, nearbyFacilities, mapsUrl, whatsappShareUrl } from '../../../data/helpers';
 import { facilityPaths } from '../../../data/pages/paths';
 import { generateFacilityEditorial } from '../../../data/facility-editorial';
-import { getFacilityTypeEditorial, REFERRAL_HIERARCHY } from '../../../data/facility-types-editorial';
 import { careRole } from '../../../data/care-role';
 import { outsideSouthAfrica } from '../../../data/outside-sa';
 import { nameIsPlaceholder } from '../../../data/unnamed';
@@ -76,7 +75,6 @@ const unnamed = !notCare && !notInSA && nameIsPlaceholder(facility.name);
 // `unnamed` is — two red notices about one record contradict each other.
 const adminName = !notCare && !notInSA ? administrativeName(facility.slug) : null;
 const adminNameWhat = adminName ? adminName.what : null;
-const typeEditorial = status !== 'public' || notCare || notInSA ? null : getFacilityTypeEditorial(facility.type);
 const describe = (keys: string[]) => keys
   .map(k => ({ key: k, ...SERVICE_MAP[k] }))
   .filter(s => s.plain);
@@ -149,21 +147,6 @@ const breadcrumbLd = {
   ],
 };
 
-// FACILITY_TYPE_EDITORIAL prose carries inline <a href="/guides/…"> links. The rendered
-// page emits them as HTML (set:html below); schema.org FAQ answer text must be plain, so
-// strip the tags here rather than shipping markup into the structured data.
-const plain = (s: string) => s.replace(/<[^>]+>/g, '');
-
-const faqLd = typeEditorial ? {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: `When should I go to a ${typeLabel(facility.type).toLowerCase()}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.whenToGo) } },
-    { '@type': 'Question', name: `What staff work at a ${typeLabel(facility.type).toLowerCase()}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.staffing) } },
-    { '@type': 'Question', name: `How does the referral system work at a ${typeLabel(facility.type).toLowerCase()}?`, acceptedAnswer: { '@type': 'Answer', text: plain(typeEditorial.referralFlow) } },
-  ],
-} : null;
-
 const jsonLd = {
   '@context': 'https://schema.org',
   // #1002 — a state mortuary, an office building and a bedding retailer are not
@@ -230,7 +213,7 @@ const jsonLd = {
     : activeServices.length
       ? `${facility.name} is a ${typeLabel(facility.type).toLowerCase()} in ${facility.province}. Services: ${activeServices.slice(0, 5).map(s => s.plain).join(', ')}. Get directions and contact details.`
       : `${facility.name} is a ${typeLabel(facility.type).toLowerCase()} in ${facility.province}. ${SB.metaNone} Get directions and contact details.`}
-  jsonLd={[breadcrumbLd, jsonLd, ...(faqLd ? [faqLd] : [])]}
+  jsonLd={[breadcrumbLd, jsonLd]}
   noindex={Boolean(withheldReason)}
 >
   <div class="container" style="padding: 32px 0;">
@@ -398,25 +381,6 @@ const jsonLd = {
         </div>
       )}
     </section>
-    )}
-
-    {typeEditorial && (
-      <section style="margin-bottom: 32px;">
-        <h2 style="font-size: 1.1rem; margin-bottom: 12px;">What is a {typeLabel(facility.type).toLowerCase()}?</h2>
-        <p style="font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px;" set:html={typeEditorial.description} />
-        <details style="margin-bottom: 12px;">
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">When should I go to a {typeLabel(facility.type).toLowerCase()}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={typeEditorial.whenToGo} />
-        </details>
-        <details style="margin-bottom: 12px;">
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">What staff work at a {typeLabel(facility.type).toLowerCase()}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={typeEditorial.staffing} />
-        </details>
-        <details>
-          <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark);">How does the referral system work at a {typeLabel(facility.type).toLowerCase()}?</summary>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6;" set:html={typeEditorial.referralFlow} />
-        </details>
-      </section>
     )}
 
     {isPrivate && !notCare && (

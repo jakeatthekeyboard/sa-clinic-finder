@@ -182,7 +182,29 @@
   {
    "pages": [
     "guides/medical-emergency-guide",
-    "services/emergency"
+    "services/emergency",
+    "",
+    "clinics",
+    "services",
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic",
+    "guides/mental-health-services",
+    "services/mental-health",
+    "guides/chronic-medication-management",
+    "services/chronic-medication",
+    "guides/dental-care-public-clinics",
+    "services/dental",
+    "guides/family-planning-contraception",
+    "services/family-planning",
+    "clinics/eastern-cape",
+    "clinics/free-state",
+    "clinics/gauteng",
+    "clinics/kwazulu-natal",
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/north-west",
+    "clinics/northern-cape",
+    "clinics/western-cape"
    ],
    "urgent": true,
    "en": "Call 10177 for an ambulance. From a cellphone you can also call 112.",
@@ -258,7 +280,21 @@
   {
    "pages": [
     "guides/medical-emergency-guide",
-    "services/emergency"
+    "services/emergency",
+    "",
+    "clinics",
+    "services",
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic",
+    "clinics/eastern-cape",
+    "clinics/free-state",
+    "clinics/gauteng",
+    "clinics/kwazulu-natal",
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/north-west",
+    "clinics/northern-cape",
+    "clinics/western-cape"
    ],
    "urgent": false,
    "en": "No hospital or clinic, public or private, may refuse you emergency medical treatment.",
@@ -1075,6 +1111,1758 @@
    "document": "Maternal and Perinatal Care Guidelines, 2024",
    "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2024-10/Integrated%20Maternal%20and%20Perinatal%20Care%20Guideline_23_10_2024_0.pdf",
    "quote": "All mothers should attend their local clinic three to six days after normal delivery",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning",
+    "guides/mental-health-services",
+    "services/mental-health",
+    "guides/chronic-medication-management",
+    "services/chronic-medication",
+    "guides/dental-care-public-clinics",
+    "services/dental",
+    "guides/find-nearest-clinic",
+    "",
+    "clinics",
+    "services",
+    "clinics/eastern-cape",
+    "clinics/free-state",
+    "clinics/gauteng",
+    "clinics/kwazulu-natal",
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/north-west",
+    "clinics/northern-cape",
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "State clinics and community health centres must give free primary health care. The law leaves out people on a medical aid, their dependants, and people being paid compensation for a work-related disease.",
+   "xh": "Iikliniki namaziko empilo oluntu karhulumente kufuneka anike ukhathalelo lwempilo olusisiseko simahla. Umthetho awubandakanyi abantu abane-medical aid, abo baxhomekeke kubo, nabantu abahlawulwa imbuyekezo ngesifo esibangelwe ngumsebenzi.",
+   "zu": "Imitholampilo nezikhungo zezempilo zomphakathi zikahulumeni kumele zinikeze ukunakekelwa kwezempilo okuyisisekelo mahhala. Umthetho awubandakanyi abantu abane-medical aid, abancike kubo, nabantu abakhokhelwa isinxephezelo ngesifo esibangelwe umsebenzi.",
+   "publisher": "Republic of South Africa, Government Gazette",
+   "document": "National Health Act 61 of 2003",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a61-03.pdf",
+   "quote": "Subject to any condition prescribed by the Minister, the State and clinics and community health centres funded by the State must provide- ... all persons, except members of medical aid schemes and their dependants and persons receiving compensation for compensable occupational diseases, with free primary health care services; and",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/find-nearest-clinic",
+    "",
+    "clinics",
+    "services",
+    "clinics/eastern-cape",
+    "clinics/free-state",
+    "clinics/gauteng",
+    "clinics/kwazulu-natal",
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/north-west",
+    "clinics/northern-cape",
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "Pregnant and breastfeeding women, and children under 6, must get free health services from the State if they are not on a medical aid.",
+   "xh": "Abafazi abakhulelweyo nabancancisayo, nabantwana abangaphantsi kweminyaka emi-6, kufuneka bafumane iinkonzo zempilo simahla kurhulumente ukuba abanayo i-medical aid.",
+   "zu": "Abesifazane abakhulelwe nabancelisayo, nezingane ezingaphansi kweminyaka engu-6, kumele bathole izinsizakalo zezempilo mahhala kuhulumeni uma bengenayo i-medical aid.",
+   "publisher": "Republic of South Africa",
+   "document": "National Health Act 61 of 2003 (Government Gazette 26595, as enacted)",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a61-03.pdf",
+   "quote": "Subject to any condition prescribed by the Minister, the State and clinics and ... pregnant and lactating women and children below the age of ... are not members or beneficiaries of medical aid schemes, with free health",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": true,
+   "en": "Take the emergency pill as soon as you can, preferably within 72 hours (3 days) of unprotected sex. It must not be taken later than 5 days after.",
+   "xh": "Sela ipilisi yongxamiseko ngokukhawuleza, ngokukhethekayo zingaphelanga iiyure ezingama-72 (iintsuku ezi-3) emva kokwabelana ngesondo ngaphandle kokhuseleko. Mayingaselwa emva kweentsuku ezi-5.",
+   "zu": "Phuza iphilisi lesimo esiphuthumayo ngokushesha, okungcono kungakapheli amahora angu-72 (izinsuku ezingu-3) ngemva kocansi olungavikelekile. Akumele liphuzwe ngemva kwezinsuku ezingu-5.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Emergency contraceptive tablets must be taken as soon as possible, preferably within 72 hours of unprotected intercourse, and not later than 5 days.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": true,
+   "en": "Emergency contraception can prevent pregnancy after unprotected sex, a broken or slipped condom, forgotten pills, a late injection or sexual assault. Late means more than 2 weeks for NET-EN and more than 4 weeks for DMPA.",
+   "xh": "Isithinteli-nzala songxamiseko sinokuthintela ukukhulelwa emva kokwabelana ngesondo ngaphandle kokhuseleko, ikhondom eqhawukileyo okanye ephumileyo, iipilisi ezilityelweyo, inaliti esemva kwexesha, okanye udlwengulo. Emva kwexesha kuthetha ngaphezu kweeveki ezi-2 kwi-NET-EN nangaphezu kweeveki ezi-4 kwi-DMPA.",
+   "zu": "Isivimbela-nzalo esiphuthumayo singavimbela ukukhulelwa ngemva kocansi olungavikelekile, ikhondomu eqhekekile noma ephumile, amaphilisi akhohliwe, umjovo osemuva kwesikhathi, noma ukudlwengulwa. Ukuba semuva kwesikhathi kusho ngaphezu kwamasonto angu-2 ku-NET-EN nangaphezu kwamasonto angu-4 ku-DMPA.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Emergency contraception is indicated to prevent pregnancy after unprotected intercourse in women not using contraception, or where contraception is likely to be ineffective: » Forgotten tablets (see Section 7.2.5: Missed pills). » Slipped or broken condom. » Injectable contraception given late (>2 weeks for NET-EN, >4 weeks for DMPA). » Sexual assault.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "A copper loop (IUD) can also be used as emergency contraception. It must be put in as soon as possible, and no later than 5 days after unprotected sex.",
+   "xh": "Iluphu yobhedu (IUD) nayo ingasetyenziswa njengesithinteli-nzala songxamiseko. Kufuneka ifakwe ngokukhawuleza, zingadlulanga iintsuku ezi-5 emva kokwabelana ngesondo ngaphandle kokhuseleko.",
+   "zu": "Iluphu yekhopha (IUD) nayo ingasetshenziswa njengesivimbela-nzalo esiphuthumayo. Kumele ifakwe ngokushesha, zingakedluli izinsuku ezingu-5 ngemva kocansi olungavikelekile.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Copper IUCD inserted as soon as possible after unprotected intercourse and no later than 5 days.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "If you vomit within 2 hours of taking the emergency pill, you need to take the dose again.",
+   "xh": "Ukuba uyagabha zingaphelanga iiyure ezi-2 usele ipilisi yongxamiseko, kufuneka uphinde uthathe idosi.",
+   "zu": "Uma uhlanza engakapheli amahora angu-2 uphuze iphilisi lesimo esiphuthumayo, kudingeka uphinde uthathe umthamo.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "If the client vomits within 2 hours, repeat the dose.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "If you need emergency contraception, tell the nurse if you weigh more than 80 kg and which medicines you take. A copper loop (IUD) may be a better choice for you than the pill.",
+   "xh": "Ukuba ufuna isithinteli-nzala songxamiseko, xelela umongikazi ukuba unobunzima obungaphezu kwama-80 kg nokuba usela maphi amayeza. Iluphu yobhedu (IUD) isenokuba lukhetho olungcono kuwe kunepilisi.",
+   "zu": "Uma udinga isivimbela-nzalo esiphuthumayo, tshela umhlengikazi uma unesisindo esingaphezu kuka-80 kg nokuthi yimiphi imithi oyiphuzayo. Iluphu yekhopha (IUD) ingase ibe ngcono kuwe kunephilisi.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "If using enzyme inducing drugs or woman weighs > 80 kg / BMI ≥ 30: ... It is recommended to have a copper IUCD inserted. » If this is not possible, double the dose of levonorgestrel administered:",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "After emergency contraception, go back for a pregnancy test if your period is more than 7 days late.",
+   "xh": "Emva kwesithinteli-nzala songxamiseko, buya uze kuvavanyelwa ukukhulelwa ukuba ixesha lakho lilibazisekile ngaphezu kweentsuku ezi-7.",
+   "zu": "Ngemva kwesivimbela-nzalo esiphuthumayo, buya uzohlolelwa ukukhulelwa uma isikhathi sakho sephuze ngaphezu kwezinsuku ezingu-7.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "it should not be more than 7 days late. If this occurs, they should come back for a pregnancy test.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": true,
+   "en": "If you missed your injection date, go to the clinic as soon as you can. Do not stay away.",
+   "xh": "Ukuba uphose umhla wenaliti yakho, yiya ekliniki kwangoko nje ukuba unako. Musa ukuhlala ekhaya.",
+   "zu": "Uma uphuthelwe usuku lomjovo wakho, yana emtholampilo ngokushesha uma ukwazi. Ungahlali ekhaya.",
+   "publisher": "National Department of Health",
+   "document": "National Contraception Clinical Guidelines, 2019",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/National%2520Contraception%2520Clinical%2520Guidelines_Final_2021.pdf",
+   "quote": "Reassure clients to come as soon as they can if they have missed an appointment, rather than staying away altogether.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "You can still get your next injection up to 4 weeks late if you use DMPA, or up to 2 weeks late if you use NET-EN.",
+   "xh": "Usengayifumana inaliti elandelayo ukuya kwiiveki ezi-4 emva kwexesha ukuba usebenzisa i-DMPA, okanye ukuya kwiiveki ezi-2 emva kwexesha ukuba usebenzisa i-NET-EN.",
+   "zu": "Usengawuthola umjovo olandelayo kuze kube amasonto angu-4 ngemva kwesikhathi uma usebenzisa i-DMPA, noma amasonto angu-2 ngemva kwesikhathi uma usebenzisa i-NET-EN.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "The next injection can be as much as 4 weeks late if using the medroxyprogesterone acetate DMPA (long-acting), or 2 weeks late if using norethisterone enanthate (NET-EN).",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "Combined pill, one active pill missed: take it as soon as you remember and take the next one at the usual time. Use condoms as well for at least 7 days.",
+   "xh": "Ipilisi edibeneyo, ukuba ulibele ipilisi enye esebenzayo: yisele kwangoko nje ukuba ukhumbule, uze usele elandelayo ngexesha eliqhelekileyo. Sebenzisa neekhondom kangangeentsuku ezi-7 ubuncinane.",
+   "zu": "Iphilisi elihlanganisiwe, uma ukhohlwe iphilisi elilodwa elisebenzayo: liphuze ngokushesha lapho ukhumbula, bese uphuza elilandelayo ngesikhathi esijwayelekile. Sebenzisa namakhondomu okungenani izinsuku ezingu-7.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Recommend dual contraception for all scenarios for at least 7 days. ... One active pill forgotten. Take pill as soon as remembered and take next one at usual time.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": true,
+   "en": "Combined pill, two or more missed in the first 7 active pills of the pack: if you had unprotected sex in the past 5 days, you need emergency contraception. Start the active pills again 12 hours later. Use condoms as well for at least 7 days.",
+   "xh": "Ipilisi edibeneyo, ukuba ulibele ezimbini okanye ngaphezulu kwezokuqala ezi-7 ezisebenzayo zepakethe: ukuba wabelane ngesondo ngaphandle kokhuseleko kwiintsuku ezi-5 ezidlulileyo, ufuna isithinteli-nzala songxamiseko. Qala kwakhona iipilisi ezisebenzayo emva kweeyure ezili-12. Sebenzisa neekhondom kangangeentsuku ezi-7 ubuncinane.",
+   "zu": "Iphilisi elihlanganisiwe, uma ukhohlwe amabili noma ngaphezulu kwangu-7 okuqala asebenzayo ephaketheni: uma wenze ucansi olungavikelekile ezinsukwini ezingu-5 ezedlule, udinga isivimbela-nzalo esiphuthumayo. Qala futhi amaphilisi asebenzayo ngemva kwamahora angu-12. Sebenzisa namakhondomu okungenani izinsuku ezingu-7.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Recommend dual contraception for all scenarios for at least 7 days ... Two or more pills forgotten during the first 7 Give emergency contraception (see Section 7.4). active pills of the pack and unprotected Restart active pills 12 hours later. sexual intercourse has occurred in the past 5 days.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "Combined pill, two or more missed in the middle 7 active pills: take the most recent missed pill immediately, throw away the other missed pills, and carry on as usual. You do not need emergency contraception. Use condoms as well for at least 7 days.",
+   "xh": "Ipilisi edibeneyo, ukuba ulibele ezimbini okanye ngaphezulu kwezi-7 eziphakathi ezisebenzayo: sela ngoko nangoko ipilisi yokugqibela oyilibeleyo, ulahle ezinye ozilibeleyo, uze uqhubeke njengesiqhelo. Awusidingi isithinteli-nzala songxamiseko. Sebenzisa neekhondom kangangeentsuku ezi-7 ubuncinane.",
+   "zu": "Iphilisi elihlanganisiwe, uma ukhohlwe amabili noma ngaphezulu kwangu-7 aphakathi asebenzayo: phuza ngokushesha iphilisi lakamuva olikhohlwe, ulahle amanye owakhohlwe, bese uqhubeka njengenjwayelo. Awusidingi isivimbela-nzalo esiphuthumayo. Sebenzisa namakhondomu okungenani izinsuku ezingu-7.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "for at least 7 days ... Two or more pills forgotten during the Take the most recent missed pill immediately middle 7 active pills of the pack. (discard the other missed pills). Continue taking remaining pills as usual. No emergency contraception required.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "Combined pill, two or more missed in the last 7 active pills, and you had unprotected sex in the past 5 days: finish the active pills, skip the inactive pills, and start the active pills of the next pack immediately. Use condoms as well for at least 7 days.",
+   "xh": "Ipilisi edibeneyo, ukuba ulibele ezimbini okanye ngaphezulu kwezi-7 zokugqibela ezisebenzayo, kwaye wabelane ngesondo ngaphandle kokhuseleko kwiintsuku ezi-5 ezidlulileyo: gqiba iipilisi ezisebenzayo, utsibe ezingasebenziyo, uze uqale ngoko nangoko ezisebenzayo zepakethe elandelayo. Sebenzisa neekhondom kangangeentsuku ezi-7 ubuncinane.",
+   "zu": "Iphilisi elihlanganisiwe, uma ukhohlwe amabili noma ngaphezulu kwangu-7 okugcina asebenzayo, futhi wenze ucansi olungavikelekile ezinsukwini ezingu-5 ezedlule: qeda amaphilisi asebenzayo, weqe angasebenzi, bese uqala ngokushesha asebenzayo ephakethe elilandelayo. Sebenzisa namakhondomu okungenani izinsuku ezingu-7.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "for at least 7 days ... Two or more pills forgotten in the last 7 Continue active pills of current pack. active pills of the pack and unprotected Omit the inactive pills and immediately start the sexual intercourse has occurred in past 5 active pills of the next pack. days.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": true,
+   "en": "Progestin-only pill, one missed or taken more than 3 hours late: protection is lost quickly. If you had unprotected sex in the past 5 days, get emergency contraception. If not, take the pill as soon as you remember. Then carry on with one pill a day, and use condoms as well for at least 7 days.",
+   "xh": "Ipilisi ene-progestin kuphela, ukuba ulibele enye okanye uyisele emva kweeyure ezi-3 zexesha layo: ukhuseleko luphela ngokukhawuleza. Ukuba wabelane ngesondo ngaphandle kokhuseleko kwiintsuku ezi-5 ezidlulileyo, fumana isithinteli-nzala songxamiseko. Ukuba akunjalo, sela ipilisi kwangoko nje ukuba ukhumbule. Emva koko qhubeka ngepilisi enye ngosuku, usebenzise neekhondom kangangeentsuku ezi-7 ubuncinane.",
+   "zu": "Iphilisi le-progestin kuphela, uma ukhohlwe elilodwa noma uliphuze ngemva kwamahora angu-3 esikhathi salo: ukuvikeleka kuphela ngokushesha. Uma wenze ucansi olungavikelekile ezinsukwini ezingu-5 ezedlule, thola isivimbela-nzalo esiphuthumayo. Uma kungenjalo, phuza iphilisi ngokushesha lapho ukhumbula. Ngemva kwalokho qhubeka ngephilisi elilodwa ngosuku, usebenzise namakhondomu okungenani izinsuku ezingu-7.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Efficacy is rapidly lost if one pill is forgotten or taken >3 hours late. Recommend dual contraception for all scenarios for at least 7 days. ... Take pill as soon as remembered and continue ... occurred in the past 5 days. ... Give emergency contraception (see Section 7.4).",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "If you use the pill or implant, tell the clinic before you start HIV, TB or epilepsy treatment. Some of these medicines can make the pill or implant work less well.",
+   "xh": "Ukuba usebenzisa ipilisi okanye i-implant, xelela ikliniki phambi kokuba uqale unyango lwe-HIV, i-TB okanye isathuthwane. Amanye ala mayeza anokwenza ipilisi okanye i-implant isebenze kancinci.",
+   "zu": "Uma usebenzisa iphilisi noma i-implant, tshela umtholampilo ngaphambi kokuqala ukwelashwa kwe-HIV, i-TB noma isithuthwane. Eminye yale mithi ingenza iphilisi noma i-implant ingasebenzi kahle.",
+   "publisher": "National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool, 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Advise patient on pill or implant to tell clinician if starting ART, TB or epilepsy treatment as these may interfere with pill or implant effectiveness.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "The pill, injection, implant and loop do not protect you from HIV or other sexually transmitted infections. Use a condom as well.",
+   "xh": "Ipilisi, inaliti, i-implant neluphu azikukhuseli kwi-HIV okanye kwezinye izifo ezosulela ngokwabelana ngesondo. Sebenzisa nekhondom.",
+   "zu": "Iphilisi, umjovo, i-implant neluphu akukuvikeli ku-HIV noma kwezinye izifo ezithathelwana ngocansi. Sebenzisa nekhondomu.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Hormonal contraception and IUCDs do not prevent sexually transmitted infections (STIs), including HIV. Dual protection, i.e. the use of a condom in combination with another contraceptive method, is recommended to reduce the risk of STIs, including HIV.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": true,
+   "en": "If you have a copper loop (IUD), go back to the clinic if it comes out, if you can see the strings or cannot feel them, or if you have too much bleeding, too much pain, fever or a bad-smelling discharge.",
+   "xh": "Ukuba uneluphu yobhedu (IUD), buyela ekliniki ukuba iyaphuma, ukuba uyayibona imitya yayo okanye awukwazi ukuyiva, okanye ukuba wopha kakhulu, unentlungu enkulu, unefiva okanye uphuma ubumanzi obunukayo.",
+   "zu": "Uma uneluphu yekhopha (IUD), buyela emtholampilo uma iphuma, uma ubona izintambo zayo noma ungakwazi ukuzizwa, noma uma wopha kakhulu, unobuhlungu obukhulu, unemfiva noma uphuma uketshezi olunukayo.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Advise women when to return: » Expulsion of IUCD or if strings of the IUCD become visible. » Complications (excessive bleeding, excessive pain, fever, or foul- smelling discharge). ... If the strings of the IUCD cannot be felt.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "If you do not like your method, you should be free to change to another one. The clinic should give you information and counselling.",
+   "xh": "Ukuba akuyithandi indlela oyisebenzisayo, ufanele ukhululeke ukutshintshela kwenye. Ikliniki ifanele ikunike iinkcukacha neengcebiso.",
+   "zu": "Uma ungayithandi indlela oyisebenzisayo, kumele ukhululeke ukushintshela kwenye. Umtholampilo kumele ukunikeze ulwazi nokwelulekwa.",
+   "publisher": "National Department of Health",
+   "document": "National Contraception Clinical Guidelines, 2019",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/National%2520Contraception%2520Clinical%2520Guidelines_Final_2021.pdf",
+   "quote": "Clients who are dissatisfied with a method and wish to change methods should be free to do so and should be given the necessary information and counselling.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "After you stop the injection, it can take up to 9 months after the last one before you can fall pregnant again.",
+   "xh": "Emva kokuyeka inaliti, kungathatha ukuya kwiinyanga ezili-9 emva kweyokugqibela phambi kokuba uphinde ukhulelwe.",
+   "zu": "Ngemva kokuyeka umjovo, kungathatha izinyanga ezingafika ku-9 ngemva kowokugcina ngaphambi kokuba ukhulelwe futhi.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Delayed return to fertility of ... up to 9 months after the",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "A person under 18 is entitled to confidentiality. The exception is abuse or deliberate neglect of a child, which health workers must report.",
+   "xh": "Umntu ongaphantsi kweminyaka eli-18 unelungelo lokugcinelwa imfihlo. Okwahlukileyo kukuphathwa gadalala okanye ukungahoywa ngabom komntwana, abasebenzi bezempilo ekufuneka bakuxele.",
+   "zu": "Umuntu ongaphansi kweminyaka engu-18 unelungelo lokugcinelwa imfihlo. Okuhlukile ukuhlukunyezwa noma ukunganakwa ngamabomu kwengane, abasebenzi bezempilo okumele bakubike.",
+   "publisher": "National Department of Health",
+   "document": "National Contraception Clinical Guidelines, 2019",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/National%2520Contraception%2520Clinical%2520Guidelines_Final_2021.pdf",
+   "quote": "A client who is a minor is entitled to confidentiality. However, this is subject to Section 110(1) of the Children’s Act, which obliges health professionals to report cases of physical or sexual abuse, or deliberate neglect of a child to the Department of Social Development, a designated child protection organisation, or the police.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "Clinics and community health centres funded by the state must provide termination of pregnancy services free, within the limits of the termination of pregnancy law.",
+   "xh": "Iikliniki namaziko empilo oluntu karhulumente kufuneka anike iinkonzo zokuphelisa ukukhulelwa simahla, ngokwemida yomthetho wokuphelisa ukukhulelwa.",
+   "zu": "Imitholampilo nezikhungo zezempilo zomphakathi zikahulumeni kumele zinikeze izinsizakalo zokuqeda ukukhulelwa mahhala, ngokwemikhawulo yomthetho wokuqeda ukukhulelwa.",
+   "publisher": "Republic of South Africa, Government Gazette",
+   "document": "National Health Act 61 of 2003",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a61-03.pdf",
+   "quote": "Subject to any condition prescribed by the Minister, the State and clinics and community health centres funded by the State must provide- ... women, subject to the Choice on Termination of Pregnancy Act, 1996 (Act No. 92 of 1996), free termination of pregnancy services.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "Only your own consent is needed for a termination of pregnancy, whatever your age. If you are under 18 you cannot be refused because you choose not to talk to an adult.",
+   "xh": "Yimvume yakho kuphela efunekayo ukuphelisa ukukhulelwa, nokuba mingaphi na iminyaka yakho. Ukuba ungaphantsi kweminyaka eli-18 awunakwaliwa ngenxa yokuba ukhetha ukungathethi nomntu omdala.",
+   "zu": "Yimvume yakho kuphela edingekayo ukuze kuqedwe ukukhulelwa, noma ngabe uneminyaka emingaki. Uma ungaphansi kweminyaka engu-18 awunakwenqatshwa ngoba ukhetha ukungakhulumi nomuntu omdala.",
+   "publisher": "National Department of Health",
+   "document": "National Clinical Guideline for Implementation of the Choice on Termination of Pregnancy Act, 2019",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/Termination%2520of%2520Pregnancy%2520Guideline_Final_2021.pdf",
+   "quote": "No consent other than that of the pregnant individual is required, irrespective ... of age. ... consulting an adult is not required and a pregnant minor ... cannot be denied TOP services if they choose not to consult with an adult.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": false,
+   "en": "If a health worker will not do a termination of pregnancy, they must still refer you to a facility or provider who will.",
+   "xh": "Ukuba umsebenzi wezempilo akafuni ukuphelisa ukukhulelwa, kusafuneka akuthumele kwiziko okanye kumntu oza kukwenza.",
+   "zu": "Uma umsebenzi wezempilo engafuni ukuqeda ukukhulelwa, kusamele akuthumele esikhungweni noma kumuntu ozokwenza.",
+   "publisher": "National Department of Health",
+   "document": "National Clinical Guideline for Implementation of the Choice on Termination of Pregnancy Act, 2019",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/Termination%2520of%2520Pregnancy%2520Guideline_Final_2021.pdf",
+   "quote": "health care professionals who refuse to provide a TOP service must still: ... Refer the individual to a facility/provider who will conduct the TOP.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/family-planning-contraception",
+    "services/family-planning"
+   ],
+   "urgent": true,
+   "en": "After abortion pills, get medical help if you soak more than two large pads an hour for two hours in a row, have a fever for more than 24 hours, or feel generally unwell for more than 24 hours.",
+   "xh": "Emva kweepilisi zokuqhomfa, fumana uncedo lwezonyango ukuba ugcwalisa ngaphezu kweepads ezinkulu ezimbini ngeyure kangangeeyure ezimbini zilandelelana, unefiva ngaphezu kweeyure ezingama-24, okanye awuziva mnandi ngokubanzi ngaphezu kweeyure ezingama-24.",
+   "zu": "Ngemva kwamaphilisi okuqeda ukukhulelwa, thola usizo lwezokwelapha uma ugcwalisa ngaphezu kwama-pad amakhulu amabili ngehora amahora amabili elandelana, unemfiva ngaphezu kwamahora angu-24, noma ungazizwa kahle ngaphezu kwamahora angu-24.",
+   "publisher": "National Department of Health",
+   "document": "National Clinical Guideline for Implementation of the Choice on Termination of Pregnancy Act, 2019",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/Termination%2520of%2520Pregnancy%2520Guideline_Final_2021.pdf",
+   "quote": "prolonged or heavy bleeding (soaking more than two large pads per hour for two ... consecutive hours) ... fever lasting more than 24 hours after using misoprostol ... feeling generally unwell for more than 24 hours after misoprostol administration",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health",
+    "",
+    "clinics/eastern-cape",
+    "clinics/free-state",
+    "clinics/gauteng",
+    "clinics/kwazulu-natal",
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/north-west",
+    "clinics/northern-cape",
+    "clinics/western-cape"
+   ],
+   "urgent": true,
+   "en": "The Suicide Crisis Helpline is 0800 567 567. It is toll-free.",
+   "xh": "Umnxeba woncedo wokuzibulala ngu-0800 567 567. Awuhlawulelwa.",
+   "zu": "Ucingo losizo lokuzibulala ngu-0800 567 567. Alukhokhelwa.",
+   "publisher": "South African Depression and Anxiety Group",
+   "document": "SADAG home page, helpline numbers",
+   "url": "https://www.sadag.org/",
+   "quote": "TOLL-FREE EMERGENCY HELPLINES Suicide Crisis Helpline 0800 567 567",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": true,
+   "en": "LifeLine offers phone counselling 24 hours a day, 7 days a week, on 0861 322 322.",
+   "xh": "I-LifeLine inika iingcebiso ngomnxeba iiyure ezingama-24 ngosuku, iintsuku ezi-7 ngeveki, ku-0861 322 322.",
+   "zu": "I-LifeLine yeluleka ngocingo amahora angu-24 ngosuku, izinsuku ezingu-7 ngesonto, ku-0861 322 322.",
+   "publisher": "LifeLine South Africa",
+   "document": "National Counselling Line",
+   "url": "https://www.lifeline.org.za/",
+   "quote": "This line operates 24 hours / 7 days per week – feel free to call us for more information and counselling. 0861-322-322",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": true,
+   "en": "Children can call Childline on 116 at any time, day or night, for counselling.",
+   "xh": "Abantwana bangafowunela i-Childline ku-116 nangaliphi na ixesha, emini okanye ebusuku, ukufumana iingcebiso.",
+   "zu": "Izingane zingashayela i-Childline ku-116 noma nini, emini noma ebusuku, ukuze zithole ukwelulekwa.",
+   "publisher": "Childline South Africa",
+   "document": "Contact page",
+   "url": "https://www.childlinesa.org.za/contact/",
+   "quote": "our Helpline remains available 24X7 for Counselling on 116",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": true,
+   "en": "If you have thoughts of harming or killing yourself, do not act on them. Tell someone you trust and go back to the clinic for help immediately.",
+   "xh": "Ukuba uneengcinga zokuzenzakalisa okanye zokuzibulala, musa ukuzenza. Xelela umntu omthembayo uze ubuyele ekliniki ufune uncedo ngoko nangoko.",
+   "zu": "Uma unemicabango yokuzilimaza noma yokuzibulala, ungayenzi. Tshela umuntu omethembayo bese ubuyela emtholampilo ukuze uthole usizo ngokushesha.",
+   "publisher": "National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool, 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Explain that thoughts of self-harm and suicide are common. Advise patient that if s/he has these thoughts, s/he should not act, but tell a trusted person and return for help immediately.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": true,
+   "en": "Do not leave a person who is at high risk of suicide alone. Take away anything they could use to harm themselves, such as firearms, knives and pills. The clinic should refer them urgently.",
+   "xh": "Musa ukumshiya yedwa umntu osemngciphekweni omkhulu wokuzibulala. Susa nantoni na anokuzenzakalisa ngayo, njengemipu, iimela neepilisi. Ikliniki ifanele imthumele ngokungxamisekileyo.",
+   "zu": "Ungamshiyi yedwa umuntu osengozini enkulu yokuzibulala. Susa noma yini angazilimaza ngayo, njengezibhamu, imimese namaphilisi. Umtholampilo kumele umthumele ngokuphuthumayo.",
+   "publisher": "National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool, 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "High risk of self-harm or suicide ... Avoid leaving patient alone. Remove any possible means of self-harm (firearms, knives, pills). ... Refer urgently:",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": true,
+   "en": "If you depend on alcohol or drugs, do not stop suddenly, because withdrawal can be harmful. Ask the clinic for help to stop slowly and safely.",
+   "xh": "Ukuba uxhomekeke kutywala okanye kwiziyobisi, musa ukuyeka ngequbuliso, kuba oko kungakwenzakalisa. Cela ikliniki ikuncede uyeke kancinci nangokukhuselekileyo.",
+   "zu": "Uma uncike otshwaleni noma ezidakamizweni, ungayeki ngokuzumayo, ngoba lokho kungakulimaza. Cela umtholampilo ukusize uyeke kancane nangokuphepha.",
+   "publisher": "National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool, 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Advise that alcohol/drugs need to be stopped slowly. If alcohol/drugs stopped suddenly, withdrawal effects can be harmful. Detoxification (below) will safely wean the body from alcohol or drug/s.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": true,
+   "en": "Do not stop antidepressants suddenly, because you may get withdrawal symptoms. The dose needs to be lowered bit by bit.",
+   "xh": "Musa ukuyeka amayeza odandatheko ngequbuliso, kuba unokufumana iimpawu zokuyeka. Idosi kufuneka yehliswe kancinci kancinci.",
+   "zu": "Ungayeki imithi yokudangala ngokuzumayo, ngoba ungathola izimpawu zokuyeka. Umthamo kumele wehliswe kancane kancane.",
+   "publisher": "National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool, 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Advise to avoid stopping treatment abruptly as patient may have withdrawal symptoms. If stopping, treatment needs to be tapered.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": true,
+   "en": "Some antidepressants, such as fluoxetine and citalopram, can cause agitation in the first 2 to 4 weeks. Family should watch closely for worsening, suicidal thoughts or unusual behaviour.",
+   "xh": "Amanye amayeza odandatheko, njenge-fluoxetine ne-citalopram, anokubangela ukungazinzi kwiiveki ezi-2 ukuya kwezi-4 zokuqala. Usapho lufanele lujonge ngocoselelo ukuba imeko iba mandundu, iingcinga zokuzibulala okanye ukuziphatha okungaqhelekanga.",
+   "zu": "Eminye imithi yokudangala, njenge-fluoxetine ne-citalopram, ingabangela ukungazinzi emasontweni angu-2 kuya ku-4 okuqala. Umndeni kumele ubhekisise uma isimo siba sibi, imicabango yokuzibulala noma ukuziphatha okungajwayelekile.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "SSRIs (e.g. fluoxetine, citalopram) may cause agitation during the first 2 to 4 weeks. ... Once started, monitor closely for clinical worsening, suicidality, or unusual changes in behaviour. Advise families and caregivers of the need for close observation and refer as required.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": false,
+   "en": "Talking about suicide does not cause it. It may lower the risk that the person acts on the thoughts.",
+   "xh": "Ukuthetha ngokuzibulala akubangeli ukuzibulala. Kungawunciphisa umngcipheko wokuba umntu enze oko akucingayo.",
+   "zu": "Ukukhuluma ngokuzibulala akukubangeli. Kunganciphisa ingozi yokuthi umuntu enze lokho akucabangayo.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Talking about suicide does not trigger the act of suicide and may lower the risk of following through on suicidal ideation.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": false,
+   "en": "If you are an adult with depression, the clinic should offer you a choice between talking therapy, if it is available, and medicine.",
+   "xh": "Ukuba ungumntu omdala onodandatheko, ikliniki ifanele ikunike ukhetho phakathi kwengcebiso ngokuthetha, ukuba ikhona, kunye namayeza.",
+   "zu": "Uma ungumuntu omdala onokudangala, umtholampilo kumele ukunikeze ukukhetha phakathi kokwelashwa ngokukhuluma, uma kukhona, nomuthi.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Offer choice of psychotherapy (if available) or medication. Adults",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/mental-health-services",
+    "services/mental-health"
+   ],
+   "urgent": false,
+   "en": "If police have reason to believe that a mentally ill person is likely to seriously harm themselves or others, they must take the person to a state health facility for assessment.",
+   "xh": "Ukuba amapolisa anesizathu sokukholelwa ukuba umntu ogula ngengqondo usenokuzenzakalisa kakhulu okanye enzakalise abanye, kufuneka amse kwiziko lempilo likarhulumente aye kuhlolwa.",
+   "zu": "Uma amaphoyisa enesizathu sokukholelwa ukuthi umuntu ogula ngengqondo angase azilimaze kakhulu noma alimaze abanye, kumele amuyise esikhungweni sezempilo sikahulumeni ayohlolwa.",
+   "publisher": "Republic of South Africa, Government Gazette",
+   "document": "Mental Health Care Act 17 of 2002",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a17-02.pdf",
+   "quote": "that a person due to his or her mental illness or severe or profound intellectual disability is likely to inflict serious harm to himself or herself or others. the member must apprehend the person and cause that person to be- ... taken to an appropriate health establishment administered under the auspices ... of the State for assessment of the mental health status of that person; and",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": false,
+   "en": "Adults with type 2 diabetes should have a kidney blood test, a urine protein test, an HbA1c blood sugar test, an eye check and a foot check once a year. HbA1c is done every 3 to 6 months if your treatment has changed.",
+   "xh": "Abantu abadala abane-type 2 diabetes bafanele bafumane uvavanyo lwegazi lwezintso, uvavanyo lweprotheyini emchamweni, uvavanyo lweswekile yegazi lwe-HbA1c, ukuhlolwa kwamehlo nokuhlolwa kweenyawo kanye ngonyaka. I-HbA1c yenziwa rhoqo kwiinyanga ezi-3 ukuya kwezi-6 ukuba unyango lwakho lutshintshile.",
+   "zu": "Abantu abadala abane-type 2 diabetes kumele bahlolwe igazi lezinso, iphrotheni emchameni, i-HbA1c kashukela wegazi, amehlo nezinyawo kanye ngonyaka. I-HbA1c yenziwa njalo ezinyangeni ezingu-3 kuya ku-6 uma ukwelashwa kwakho kushintshile.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Annually: » Serum creatinine concentration (and calculate eGFR). ... » Urine protein by dipstix. ... » HbA1c, in patients who meet treatment goals (3–6 monthly in patients whose therapy has changed, until stable). » Eye examination to look for retinopathy. » Foot examination.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "These sudden signs can mean a stroke: weakness, numbness or paralysis of the face, an arm or a leg; blurred, poor or double vision; trouble speaking or understanding; dizziness, loss of balance, an unexplained fall or unsteady walking; or a severe, abrupt headache. Get to hospital urgently, within 3 hours if possible, and give the person nothing to eat or drink.",
+   "xh": "Ezi mpawu ziqala ngequbuliso zingathetha istrowukhi: ubuthathaka, ukuba ndindisholo okanye ukufa umzimba kobuso, ingalo okanye umlenze; ukubona luzizi, kakubi okanye kabini; ubunzima bokuthetha okanye bokuqonda; isiyezi, ukuphulukana nebhalansi, ukuwa okungachazekiyo okanye ukuhamba ungazinzanga; okanye intloko ebuhlungu kakhulu eqala ngequbuliso. Yiya esibhedlele ngokungxamisekileyo, zingaphelanga iiyure ezi-3 ukuba kunokwenzeka, kwaye ungamniki umntu nto ityiwayo okanye iselwayo.",
+   "zu": "Lezi zimpawu eziqala ngokuzumayo zingasho i-stroke: ubuthakathaka, ukuba ndikindiki noma ukufa uhlangothi lobuso, ingalo noma umlenze; ukubona lufifi, kabi noma kabili; ubunzima bokukhuluma noma bokuqonda; isiyezi, ukulahlekelwa ibhalansi, ukuwa okungachazeki noma ukuhamba ungazinzile; noma ikhanda elibuhlungu kakhulu eliqala ngokuzumayo. Yana esibhedlela ngokuphuthumayo, engakapheli amahora angu-3 uma kungenzeka, futhi ungamniki umuntu lutho oludliwayo noma oluphuzwayo.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "The diagnosis of stroke depends on the presentation of sudden onset of neurological loss, including: » Weakness, numbness or paralysis of the face or limb/s. » Sudden onset of blurred or decreased vision in one or both eyes; or double vision. » Difficulty speaking or understanding. » Dizziness, loss of balance or any unexplained fall or unsteady gait. » Headache (severe, abrupt). ... Patients should be given nil by mouth until swallowing is formally assessed. ... Refer all acute stroke cases for further management (preferably within 3 hours).",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "Blood pressure of 180/110 or higher needs urgent care if you also have any of these: vision problems, dizziness, confusion, severe headache, chest pain, trouble breathing that is worse lying flat or comes with leg swelling, sudden weakness on one or both sides, or trouble speaking or swallowing.",
+   "xh": "Uxinzelelo lwegazi olungu-180/110 okanye ngaphezulu lufuna unyango olungxamisekileyo ukuba unayo nayiphi na kwezi: iingxaki zokubona, isiyezi, ukubhideka, intloko ebuhlungu kakhulu, iintlungu zesifuba, ukuphefumla nzima okuba mandundu xa ulele okanye okuhamba nokudumba kwemilenze, ubuthathaka obuqala ngequbuliso kwicala elinye okanye omabini, okanye ubunzima bokuthetha okanye bokuginya.",
+   "zu": "Umfutho wegazi ongu-180/110 noma ngaphezulu udinga ukunakekelwa okuphuthumayo uma unanoma yikuphi kwalokhu: izinkinga zokubona, isiyezi, ukudideka, ikhanda elibuhlungu kakhulu, ubuhlungu besifuba, ukuphefumula kanzima okuba kubi uma ulele noma okuhambisana nokuvuvuka kwemilenze, ubuthakathaka obuqala ngokuzumayo ohlangothini olulodwa noma kuzo zombili, noma ubunzima bokukhuluma noma bokugwinya.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Give urgent attention to the patient with BP ≥ 180/110 (SBP ≥ 180 and/or DBP ≥ 110) and any of: • Visual disturbances • Dizziness • Confusion • Severe headache • Chest pain ... Difficulty breathing worse on lying flat or with leg swelling ... Sudden weakness on 1 or both sides, vision problems, dizziness, difficulty speaking or swallowing",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "Low blood sugar can cause shaking, a pounding heart, sweating, hunger, tiredness, pale skin, headache, mood changes, poor attention, slurred speech, dizziness, unsteady walking, drowsiness, loss of consciousness or fits. Treat it as an emergency.",
+   "xh": "Iswekile yegazi ephantsi ingabangela ukungcangcazela, ukubetha kwentliziyo ngamandla, ukubila, indlala, ukudinwa, ulusu oluphaphathekileyo, intloko ebuhlungu, ukutshintsha kwemo, ukungakwazi ukuqwalasela, ukuthetha ngokudideneyo, isiyezi, ukuhamba ungazinzanga, ukozela, ukulahlekelwa ziingqondo okanye ukuxhuzula. Kuthathe njengongxamiseko.",
+   "zu": "Ushukela wegazi ophansi ungabangela ukuthuthumela, ukushaya kwenhliziyo ngamandla, ukujuluka, indlala, ukukhathala, isikhumba esiphaphathekile, ikhanda elibuhlungu, ukushintsha kwemizwa, ukungakwazi ukunaka, ukukhuluma okungacacile, isiyezi, ukuhamba ungazinzile, ukozela, ukuquleka noma ukudlikiza. Kuthathe njengesimo esiphuthumayo.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "» Tremors » Headache » Palpitations » Mood changes » Sweating » Low attentiveness » Hunger » Slurred speech » Fatigue » Dizziness » Pallor » Unsteady gait » Depressed level of consciousness/ convulsions ... Hypoglycaemia must be managed as an emergency.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "If you have diabetes and your blood sugar is low, drink milk with sugar or eat a sweet. Always carry something sweet. If the person has a fit, is confused or is in a coma, call an ambulance.",
+   "xh": "Ukuba uneswekile kwaye iswekile yegazi yakho iphantsi, sela ubisi oluneswekile okanye utye ilekese. Soloko uphethe into eswiti. Ukuba umntu uyaxhuzula, ubhidekile okanye akazazi, fowunela i-ambulensi.",
+   "zu": "Uma unesifo sikashukela futhi ushukela wegazi wakho uphansi, phuza ubisi olunoshukela noma udle uswidi. Hlala uphethe okunoshukela. Uma umuntu edlikiza, edidekile noma eqululekile, shayela i-ambulensi.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Drink milk with sugar or eat a sweet. Always carry something sweet. If not in clinic and fits, confusion or coma, rub sugar inside mouth and call ambulance.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "Very high blood sugar can cause dehydration, stomach pain, vomiting, deep sighing breathing, drowsiness, confusion, coma, or fruity-smelling breath. This needs urgent hospital care.",
+   "xh": "Iswekile yegazi ephezulu kakhulu ingabangela ukuphelelwa ngamanzi emzimbeni, isisu esibuhlungu, ukugabha, ukuphefumla nzulu okuncwinayo, ukozela, ukubhideka, ukungazazi, okanye umphefumlo onuka njengesiqhamo. Oku kufuna unyango olungxamisekileyo esibhedlele.",
+   "zu": "Ushukela wegazi ophezulu kakhulu ungabangela ukuphelelwa amanzi emzimbeni, ubuhlungu besisu, ukuhlanza, ukuphefumula okujulile okububulayo, ukozela, ukudideka, ukuquleka, noma umoya womlomo onephunga lesithelo. Lokhu kudinga ukunakekelwa okuphuthumayo esibhedlela.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Clinical features of severe hyperglycaemia include: » dehydration » drowsiness, confusion, coma » abdominal pain » acetone/fruity-smelling breath » vomiting » elevated blood glucose » deep sighing respiration ... Refer urgently with drip in place and running at planned rate.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "If you use insulin and you are ill, vomiting or not eating as usual, do not just stop your insulin. Drink more fluids, check your blood sugar 3 times a day if you can, and get advice on your dose.",
+   "xh": "Ukuba usebenzisa i-insulin kwaye uyagula, uyagabha okanye awutyi njengesiqhelo, musa ukuyiyeka nje i-insulin. Sela ulwelo olungakumbi, jonga iswekile yegazi amaxesha ama-3 ngosuku ukuba unako, uze ufune ingcebiso ngedosi yakho.",
+   "zu": "Uma usebenzisa i-insulin futhi uyagula, uyahlanza noma awudli njengenjwayelo, ungavele uyeke i-insulin. Phuza uketshezi olwengeziwe, hlola ushukela wegazi izikhathi ezingu-3 ngosuku uma ukwazi, uthole iseluleko ngomthamo wakho.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Advise that if unwell and vomiting/not eating as usual: to increase fluid intake, check glucose 3 times a day if possible and adjust insulin dose if necessary (avoid stopping insulin).",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "Type 1 diabetes can cause hunger, thirst, passing a lot of urine, weight loss with no clear reason, tiredness, and ketoacidosis (very high blood sugar with acid in the blood). A child who may have type 1 diabetes must be sent to hospital immediately.",
+   "xh": "I-type 1 diabetes ingabangela indlala, unxano, ukuchama kakhulu, ukwehla kobunzima ngaphandle kwesizathu esicacileyo, ukudinwa, ne-ketoacidosis (iswekile yegazi ephezulu kakhulu ene-asidi egazini). Umntwana osenokuba ne-type 1 diabetes kufuneka athunyelwe esibhedlele ngoko nangoko.",
+   "zu": "I-type 1 diabetes ingabangela indlala, ukoma, ukuchama kakhulu, ukwehla kwesisindo ngaphandle kwesizathu esicacile, ukukhathala, ne-ketoacidosis (ushukela wegazi ophezulu kakhulu one-asidi egazini). Ingane okungenzeka ine-type 1 diabetes kumele ithunyelwe esibhedlela ngokushesha.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "» hunger » thirst » polyuria » unexplained weight loss » ketoacidosis » tiredness ... All children with confirmed or suspected type 1 diabetes mellitus must be referred to a hospital immediately for management.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "A diabetic foot sore needs urgent referral if there is spreading skin infection, a pus-filled swelling, a change in the colour of the skin around it, a crackling feeling under the skin, or very high blood sugar.",
+   "xh": "Isilonda sonyawo seswekile sifuna ukuthunyelwa ngokungxamisekileyo ukuba kukho usulelo lolusu olunwenwayo, ukudumba okunobovu, ukutshintsha kombala wolusu olusingqongileyo, ukuva ukuqhekeka phantsi kolusu, okanye iswekile yegazi ephezulu kakhulu.",
+   "zu": "Isilonda sonyawo sesifo sikashukela sidinga ukuthunyelwa ngokuphuthumayo uma kukhona ukutheleleka kwesikhumba okusabalalayo, ukuvuvuka okunobovu, ukushintsha kombala wesikhumba esisizungezile, ukuzwa ukuqhuma ngaphansi kwesikhumba, noma ushukela wegazi ophezulu kakhulu.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "REFERRAL Urgent Threatened limb, i.e. if the ulcer is associated with: ... » cellulitis, » severe hyperglycaemia, » abscess, » discolouration of surrounding skin, or » crepitus.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "If someone is having a fit: move sharp objects and hot liquids away, turn the person on their side, and do not put anything in their mouth.",
+   "xh": "Ukuba umntu uyaxhuzula: susa izinto ezibukhali nolwelo olushushu, mlalise ngecala, kwaye ungafaki nto emlonyeni wakhe.",
+   "zu": "Uma umuntu edlikiza: susa izinto ezicijile noketshezi olushisayo, mlalise ngohlangothi, futhi ungafaki lutho emlonyeni wakhe.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Ensure the environment is safe. Remove all sharp objects and hot liquids. » Place the patient in a lateral position to prevent aspiration of secretions or vomitus, on the floor if necessary. » Do not place anything (spoon or spatula, etc.) in the patient's mouth.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "If a fit lasts more than 5 minutes, it is an emergency. Get medical help at once.",
+   "xh": "Ukuba ukuxhuzula kuthatha ngaphezu kwemizuzu emi-5, lungxamiseko. Fumana uncedo lwezonyango ngoko nangoko.",
+   "zu": "Uma ukudlikiza kuthatha ngaphezu kwemizuzu engu-5, yisimo esiphuthumayo. Thola usizo lwezokwelapha ngokushesha.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Convulsive status epilepticus is defined as ≥ 5 minutes of either: ... Convulsive status epilepticus is a medical emergency. ... Convulsions lasting > 5 minutes should be terminated.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "Keep taking epilepsy medicine even if you have no fits. Write down each fit, and do not drive until you have been free of fits for 1 year.",
+   "xh": "Qhubeka usela amayeza esathuthwane nokuba akusaxhuzuli. Bhala phantsi ukuxhuzula ngakunye, kwaye ungaqhubi moto de ube ungakhange uxhuzule unyaka o-1.",
+   "zu": "Qhubeka uphuze imithi yesithuthwane noma ungasadlikizi. Bhala phansi ukudlikiza ngakunye, futhi ungashayeli kuze kuphele unyaka o-1 ungadlikizi.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Advise to keep a fit diary to record frequency and duration of fits, triggers and changes in medication. Educate about the need for adherence and to continue treatment even if no fits. ... Advise to avoid driving until fit free for 1 year.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "Valproate (an epilepsy medicine) can cause major birth defects and lasting learning problems in a baby. It must not be used in pregnancy, or by women and girls who could become pregnant. If you take it, talk to your clinic. If you are pregnant, do not suddenly stop epilepsy medicine, because this can cause fits.",
+   "xh": "I-valproate (iyeza lesathuthwane) ingabangela iziphene ezinkulu zokuzalwa neengxaki zokufunda ezihlala zikho emntwaneni. Mayingasetyenziswa ekukhulelweni, okanye ngabafazi namantombazana anokukhulelwa. Ukuba uyayisela, thetha nekliniki yakho. Ukuba ukhulelwe, musa ukuyeka amayeza esathuthwane ngequbuliso, kuba oko kungabangela ukuxhuzula.",
+   "zu": "I-valproate (umuthi wesithuthwane) ingabangela ukukhubazeka okukhulu kokuzalwa nezinkinga zokufunda ezihlala njalo enganeni. Akumele isetshenziswe ekukhulelweni, noma abesifazane namantombazane abangakhulelwa. Uma uyiphuza, khuluma nomtholampilo wakho. Uma ukhulelwe, ungayeki imithi yesithuthwane ngokuzumayo, ngoba lokho kungabangela ukudlikiza.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Valproate must not be used in pregnant women, women of child- bearing potential and young girls who are likely to need continued treatment into their child-bearing years. − In women who take valproate while pregnant, around 1 in 9 babies (11%) will have a major birth defect and about 3–4 children in every 10 may have neurodevelopmental problems and these disorders can be seriously debilitating and permanent ... Women and girls with epilepsy who discover they are pregnant should not abruptly stop their ASM due to the risk of seizures.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "An asthma attack is an emergency in adults and in children. The signs are one or more of: wheezing, coughing, a tight chest, struggling to breathe, or shortness of breath.",
+   "xh": "Uhlaselo lwe-asthma lungxamiseko kubantu abadala nakubantwana. Iimpawu yenye okanye ngaphezulu kwezi: ukukhwehlela umoya, ukukhohlela, isifuba esixineneyo, ukuzabalazela ukuphefumla, okanye ukuphelelwa ngumphefumlo.",
+   "zu": "Ukuhlaselwa yisifuba somoya kuyisimo esiphuthumayo kubantu abadala nasezinganeni. Izimpawu yilolu olulodwa noma ngaphezulu: ukubhobhoza kwesifuba, ukukhwehlela, isifuba esiqinile, ukuzabalazela ukuphefumula, noma ukuphelelwa umoya.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Acute asthma is an emergency and presents with one or more of the following: » wheeze » cough » chest tightness » respiratory distress » dyspnoea/ shortness of breath, ... Acute asthma is an emergency and presents with one or more of the following: » wheeze » cough » chest tightness » respiratory distress » shortness of breath",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "Using one or more short-acting reliever inhalers (such as salbutamol) every month means your risk from asthma is high. Go to your clinic to have your treatment checked.",
+   "xh": "Ukusebenzisa i-inhaler enceda ngokukhawuleza (njenge-salbutamol) enye okanye ngaphezulu ngenyanga kuthetha ukuba umngcipheko wakho we-asthma uphezulu. Yiya ekliniki kuhlolwe unyango lwakho.",
+   "zu": "Ukusebenzisa i-inhaler esiza ngokushesha (njenge-salbutamol) eyodwa noma ngaphezulu ngenyanga kusho ukuthi ingozi yakho yesifuba somoya iphezulu. Yana emtholampilo kuhlolwe ukwelashwa kwakho.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "High SABA use (more than 3 canisters per year; use of ≥ 1 ... canister per month indicates a high risk of asthma-related",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": true,
+   "en": "Avoid ibuprofen if you have a stomach (peptic) ulcer, asthma, high blood pressure, heart failure or kidney disease.",
+   "xh": "Musa ukusebenzisa i-ibuprofen ukuba unesilonda sesisu (peptic ulcer), i-asthma, uxinzelelo lwegazi oluphezulu, ukungasebenzi kwentliziyo okanye isifo sezintso.",
+   "zu": "Gwema i-ibuprofen uma unesilonda sesisu (peptic ulcer), isifuba somoya, umfutho wegazi ophezulu, ukwehluleka kwenhliziyo noma isifo sezinso.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Avoid ibuprofen if peptic ulcer, asthma, hypertension, heart failure, kidney disease.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": false,
+   "en": "High blood pressure may give no symptoms. It needs lifelong care to prevent stroke, heart disease, eye disease and kidney disease.",
+   "xh": "Uxinzelelo lwegazi oluphezulu lusenokungabi naziimpawu. Lufuna ukhathalelo ubomi bonke ukuthintela istrowukhi, isifo sentliziyo, isifo samehlo nesifo sezintso.",
+   "zu": "Umfutho wegazi ophezulu ungase ungabi nazimpawu. Udinga ukunakekelwa impilo yonke ukuze kuvinjwe i-stroke, isifo senhliziyo, isifo samehlo nesifo sezinso.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "hypertension is when it stays high, above a certain level. S/he may not have any symptoms. ... Explain importance of adherence and that patient will need lifelong hypertension care to prevent stroke, heart disease, eye disease and kidney disease.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication"
+   ],
+   "urgent": false,
+   "en": "If you have diabetes, look at your feet and wash them every day, and do not walk barefoot. Tell your health worker at once if you have a cut, blister or sore on your feet.",
+   "xh": "Ukuba uneswekile, jonga iinyawo zakho uze uzihlambe yonke imihla, kwaye ungahambi ngeenyawo ezingenazihlangu. Xelela umsebenzi wezempilo ngoko nangoko ukuba unomsiko, idyungudyungu okanye isilonda ezinyaweni.",
+   "zu": "Uma unesifo sikashukela, bheka izinyawo zakho uzigeze nsuku zonke, futhi ungahambi ngezinyawo ezingenazicathulo. Tshela umsebenzi wezempilo ngokushesha uma unomsiko, ibhamuza noma isilonda ezinyaweni.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Inspect and wash feet daily and carefully dry between the toes. ... Avoid walking barefoot ... Tell your health worker at once if you have any cuts, blisters or sores on the feet.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication",
+    "guides/ccmdd-chronic-meds-pickup",
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "If you come from another clinic, staff should give you treatment on the day you arrive. They may not send you away without treatment to fetch a transfer letter.",
+   "xh": "Ukuba uvela kwenye ikliniki, abasebenzi bafanele bakunike unyango ngomhla ofika ngawo. Abavumelekanga ukukugxotha ungenalo unyango ukuze uye kuthatha incwadi yokudluliselwa.",
+   "zu": "Uma uvela komunye umtholampilo, abasebenzi kumele bakunikeze ukwelashwa ngosuku ofika ngalo. Abavumelekile ukukuxosha ungenakho ukwelashwa ukuze uyolanda incwadi yokudluliselwa.",
+   "publisher": "South African National Department of Health",
+   "document": "National Differentiated Models of Care Standard Operating Procedures, April 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-05/WEB%20VERSION_South%20African%20National%20Differentiated%20Models%20of%20Care%20SOPs%202023_FINAL18042023.pdf",
+   "quote": "If a patient comes from a different facility, it is critical that the patient be provided with treatment on day of presentation to limit any further treatment interruption ... While referral letters are helpful, a patient cannot be required to leave the facility without treatment to first obtain a referral/transfer letter",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication",
+    "guides/ccmdd-chronic-meds-pickup"
+   ],
+   "urgent": false,
+   "en": "Before you travel, go to your clinic for a referral letter and enough medicine. If you must travel without warning, go to the nearest health facility as soon as you arrive, with proof of your condition and your medicine.",
+   "xh": "Phambi kokuba uhambe uhambo, yiya ekliniki ufumane incwadi yokuthunyelwa namayeza aneleyo. Ukuba kufuneka uhambe ngequbuliso, yiya kwiziko lempilo elikufuphi kwangoko nje ukuba ufikile, uphethe ubungqina besifo sakho namayeza akho.",
+   "zu": "Ngaphambi kokuthatha uhambo, yana emtholampilo uthole incwadi yokudluliselwa nomuthi owanele. Uma kumele uhambe ngokuzumayo, yana esikhungweni sezempilo esiseduze ngokushesha lapho ufika, uphethe ubufakazi besifo sakho nomuthi wakho.",
+   "publisher": "South African National Department of Health",
+   "document": "National Differentiated Models of Care Standard Operating Procedures, April 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-05/WEB%20VERSION_South%20African%20National%20Differentiated%20Models%20of%20Care%20SOPs%202023_FINAL18042023.pdf",
+   "quote": "come to the facility before travelling to inform them of your travel location and length of time away so that you can receive a referral letter and sufficient treatment supply. ... If the trip is not planned and you cannot come to the facility, it is important to go to the nearest facility in the travel area as soon as you arrive to make sure you can access treatment there. It is important to carry evidence of your condition and evidence of the treatment you are taking.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/chronic-medication-management",
+    "services/chronic-medication",
+    "guides/ccmdd-chronic-meds-pickup"
+   ],
+   "urgent": false,
+   "en": "If a clinic does not have your medicine, you can report it to Stop Stockouts and ask for help: SMS, WhatsApp or send a Please Call Me to 084 855 7867.",
+   "xh": "Ukuba ikliniki ayinawo amayeza akho, ungayixela kwa-Stop Stockouts uze ucele uncedo: thumela i-SMS, i-WhatsApp okanye i-Please Call Me ku-084 855 7867.",
+   "zu": "Uma umtholampilo ungenawo umuthi wakho, ungakubika ku-Stop Stockouts ucele usizo: thumela i-SMS, i-WhatsApp noma i-Please Call Me ku-084 855 7867.",
+   "publisher": "South African National Department of Health",
+   "document": "National Consolidated Guidelines (HIV), 14 May 2026, contact list",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2026-06/National%20Consolidated%20Guidelines%2014-05-2026%20version%202%20web%20FFF.pdf",
+   "quote": "To report drug stock-outs, or for assistance with drug stock-outs, please contact Stop Stockouts: SMS/please call me/WhatsApp (084) 855-7867",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/ccmdd-chronic-meds-pickup"
+   ],
+   "urgent": false,
+   "en": "Dablapmeds (also called CCMDD) is free. You collect your chronic medicine at a pick-up point closer to home or work.",
+   "xh": "I-Dablapmeds (ekwabizwa ngokuba yi-CCMDD) isimahla. Uthatha amayeza akho esifo esinganyangekiyo kwindawo yokulanda ekufuphi nekhaya okanye nomsebenzi.",
+   "zu": "I-Dablapmeds (ebizwa nangokuthi i-CCMDD) imahhala. Ulanda umuthi wakho wesifo esingamahlalakhona endaweni yokulanda eseduze nekhaya noma nomsebenzi.",
+   "publisher": "South African National Department of Health",
+   "document": "Dablapmeds patient leaflet, uploaded October 2025 (file dated October 2024)",
+   "url": "https://www.health.gov.za/wp-content/uploads/2025/10/CCMDD-Leaflets.pdf",
+   "quote": "Cost: The service is free • Convenience: Choose to collect your medicine from a place that is closer to your home or workplace.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/ccmdd-chronic-meds-pickup"
+   ],
+   "urgent": false,
+   "en": "To join, ask your nurse or doctor to register you. You must be stable on your medicine, choose to join, and have a valid ID, passport number or asylum seeker number. Diabetes, high blood pressure, HIV and asthma are some of the conditions included.",
+   "xh": "Ukujoyina, cela umongikazi okanye ugqirha wakho akubhalise. Kufuneka uzinzile kumayeza akho, ukhethe ukujoyina, kwaye ube nesazisi esisemthethweni, inombolo yepasipoti okanye inombolo yomfuni-khusi. Iswekile, uxinzelelo lwegazi oluphezulu, i-HIV ne-asthma zezinye zezifo ezibandakanyiweyo.",
+   "zu": "Ukuze ujoyine, cela umhlengikazi noma udokotela wakho akubhalise. Kumele uzinze emuthini wakho, ukhethe ukujoyina, futhi ube nomazisi osemthethweni, inombolo yephasipoti noma inombolo yomfuni-khoseli. Isifo sikashukela, umfutho wegazi ophezulu, i-HIV nesifuba somoya zingezinye zezifo ezifakiwe.",
+   "publisher": "South African National Department of Health",
+   "document": "CCMDD (Dablapmeds) FAQ web page",
+   "url": "https://www.health.gov.za/ccmdd-faq/",
+   "quote": "Ask your nurse or doctor to register you for Dablapmeds. If you are: - Stable on your medication - Have a valid ID, passport number or asylum seeker number, and choose to be on the programme. ... Your clinician will have the complete list of all the conditions, but some include: - Diabetes - Hypertension - HIV - Asthma, and many more.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/ccmdd-chronic-meds-pickup"
+   ],
+   "urgent": true,
+   "en": "Collect on the date written on your medicine collection card, even if you did not get an SMS. Take the card and your ID, passport or asylum permit.",
+   "xh": "Landa ngomhla obhalwe kwikhadi lakho lokulanda amayeza, nokuba akukhange ufumane i-SMS. Phatha ikhadi kunye nesazisi, ipasipoti okanye imvume yomfuni-khusi.",
+   "zu": "Landa ngosuku olubhalwe ekhadini lakho lokulanda umuthi, noma ungayitholanga i-SMS. Phatha ikhadi kanye nomazisi, iphasipoti noma imvume yomfuni-khoseli.",
+   "publisher": "South African National Department of Health",
+   "document": "Dablapmeds Medicine Collection Card (file dated December 2022, uploaded October 2023)",
+   "url": "https://www.health.gov.za/wp-content/uploads/2023/10/Medicine-Collection-Card.pdf",
+   "quote": "Collect your medicine from your chosen pick-up point on the scheduled collection date recorded on your Medicine Collection Card, even if you have not received an SMS.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/ccmdd-chronic-meds-pickup"
+   ],
+   "urgent": true,
+   "en": "If you do not get the medicine that was prescribed, contact the help desk on your collection card or go to your clinic.",
+   "xh": "Ukuba awuwafumani amayeza owabhalelweyo, qhagamshelana nedesika yoncedo ekwikhadi lakho lokulanda okanye uye ekliniki yakho.",
+   "zu": "Uma ungawutholi umuthi owawunqunyelwe, xhumana nedeski losizo elisekhadini lakho lokulanda noma uye emtholampilo wakho.",
+   "publisher": "South African National Department of Health",
+   "document": "CCMDD (Dablapmeds) FAQ web page",
+   "url": "https://www.health.gov.za/ccmdd-faq/",
+   "quote": "What happens if I don't get the medication that has been prescribed? Contact the help desk as indicated on your collection card or visit your clinic.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/ccmdd-chronic-meds-pickup",
+    "clinics/eastern-cape",
+    "clinics/free-state",
+    "clinics/gauteng",
+    "clinics/kwazulu-natal",
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/north-west",
+    "clinics/northern-cape"
+   ],
+   "urgent": false,
+   "en": "Dablapmeds (CCMDD medicine pickup) toll-free numbers: Eastern Cape, Free State and Mpumalanga 0800 272 222. Gauteng, Limpopo, Northern Cape and North West 080 151 6176. KwaZulu-Natal 0800 21 23 50.",
+   "xh": "Iinombolo ezingahlawulelwayo ze-Dablapmeds (ukulandwa kwamayeza e-CCMDD): Eastern Cape, Free State ne-Mpumalanga 0800 272 222. Gauteng, Limpopo, Northern Cape ne-North West 080 151 6176. KwaZulu-Natal 0800 21 23 50.",
+   "zu": "Izinombolo zamahhala ze-Dablapmeds (ukulandwa komuthi we-CCMDD): Eastern Cape, Free State ne-Mpumalanga 0800 272 222. Gauteng, Limpopo, Northern Cape ne-North West 080 151 6176. KwaZulu-Natal 0800 21 23 50.",
+   "publisher": "South African National Department of Health",
+   "document": "CCMDD contact web page",
+   "url": "https://www.health.gov.za/ccmdd-contact/",
+   "quote": "Eastern Cape, Free State and MpumalangaToll-free: 0800 272 222 ... Gauteng, Limpopo, Northern Cape and North WestToll-free: 080 151 6176 ... KwaZulu-NatalToll-free: 0800 21 23 50",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/ccmdd-chronic-meds-pickup"
+   ],
+   "urgent": false,
+   "en": "You can choose two people to collect for you. They must take your collection card, your ID and their own ID.",
+   "xh": "Ungakhetha abantu ababini abaza kukulandela. Kufuneka baphathe ikhadi lakho lokulanda, isazisi sakho nesabo.",
+   "zu": "Ungakhetha abantu ababili abazokulandela. Kumele baphathe ikhadi lakho lokulanda, umazisi wakho nowabo.",
+   "publisher": "South African National Department of Health",
+   "document": "CCMDD (Dablapmeds) FAQ web page",
+   "url": "https://www.health.gov.za/ccmdd-faq/",
+   "quote": "Yes, you can nominate two people to collect on your behalf. The person collecting on your behalf must take your medicine collection card as well as your ID and their own ID when collecting.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/ccmdd-chronic-meds-pickup"
+   ],
+   "urgent": false,
+   "en": "You still go to your clinic every 6 months, and at any time if you feel unwell.",
+   "xh": "Usaya ekliniki yakho rhoqo emva kweenyanga ezi-6, nangaliphi na ixesha ukuba awuziva mnandi.",
+   "zu": "Usaya emtholampilo wakho njalo ezinyangeni ezingu-6, nanoma nini uma ungazizwa kahle.",
+   "publisher": "South African National Department of Health",
+   "document": "Dablapmeds patient leaflet, uploaded October 2025 (file dated October 2024)",
+   "url": "https://www.health.gov.za/wp-content/uploads/2025/10/CCMDD-Leaflets.pdf",
+   "quote": "Visit your clinic only twice a year (every 6 months), unless you feel unwell.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/ccmdd-chronic-meds-pickup",
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "In the Western Cape, chronic medicine parcels come from the Chronic Dispensing Unit (CDU). If you are stable on chronic medicine, ask at your clinic if you can use it.",
+   "xh": "ENtshona Koloni, iipasile zamayeza ezifo ezinganyangekiyo zivela kwi-Chronic Dispensing Unit (CDU). Ukuba uzinzile kumayeza akho, buza ekliniki yakho ukuba ungayisebenzisa na.",
+   "zu": "ENtshonalanga Kapa, amaphasela omuthi wezifo ezingamahlalakhona avela ku-Chronic Dispensing Unit (CDU). Uma uzinzile emuthini wakho, buza emtholampilo wakho ukuthi ungayisebenzisa yini.",
+   "publisher": "Western Cape Government Department of Health and Wellness",
+   "document": "Western Cape delivers 400 000 chronic medicine parcels a month, 24 August 2026",
+   "url": "https://www.westerncape.gov.za/health-wellness/article/western-cape-delivers-400-000-chronic-medicine-parcels-month-freeing-clinics-patient-care",
+   "quote": "Chronic Dispensing Unit (CDU) packs approximately 2 million individual medicine items into an average of 400 000 patient-specific parcels every month. ... Clinically stable patients who take chronic medication are encouraged to ask the healthcare team at their local facility whether they are eligible to receive their medicine through the CDU.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental"
+   ],
+   "urgent": true,
+   "en": "Get urgent care for a tooth or gum problem if you have any of these: a temperature of 38°C or more with swelling of the face, jaw or next to the tooth; you cannot eat or drink; or tooth pain that is there without touching it or that wakes you at night.",
+   "xh": "Fumana unyango olungxamisekileyo lwengxaki yezinyo okanye yeentsini ukuba unayo nayiphi na kwezi: ubushushu obungama-38°C okanye ngaphezulu nokudumba kobuso, umhlathi okanye ecaleni kwezinyo; awukwazi ukutya okanye ukusela; okanye izinyo elibuhlungu ungalichukumisanga okanye elikuvusayo ebusuku.",
+   "zu": "Thola ukunakekelwa okuphuthumayo ngenkinga yezinyo noma yezinsini uma unanoma yikuphi kwalokhu: izinga lokushisa elingu-38°C noma ngaphezulu nokuvuvuka kobuso, umhlathi noma eceleni kwezinyo; awukwazi ukudla noma ukuphuza; noma izinyo elibuhlungu ungalithintanga noma elikuvusa ebusuku.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Give urgent attention to the patient with gum/teeth symptoms and any of: • Temperature ≥ 38°C and swelling of face/jaw/next to tooth • Unable to eat or drink • Tooth pain that is felt without touching tooth/gum or that wakes patient at night Refer urgently.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental"
+   ],
+   "urgent": true,
+   "en": "Signs of a tooth abscess are: severe throbbing pain, swelling next to the tooth or on the face, pain when the tooth is tapped, trouble opening the mouth or chewing, and pus around the tooth. Everyone with an abscess needs dental treatment, not only medicine.",
+   "xh": "Iimpawu zethumba lezinyo zezi: iintlungu ezinkulu ezigqumayo, ukudumba ecaleni kwezinyo okanye ebusweni, iintlungu xa izinyo linkqonkqozwa, ubunzima bokuvula umlomo okanye bokuhlafuna, nobovu obujikeleze izinyo. Wonke umntu onethumba ufuna unyango lwamazinyo, hayi amayeza kuphela.",
+   "zu": "Izimpawu zethumba lezinyo yilezi: ubuhlungu obukhulu obushayayo, ukuvuvuka eceleni kwezinyo noma ebusweni, ubuhlungu uma izinyo lingqongqozwa, ubunzima bokuvula umlomo noma bokuhlafuna, nobovu obuzungeze izinyo. Wonke umuntu onethumba udinga ukwelashwa kwamazinyo, hhayi umuthi kuphela.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "It is characterised by: » acute, severe, throbbing pain, » swelling adjacent to the tooth, or on the face, » pain worsened by tapping on affected teeth, » restricted mouth opening or difficulty chewing, » pus collection located around the tooth or at the apex of the root. ... Initiate treatment before referral: ... All cases for dental treatment.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental"
+   ],
+   "urgent": true,
+   "en": "After treatment for a tooth abscess, go back urgently if it gets worse, your temperature is 38°C or more, or you are no better after 2 days. Ask to see a dentist the same day if you are over 65, have HIV or diabetes, or misuse alcohol or drugs.",
+   "xh": "Emva kokunyangwa kwethumba lezinyo, buyela ngokungxamisekileyo ukuba liba mandundu, ubushushu bakho bungama-38°C okanye ngaphezulu, okanye awubi ngcono emva kweentsuku ezi-2. Cela ukubona ugqirha wamazinyo ngalo mini ukuba ungaphezu kweminyaka engama-65, une-HIV okanye iswekile, okanye usebenzisa kakubi utywala okanye iziyobisi.",
+   "zu": "Ngemva kokwelashwa kwethumba lezinyo, buyela ngokuphuthumayo uma liba libi, izinga lakho lokushisa lingu-38°C noma ngaphezulu, noma ungabi ngcono ngemva kwezinsuku ezingu-2. Cela ukubona udokotela wamazinyo ngalolo suku uma ungaphezu kweminyaka engu-65, une-HIV noma isifo sikashukela, noma usebenzisa kabi utshwala noma izidakamizwa.",
+   "publisher": "South African National Department of Health",
+   "document": "Adult Primary Care (APC) clinical tool 2023",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
+   "quote": "Advise to return and refer urgently if symptoms worsen, temperature ≥ 38°C or no better after 2 days. • Refer same day if > 65 years, alcohol/drug misuse, HIV or diabetes.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental"
+   ],
+   "urgent": true,
+   "en": "If a tooth is knocked out, keep the tooth and get treatment immediately. It can often be put back.",
+   "xh": "Ukuba izinyo likhutshiwe yingozi, ligcine izinyo uze ufumane unyango ngoko nangoko. Lidla ngokukwazi ukubuyiselwa.",
+   "zu": "Uma izinyo likhumuke ngengozi, ligcine izinyo uthole ukwelashwa ngokushesha. Livame ukukwazi ukubuyiselwa.",
+   "publisher": "World Health Organization Regional Office for Africa",
+   "document": "Promoting Oral Health in Africa",
+   "url": "https://iris.who.int/server/api/core/bitstreams/e45329c6-4607-4ba3-8545-912c4e6ee466/content",
+   "quote": "displaced or knocked-out teeth can often be put back in place if the tooth is preserved and immediate treatment is given.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental"
+   ],
+   "urgent": true,
+   "en": "If you have a heart murmur, tell the dentist before treatment. You may need antibiotics before a tooth is pulled.",
+   "xh": "Ukuba une-heart murmur, xelela ugqirha wamazinyo phambi konyango. Usenokufuna ii-antibiotics phambi kokuba kukhutshwe izinyo.",
+   "zu": "Uma une-heart murmur, tshela udokotela wamazinyo ngaphambi kokwelashwa. Ungase udinge ama-antibiotic ngaphambi kokukhishwa kwezinyo.",
+   "publisher": "South African National Department of Health",
+   "document": "Primary Healthcare Guidelines, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Advise patients to inform health care providers of the presence of the heart murmur when reporting for medical or dental treatment. ... Should be given prior to certain invasive diagnostic and therapeutic procedures e.g. tooth extraction, to prevent infective endocarditis.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental"
+   ],
+   "urgent": false,
+   "en": "National policy says dental services at public primary health facilities are free. Not every clinic has them, so phone first.",
+   "xh": "Umgaqo-nkqubo wesizwe uthi iinkonzo zamazinyo kumaziko karhulumente ezempilo olusisiseko zisimahla. Ayizizo zonke iikliniki ezinazo, ngoko fowuna kuqala.",
+   "zu": "Inqubomgomo kazwelonke ithi izinsizakalo zamazinyo ezikhungweni zikahulumeni zezempilo eziyisisekelo zimahhala. Akuyona yonke imitholampilo enazo, ngakho shaya ucingo kuqala.",
+   "publisher": "South African National Department of Health",
+   "document": "National Oral Health Policy and Strategy 2024-2034",
+   "url": "https://www.health.gov.za/wp-content/uploads/2025/03/National-Oral-Health-Policy-and-Strategy-2024-2034.pdf",
+   "quote": "In the primary health facilities oral health services are provided for free to the patients.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental"
+   ],
+   "urgent": false,
+   "en": "The national plan lists these primary dental services: examination, pulling teeth, cleaning, fillings, emergency root treatment and X-rays. This does not mean your clinic has them, so phone first.",
+   "xh": "Isicwangciso sesizwe sidwelisa ezi nkonzo zamazinyo zisisiseko: ukuhlolwa, ukukhupha amazinyo, ukucoca, ukuvala imingxuma, unyango olungxamisekileyo lweengcambu nee-X-ray. Oku akuthethi ukuba ikliniki yakho inazo, ngoko fowuna kuqala.",
+   "zu": "Uhlelo lukazwelonke lubala lezi zinsizakalo zamazinyo eziyisisekelo: ukuhlolwa, ukukhishwa kwamazinyo, ukuhlanzwa, ukugcwaliswa, ukwelashwa okuphuthumayo kwezimpande nama-X-ray. Lokhu akusho ukuthi umtholampilo wakho unazo, ngakho shaya ucingo kuqala.",
+   "publisher": "South African National Department of Health",
+   "document": "National Oral Health Policy and Strategy 2024-2034",
+   "url": "https://www.health.gov.za/wp-content/uploads/2025/03/National-Oral-Health-Policy-and-Strategy-2024-2034.pdf",
+   "quote": "Primary oral health curative services Examination Extraction Scaling and polishing Three surface restoration Emergency endodontics Intra and extra oral x-rays",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental"
+   ],
+   "urgent": false,
+   "en": "Brush your teeth twice a day with fluoride toothpaste. A lot of sugar in food and drinks can lead to tooth decay, pain and infection.",
+   "xh": "Hlamba amazinyo kabini ngemini ngentlama yamazinyo ene-fluoride. Iswekile eninzi ekutyeni naseziselweni ingabangela ukubola kwamazinyo, iintlungu nosulelo.",
+   "zu": "Xubha kabili ngosuku ngomuthi wokuxubha one-fluoride. Ushukela omningi ekudleni naseziphuzweni ungabangela ukubola kwamazinyo, ubuhlungu nokutheleleka.",
+   "publisher": "World Health Organization",
+   "document": "Oral health fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health",
+   "quote": "A continued high intake of free sugars, inadequate exposure to fluoride and a lack of removal of plaque by toothbrushing can lead to caries, pain and sometimes tooth loss and infection. ... Twice-daily tooth brushing with fluoride-containing toothpaste (1000 to 1500 ppm) should be encouraged.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/dental-care-public-clinics",
+    "services/dental",
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "In Western Cape public hospitals, dentures are charged by item. Some people pay 10% or 20% of the cost, depending on income. People with a social grant and the required proof get services free, with some exceptions.",
+   "xh": "Kwizibhedlele zikarhulumente zaseNtshona Koloni, amazinyo okufakelwa ahlawuliswa ngento nganye. Abanye abantu bahlawula i-10% okanye i-20% yeendleko, ngokuxhomekeke kwingeniso. Abantu abanesibonelelo sentlalo nobungqina obufunekayo bafumana iinkonzo simahla, ngaphandle kwezinto ezithile.",
+   "zu": "Ezibhedlela zikahulumeni zaseNtshonalanga Kapa, amazinyo okufakelwa akhokhelwa ngento ngayinye. Abanye abantu bakhokha u-10% noma u-20% wezindleko, kuye ngomholo. Abantu abanesibonelelo somphakathi nobufakazi obudingekayo bathola izinsizakalo mahhala, ngaphandle kwezinto ezithile.",
+   "publisher": "Western Cape Government",
+   "document": "Uniform Patient Fee Schedule Regulations 2026, Provincial Gazette Extraordinary 9216, 31 March 2026",
+   "url": "https://www.westerncape.gov.za/department-premier/files/wcg-blob-files?file=2026-04%2F9216-Extra-Uniform-Patient-Fee-2026_0.pdf&type=file",
+   "quote": "A dental laboratory device is charged on an itemised basis in accordance with tender prices when such devices are issued to patients, e.g. crowns, bridges and dentures. ... Patients classified in the abovementioned group receive all services free of charge, except for certain exclusions as set out below. ... 1530 Dental Items – Item Fee Item H1 10% of full costs H2 20% of full costs",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic",
+    "clinics"
+   ],
+   "urgent": true,
+   "en": "Every health facility and emergency unit must accept emergency cases, whatever its level.",
+   "xh": "Onke amaziko empilo namacandelo ongxamiseko kufuneka amkele iimeko zongxamiseko, nokuba akweliphi na inqanaba.",
+   "zu": "Zonke izikhungo zezempilo neminyango yeziphuthumayo kumele zamukele izimo eziphuthumayo, noma ngabe zikuliphi izinga.",
+   "publisher": "National Department of Health",
+   "document": "Referral Policy for South African Health Services and Referral Implementation Guidelines, August 2020",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2021-03/National%20Referral%20Policy%20for%20SA%20Health%20Services%20and%20Implementation%20Guidelines%20Aug%202020.pdf",
+   "quote": "All health facilities / emergency units must accept all emergency cases; irrespective of the level of care.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic",
+    "",
+    "clinics/eastern-cape",
+    "clinics/free-state",
+    "clinics/gauteng",
+    "clinics/kwazulu-natal",
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/north-west",
+    "clinics/northern-cape",
+    "clinics/western-cape"
+   ],
+   "urgent": true,
+   "en": "You have the right to timely emergency care at any health facility that is open, even if you cannot pay.",
+   "xh": "Unelungelo lokufumana unyango longxamiseko ngexesha kulo naliphi na iziko lempilo elivuliweyo, nokuba awukwazi ukuhlawula.",
+   "zu": "Unelungelo lokuthola ukunakekelwa okuphuthumayo ngesikhathi kunoma yisiphi isikhungo sezempilo esivuliwe, noma ungakwazi ukukhokha.",
+   "publisher": "National Department of Health",
+   "document": "Ideal Clinic and Community Health Centre Manual, Version 20, February 2026",
+   "url": "https://www.idealhealthfacility.org.za/App/Document/Download/416",
+   "quote": "receiving timely emergency care at any health care facility that is ... open regardless of one's ability to pay;",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic",
+    "clinics"
+   ],
+   "urgent": false,
+   "en": "If you go to a district or regional hospital without a referral letter, national policy says staff must assess you and give the treatment you need. They then refer you to the facility closest to your home.",
+   "xh": "Ukuba uya kwisibhedlele sesithili (district) okanye sengingqi (regional) ungenayo incwadi yokuthunyelwa, umgaqo-nkqubo wesizwe uthi abasebenzi kufuneka bakuhlole bakunike unyango olufunayo. Emva koko bakuthumela kwiziko elikufuphi nekhaya lakho.",
+   "zu": "Uma uya esibhedlela sesigodi (district) noma sesifunda (regional) ungenayo incwadi yokudluliselwa, inqubomgomo kazwelonke ithi abasebenzi kumele bakuhlole bakunikeze ukwelashwa okudingayo. Bese bekuthumela esikhungweni esiseduze nekhaya lakho.",
+   "publisher": "National Department of Health",
+   "document": "Referral Policy for South African Health Services and Referral Implementation Guidelines, August 2020",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2021-03/National%20Referral%20Policy%20for%20SA%20Health%20Services%20and%20Implementation%20Guidelines%20Aug%202020.pdf",
+   "quote": "Patients presenting without a referral letter ... must be assessed, provided with the required treatment, counselled and referred to the facility closest to their ... No patient should be refused treatment.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic",
+    "clinics"
+   ],
+   "urgent": false,
+   "en": "A regional, tertiary or central hospital may charge an extra \"by-pass fee\" if you go there without a referral when you should not have.",
+   "xh": "Isibhedlele sengingqi, esikwinqanaba eliphezulu (tertiary) okanye esiphakathi (central) sisenokuhlawulisa imali eyongezelelweyo (\"by-pass fee\") ukuba uya khona ungathunyelwanga kanti bekufuneka uthunyelwe.",
+   "zu": "Isibhedlela sesifunda (regional), se-tertiary noma se-central singakhokhisa imali eyengeziwe (\"by-pass fee\") uma uya khona ungathunyelwanga kanti bekumele uthunyelwe.",
+   "publisher": "National Department of Health",
+   "document": "Referral Policy for South African Health Services and Referral Implementation Guidelines, August 2020",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2021-03/National%20Referral%20Policy%20for%20SA%20Health%20Services%20and%20Implementation%20Guidelines%20Aug%202020.pdf",
+   "quote": "A by-pass fee may be instituted by regional, tertiary and central health establishments if the patient is an ... inappropriate self-referral.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system",
+    "clinics"
+   ],
+   "urgent": false,
+   "en": "Your clinic will usually refer you to a district hospital. In some provinces it may be a regional hospital.",
+   "xh": "Ikliniki yakho idla ngokukuthumela kwisibhedlele sesithili. Kwamanye amaphondo sinokuba sisibhedlele sengingqi.",
+   "zu": "Umtholampilo wakho uvame ukukuthumela esibhedlela sesigodi (district). Kwezinye izifundazwe kungaba isibhedlela sesifunda (regional).",
+   "publisher": "National Department of Health",
+   "document": "Referral Policy for South African Health Services and Referral Implementation Guidelines, August 2020",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2021-03/National%20Referral%20Policy%20for%20SA%20Health%20Services%20and%20Implementation%20Guidelines%20Aug%202020.pdf",
+   "quote": "The district hospital or regional hospital (in specific provincial circumstances) will be the primary point of referral from the ... PHC level of services.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system"
+   ],
+   "urgent": false,
+   "en": "When a clinic refers you, staff should fill in a standard referral form that goes with you, and an appointment should be made.",
+   "xh": "Xa ikliniki ikuthumela, abasebenzi bafanele bagcwalise ifomu yokuthunyelwa ehamba nawe, kwaye kufanele kwenziwe idinga.",
+   "zu": "Uma umtholampilo ukuthumela, abasebenzi kumele bagcwalise ifomu lokudluliselwa elihamba nawe, futhi kumele kwenziwe isikhathi sokubonana.",
+   "publisher": "National Department of Health",
+   "document": "Referral Policy for South African Health Services and Referral Implementation Guidelines, August 2020",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2021-03/National%20Referral%20Policy%20for%20SA%20Health%20Services%20and%20Implementation%20Guidelines%20Aug%202020.pdf",
+   "quote": "An appointment should be scheduled with the relevant institution ... A standardised referral form should be completed and accompany the patient.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system"
+   ],
+   "urgent": false,
+   "en": "When you are referred, take the medicine you were already given with you where possible.",
+   "xh": "Xa uthunyelwa, phatha amayeza osele uwanikiwe ukuba kunokwenzeka.",
+   "zu": "Uma uthunyelwa, hamba nomuthi osuwunikiwe uma kungenzeka.",
+   "publisher": "National Department of Health",
+   "document": "Referral Policy for South African Health Services and Referral Implementation Guidelines, August 2020",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2021-03/National%20Referral%20Policy%20for%20SA%20Health%20Services%20and%20Implementation%20Guidelines%20Aug%202020.pdf",
+   "quote": "Where possible, medicine already dispensed to the patient should be taken with the patient to the referral facility",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system"
+   ],
+   "urgent": false,
+   "en": "National policy provides for planned patient transport when you are referred to a facility a long way away and it is not an emergency. Ask the clinic that refers you.",
+   "xh": "Umgaqo-nkqubo wesizwe ubonelela ngesithuthi esicwangcisiweyo sezigulane xa uthunyelwa kwiziko elikude kwaye ingelongxamiseko. Buza ikliniki ekuthumelayo.",
+   "zu": "Inqubomgomo kazwelonke ihlinzekela ngezokuthutha ezihleliwe zeziguli uma uthunyelwa esikhungweni esikude futhi kungesona isimo esiphuthumayo. Buza umtholampilo okuthumelayo.",
+   "publisher": "National Department of Health",
+   "document": "Referral Policy for South African Health Services and Referral Implementation Guidelines, August 2020",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2021-03/National%20Referral%20Policy%20for%20SA%20Health%20Services%20and%20Implementation%20Guidelines%20Aug%202020.pdf",
+   "quote": "Planned patient transport services are available for all non-emergency patients referred for consultation from one health ... institution to another that is a significant distance away.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system"
+   ],
+   "urgent": false,
+   "en": "Staff should explain why you are being referred, how to prepare and what it is expected to cost.",
+   "xh": "Abasebenzi bafanele bachaze ukuba kutheni uthunyelwa, uzilungiselela njani, nokuba kulindeleke ukuba kubize malini.",
+   "zu": "Abasebenzi kumele bachaze ukuthi kungani uthunyelwa, ukuthi uzilungiselela kanjani, nokuthi kulindeleke ukuthi kubize malini.",
+   "publisher": "National Department of Health",
+   "document": "Referral Policy for South African Health Services and Referral Implementation Guidelines, August 2020",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2021-03/National%20Referral%20Policy%20for%20SA%20Health%20Services%20and%20Implementation%20Guidelines%20Aug%202020.pdf",
+   "quote": "Explain to the client the need for referral, reasons for choice of doctor or facility, preparation, expected cost and",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system"
+   ],
+   "urgent": false,
+   "en": "You have the right to be referred for a second opinion if you ask.",
+   "xh": "Unelungelo lokuthunyelwa ukuze ufumane uluvo lwesibini ukuba uyacela.",
+   "zu": "Unelungelo lokuthunyelwa ukuze uthole umbono wesibili uma ucela.",
+   "publisher": "National Department of Health",
+   "document": "Ideal Clinic and Community Health Centre Manual, Version 20, February 2026",
+   "url": "https://www.idealhealthfacility.org.za/App/Document/Download/416",
+   "quote": "Everyone has the right to be referred for a second opinion on ... request to a health provider of one’s choice.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "Health facilities must tell you their opening and closing times. Where practical, they must also tell you about any fees before you get care.",
+   "xh": "Amaziko empilo kufuneka akuxelele amaxesha awo okuvula nokuvala. Apho kunokwenzeka, kufuneka akuxelele nangeentlawulo phambi kokuba ufumane unyango.",
+   "zu": "Izikhungo zezempilo kumele zikutshele izikhathi zazo zokuvula nokuvala. Lapho kungenzeka, kumele zikutshele nangezimali ezikhokhwayo ngaphambi kokuthola ukunakekelwa.",
+   "publisher": "National Department of Health",
+   "document": "Norms and Standards Regulations Applicable to Different Categories of Health Establishments, 2017 (Government Gazette 41419)",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201802/41419gon67.pdf",
+   "quote": "service opening and closing times, ... provide users with information on any fees that are payable for health care ... services, insofar it being practical to do so before the commencement of",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "Health facilities must sort patients by how serious their condition is, so sicker people may be seen before you.",
+   "xh": "Amaziko empilo kufuneka ahlele izigulane ngokobuzaza bemeko yazo, ngoko abantu abagula kakhulu basenokubonwa phambi kwakho.",
+   "zu": "Izikhungo zezempilo kumele zihlele iziguli ngokobucayi besimo sazo, ngakho abantu abagula kakhulu bangase babonwe ngaphambi kwakho.",
+   "publisher": "National Department of Health",
+   "document": "Norms and Standards Regulations Applicable to Different Categories of Health Establishments, 2017 (Government Gazette 41419)",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201802/41419gon67.pdf",
+   "quote": "ensure that users are attended to in a manner ... which is consistent with the nature and severity of their health condition, ... implement a system of triage;",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "National clinic standards call for an appointment system for long-term illness, and for mother, child and reproductive health visits. Ask your clinic for a date and time slot.",
+   "xh": "Imigangatho yesizwe yeekliniki ifuna inkqubo yamadinga ezifo ezihlala ixesha elide, notyelelo loomama, abantwana nempilo yokuzala. Cela ikliniki yakho ikunike umhla nexesha.",
+   "zu": "Amazinga kazwelonke emitholampilo adinga uhlelo lwezikhathi zokubonana lwezifo ezingamahlalakhona, nokuvakasha komama, izingane nezempilo yokuzala. Cela umtholampilo wakho ukunikeze usuku nesikhathi.",
+   "publisher": "National Department of Health",
+   "document": "Ideal Clinic and Community Health Centre Manual, Version 20, February 2026",
+   "url": "https://www.idealhealthfacility.org.za/App/Document/Download/416",
+   "quote": "ICSM compliant patient appointment system for patients with chronic health ... conditions or requiring MCSRH and health support services is in use",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "If you miss a clinic appointment, go within five working days. National guidance says you should still be seen, after the people booked for that time.",
+   "xh": "Ukuba uphose idinga lasekliniki, yiya zingaphelanga iintsuku ezintlanu zokusebenza. Isikhokelo sesizwe sithi usafanele ubonwe, emva kwabantu ababekelwe elo xesha.",
+   "zu": "Uma uphuthelwe isikhathi sasemtholampilo, yana zingakapheli izinsuku ezinhlanu zokusebenza. Umhlahlandlela kazwelonke uthi kusamele ubonwe, ngemva kwabantu ababhalelwe leso sikhathi.",
+   "publisher": "National Department of Health",
+   "document": "Ideal Clinic and Community Health Centre Manual, Version 20, February 2026",
+   "url": "https://www.idealhealthfacility.org.za/App/Document/Download/416",
+   "quote": "Should they come within five working days after their scheduled date, they will be consulted ... after all the patients allocated to that time slot have been consulted, even if they arrive first.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "Anyone may complain about how they were treated at a health facility and have the complaint investigated.",
+   "xh": "Nabani na angakhalaza ngendlela aphathwe ngayo kwiziko lempilo, kwaye isikhalazo siphandwe.",
+   "zu": "Noma ubani angakhononda ngendlela aphathwe ngayo esikhungweni sezempilo, futhi isikhalazo siphenywe.",
+   "publisher": "National Department of Health",
+   "document": "National Guideline to Manage Complaints, Compliments and Suggestions, Version 2, 2022",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/National%2520Guideline%2520to%2520Manage%2520Complaints%2520Compliments%2520and%2520Suggestions%2520Version%25202_Web%2520layout.pdf",
+   "quote": "any person may lay a complaint about ... the manner in which he or she was treated at a health establishment and have the complaint",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "You can complain by speaking to the official in charge of complaints or by filling in a form. A family member or friend can do it for you.",
+   "xh": "Ungakhalaza ngokuthetha negosa elijongene nezikhalazo okanye ngokugcwalisa ifomu. Ilungu losapho okanye umhlobo angakwenzela oko.",
+   "zu": "Ungakhononda ngokukhuluma nesikhulu esiphethe izikhalazo noma ngokugcwalisa ifomu. Ilungu lomndeni noma umngane angakwenzela lokho.",
+   "publisher": "National Department of Health",
+   "document": "National Guideline to Manage Complaints, Compliments and Suggestions, Version 2, 2022",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/National%2520Guideline%2520to%2520Manage%2520Complaints%2520Compliments%2520and%2520Suggestions%2520Version%25202_Web%2520layout.pdf",
+   "quote": "Lodge a complaint or record a compliment or suggestion ... VERBALLY: ... IN WRITING: ... ASK A FAMILY ... To submit a complaint, ... on your behalf in writing or",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "Your complaint should be acknowledged within 5 working days and resolved within 25 working days. If it needs longer, they should give you updates.",
+   "xh": "Isikhalazo sakho sifanele samkelwe zingaphelanga iintsuku ezi-5 zokusebenza size sisonjululwe zingaphelanga iintsuku ezingama-25 zokusebenza. Ukuba sifuna ixesha elongezelelweyo, bafanele bakwazise ngenkqubela.",
+   "zu": "Isikhalazo sakho kumele samukelwe zingakapheli izinsuku ezingu-5 zokusebenza sixazululwe zingakapheli izinsuku ezingu-25 zokusebenza. Uma sidinga isikhathi esengeziwe, kumele bakwazise ngenqubekela phambili.",
+   "publisher": "National Department of Health",
+   "document": "National Guideline to Manage Complaints, Compliments and Suggestions, Version 2, 2022",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/National%2520Guideline%2520to%2520Manage%2520Complaints%2520Compliments%2520and%2520Suggestions%2520Version%25202_Web%2520layout.pdf",
+   "quote": "The complaint will be acknowledged within 5 working days ... The complaint will be resolved and redress conducted within 25 working days. ... Should the case require more time for investigation, updates will be provided.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic"
+   ],
+   "urgent": false,
+   "en": "If the facility does not answer or you are not satisfied, take the complaint to the district manager or the provincial head of health. After that you can go to the Health Ombud.",
+   "xh": "Ukuba iziko aliphenduli okanye awanelisekanga, sisa isikhalazo kumphathi wesithili okanye kwintloko yezempilo yephondo. Emva koko ungaya kwi-Health Ombud.",
+   "zu": "Uma isikhungo singaphenduli noma unganelisekile, yisa isikhalazo kumphathi wesigodi (district manager) noma enhlokweni yezempilo yesifundazwe. Ngemva kwalokho ungaya ku-Health Ombud.",
+   "publisher": "National Department of Health",
+   "document": "National Guideline to Manage Complaints, Compliments and Suggestions, Version 2, 2022",
+   "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/National%2520Guideline%2520to%2520Manage%2520Complaints%2520Compliments%2520and%2520Suggestions%2520Version%25202_Web%2520layout.pdf",
+   "quote": "In case of no response or dissatisfaction with how the complaint was managed during Stage ... head of health or the district manager. ... person during stages 1 and 2, or time frames for resolution have lapsed, the patient or their ... the Health Ombud situated in the Office of Health Standards Compliance",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "guides/hospital-referral-system",
+    "guides/find-nearest-clinic",
+    "clinics/eastern-cape",
+    "clinics/free-state",
+    "clinics/gauteng",
+    "clinics/kwazulu-natal",
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/north-west",
+    "clinics/northern-cape",
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "Health Ombud complaints: call 080 911 6472 (toll-free). You may complain anonymously.",
+   "xh": "Izikhalazo kwi-Health Ombud: fowunela 080 911 6472 (awuhlawulelwa). Ungakhalaza ungachazanga igama lakho.",
+   "zu": "Izikhalazo ku-Health Ombud: shayela 080 911 6472 (mahhala). Ungakhononda ungalishongo igama lakho.",
+   "publisher": "Health Ombud",
+   "document": "Health Ombud website",
+   "url": "https://healthombud.org.za/",
+   "quote": "Report unresolved complaints regarding the poor quality of healthcare ... Complaints may be lodged anonymously with identity protected! ... 080 911 6472 ... Toll-free Complaints Call Centre",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "In Western Cape public hospitals, people on a social grant or supported by the Unemployment Insurance Fund (UIF) pay nothing for most services, but they must show written proof.",
+   "xh": "Kwizibhedlele zikarhulumente zaseNtshona Koloni, abantu abafumana isibonelelo sentlalo okanye abaxhaswa yi-Unemployment Insurance Fund (UIF) abahlawuli nto kwiinkonzo ezininzi, kodwa kufuneka babonise ubungqina obubhaliweyo.",
+   "zu": "Ezibhedlela zikahulumeni zaseNtshonalanga Kapa, abantu abathola isibonelelo somphakathi noma abasekelwa yi-Unemployment Insurance Fund (UIF) abakhokhi lutho ezinsizakalweni eziningi, kodwa kumele bakhombise ubufakazi obubhaliwe.",
+   "publisher": "Western Cape Government",
+   "document": "Uniform Patient Fee Schedule Regulations, 2026 (Provincial Notice 114, Provincial Gazette Extraordinary 9216, 31 March 2026)",
+   "url": "https://www.westerncape.gov.za/department-premier/files/wcg-blob-files?file=2026-04%2F9216-Extra-Uniform-Patient-Fee-2026_0.pdf&type=file",
+   "quote": "Patients classified in the abovementioned group receive all services free of charge, except for certain exclusions as set ... Patients may only be placed in the H0 tariff category if they provide proof that they ... are recipients of one of the social grants mentioned above and have provided written proof from the provincial ... are formally unemployed and have produced written proof from the Department of Labour.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "If you are unemployed but have no UIF papers, a Western Cape hospital works out your fee from your income. A sworn affidavit is not accepted as proof of formal unemployment.",
+   "xh": "Ukuba awuphangeli kodwa awunawo amaphepha e-UIF, isibhedlele saseNtshona Koloni sibala intlawulo yakho ngokwengeniso yakho. Ingxelo efungelweyo ayamkelwa njengobungqina bokuba awuphangeli ngokusesikweni.",
+   "zu": "Uma ungasebenzi kodwa ungenawo amaphepha e-UIF, isibhedlela saseNtshonalanga Kapa sibala imali yakho ngokomholo wakho. Isitatimende esifungelwe asamukelwa njengobufakazi bokungasebenzi ngokusemthethweni.",
+   "publisher": "Western Cape Government",
+   "document": "Uniform Patient Fee Schedule Regulations, 2026 (Provincial Notice 114, Provincial Gazette Extraordinary 9216, 31 March 2026)",
+   "url": "https://www.westerncape.gov.za/department-premier/files/wcg-blob-files?file=2026-04%2F9216-Extra-Uniform-Patient-Fee-2026_0.pdf&type=file",
+   "quote": "An unemployed person who cannot produce supporting documentation should be assessed according to the means ... test. A sworn affidavit is not accepted as proof for formally unemployed persons.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "In the Western Cape, if you get a grant other than the older persons’ grant and show only a SASSA card and ID, hospital care is free for three visits. After that your income is assessed, so bring written proof of the grant.",
+   "xh": "ENtshona Koloni, ukuba ufumana isibonelelo esingesiso esabantu abadala kwaye ubonisa kuphela ikhadi le-SASSA nesazisi, unyango lwasesibhedlele lusimahla kutyelelo oluthathu. Emva koko kuhlolwa ingeniso yakho, ngoko phatha ubungqina obubhaliweyo besibonelelo.",
+   "zu": "ENtshonalanga Kapa, uma uthola isibonelelo okungesona esabantu abadala futhi ukhombisa ikhadi le-SASSA nomazisi kuphela, ukunakekelwa esibhedlela kumahhala ekuvakasheni okuthathu. Ngemva kwalokho kuhlolwa umholo wakho, ngakho phatha ubufakazi obubhaliwe besibonelelo.",
+   "publisher": "Western Cape Government",
+   "document": "Uniform Patient Fee Schedule Regulations, 2026 (Provincial Notice 114, Provincial Gazette Extraordinary 9216, 31 March 2026)",
+   "url": "https://www.westerncape.gov.za/department-premier/files/wcg-blob-files?file=2026-04%2F9216-Extra-Uniform-Patient-Fee-2026_0.pdf&type=file",
+   "quote": "Social grant beneficiaries in receipt of a grant other than an older persons’ grant who only present a South African ... Social Security Agency (SASSA) card and proof of identification (ID) must be assessed as H0 for three visits and ... thereafter according to the means test.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "In Western Cape public hospitals, the lowest fee group that pays is a single person earning under R70 000 a year, or a household earning under R100 000. An outpatient visit to a general doctor costs this group R60 at level 1 and 2 hospitals and R65 at level 3.",
+   "xh": "Kwizibhedlele zikarhulumente zaseNtshona Koloni, elona qela lihlawula kancinci ngumntu ongatshatanga ofumana ngaphantsi kwe-R70 000 ngonyaka, okanye ikhaya elifumana ngaphantsi kwe-R100 000. Utyelelo lwangaphandle kugqirha oqhelekileyo lubiza eli qela i-R60 kwizibhedlele zenqanaba 1 nele-2 ne-R65 kwinqanaba 3.",
+   "zu": "Ezibhedlela zikahulumeni zaseNtshonalanga Kapa, iqembu elikhokha kancane kakhulu umuntu ongashadile ohola ngaphansi kuka-R70 000 ngonyaka, noma umndeni ohola ngaphansi kuka-R100 000. Ukuvakashela udokotela ojwayelekile njengesiguli sangaphandle kubiza leli qembu u-R60 ezibhedlela zezinga 1 no-2 no-R65 ezingeni 3.",
+   "publisher": "Western Cape Government",
+   "document": "Uniform Patient Fee Schedule Regulations, 2026 (Provincial Notice 114, Provincial Gazette Extraordinary 9216, 31 March 2026)",
+   "url": "https://www.westerncape.gov.za/department-premier/files/wcg-blob-files?file=2026-04%2F9216-Extra-Uniform-Patient-Fee-2026_0.pdf&type=file",
+   "quote": "Less than R70 000           Less than R100 000 ... Outpatient Consultation – General medical practitioner        Visit           H1            60               60               65",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "Medical aid members and their dependants pay the full fee at Western Cape public hospitals.",
+   "xh": "Amalungu e-medical aid nabo baxhomekeke kubo bahlawula intlawulo epheleleyo kwizibhedlele zikarhulumente zaseNtshona Koloni.",
+   "zu": "Amalungu e-medical aid nabancike kubo bakhokha imali ephelele ezibhedlela zikahulumeni zaseNtshonalanga Kapa.",
+   "publisher": "Western Cape Government",
+   "document": "Uniform Patient Fee Schedule Regulations, 2026 (Provincial Notice 114, Provincial Gazette Extraordinary 9216, 31 March 2026)",
+   "url": "https://www.westerncape.gov.za/department-premier/files/wcg-blob-files?file=2026-04%2F9216-Extra-Uniform-Patient-Fee-2026_0.pdf&type=file",
+   "quote": "In the following instances subsidised patients are classified as full-paying patients: ... members and dependants of a medical scheme;",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "In the Western Cape, take your clinic card, referral letter and ID to the clinic if you have them.",
+   "xh": "ENtshona Koloni, phatha ikhadi lakho lasekliniki, incwadi yokuthunyelwa nesazisi xa usiya ekliniki, ukuba unazo.",
+   "zu": "ENtshonalanga Kapa, phatha ikhadi lakho lasemtholampilo, incwadi yokudluliselwa nomazisi uma uya emtholampilo, uma unakho.",
+   "publisher": "Western Cape Government",
+   "document": "Accessing Health Services",
+   "url": "https://www.westerncape.gov.za/service/accessing-health-services",
+   "quote": "If you have supporting documentation (clinic card, referral, ID) take these with you.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/western-cape"
+   ],
+   "urgent": false,
+   "en": "Western Cape health department contact centre, for general enquiries: 0860 142 142.",
+   "xh": "Iziko loqhagamshelwano lesebe lezempilo laseNtshona Koloni, lemibuzo jikelele: 0860 142 142.",
+   "zu": "Isikhungo sokuxhumana somnyango wezempilo waseNtshonalanga Kapa, semibuzo ejwayelekile: 0860 142 142.",
+   "publisher": "Western Cape Department of Health and Wellness",
+   "document": "Contact us",
+   "url": "https://www.westerncape.gov.za/health-wellness/contact-us",
+   "quote": "General Enquiries ... Contact Centre: ... 0860 142 142",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/free-state"
+   ],
+   "urgent": false,
+   "en": "Free State health department help line and complaints: 0800 535 554.",
+   "xh": "Umnxeba woncedo nezikhalazo wesebe lezempilo laseFree State: 0800 535 554.",
+   "zu": "Ucingo losizo nezikhalazo lomnyango wezempilo waseFree State: 0800 535 554.",
+   "publisher": "South African Government",
+   "document": "Government call centres and help lines",
+   "url": "https://www.gov.za/about-government/government-call-centres-and-help-lines",
+   "quote": "Free State - 0800 535 554",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/gauteng"
+   ],
+   "urgent": false,
+   "en": "Gauteng Health complaints: 0800 203 886, toll-free, 24 hours. You can also go to the quality assurance office at the facility.",
+   "xh": "Izikhalazo zezempilo zaseGauteng: 0800 203 886, awuhlawulelwa, iiyure ezingama-24. Ungaya nakwi-ofisi yomgangatho (quality assurance) kwiziko elo.",
+   "zu": "Izikhalazo zezempilo zaseGauteng: 0800 203 886, mahhala, amahora angu-24. Ungaya nasehhovisi lekhwalithi (quality assurance) esikhungweni.",
+   "publisher": "Gauteng Department of Health (gov.za)",
+   "document": "Media statement on patient complaints, 8 September 2024",
+   "url": "https://www.gov.za/news/media-statements/gauteng-health-probes-allegations-against-one-its-hospitals-reported-patient",
+   "quote": "report their complaints to the quality assurance offices located at each facility ... 24-hour customer line on 0800 203 886 which is a toll free number",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/kwazulu-natal"
+   ],
+   "urgent": false,
+   "en": "If you have a question about a KwaZulu-Natal hospital or community health centre, contact the public relations officer (PRO) at that facility.",
+   "xh": "Ukuba unombuzo ngesibhedlele okanye iziko lempilo loluntu laKwaZulu-Natal, qhagamshelana negosa lonxibelelwano noluntu (PRO) kwelo ziko.",
+   "zu": "Uma unombuzo ngesibhedlela noma isikhungo sezempilo somphakathi saKwaZulu-Natal, xhumana nesikhulu sezobudlelwano nomphakathi (PRO) kuleso sikhungo.",
+   "publisher": "KwaZulu-Natal Department of Health",
+   "document": "Contact Us",
+   "url": "https://www.kznhealth.gov.za/contact-us/",
+   "quote": "Please direct any query about a hospital or CHC directly to the PRO at the hospital or CHC",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/limpopo"
+   ],
+   "urgent": false,
+   "en": "Limpopo Department of Health: 015 293 6000.",
+   "xh": "Isebe lezeMpilo laseLimpopo: 015 293 6000.",
+   "zu": "UMnyango Wezempilo waseLimpopo: 015 293 6000.",
+   "publisher": "Limpopo Department of Health",
+   "document": "PAIA Manual",
+   "url": "https://www.limpopo.gov.za/docs/PAIA_MANUAL_DEPARTMENT_OF_HEALTH.pdf",
+   "quote": "015 293 – 6000",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/north-west"
+   ],
+   "urgent": false,
+   "en": "North West Department of Health switchboard: 018 391 4000.",
+   "xh": "Iswitshibhodi yeSebe lezeMpilo laseNorth West: 018 391 4000.",
+   "zu": "Iswishibhodi yoMnyango Wezempilo waseNorth West: 018 391 4000.",
+   "publisher": "National Department of Health",
+   "document": "Provincial Departments of Health contact details (uploaded November 2020)",
+   "url": "https://www.health.gov.za/wp-content/uploads/2020/11/bursary-contact-details.pdf",
+   "quote": "North West ... 018 391 4000",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/northern-cape"
+   ],
+   "urgent": false,
+   "en": "Northern Cape Department of Health switchboard: 053 830 2100, Monday to Friday 07:30 to 16:00.",
+   "xh": "Iswitshibhodi yeSebe lezeMpilo laseNorthern Cape: 053 830 2100, ngoMvulo ukuya ngoLwesihlanu 07:30 ukuya ku-16:00.",
+   "zu": "Iswishibhodi yoMnyango Wezempilo waseNorthern Cape: 053 830 2100, ngoMsombuluko kuya kuLwesihlanu 07:30 kuya ku-16:00.",
+   "publisher": "Northern Cape Department of Health",
+   "document": "Contact Us",
+   "url": "https://www.northerncape.gov.za/health/contact-us/",
+   "quote": "Switchboard ... +27 53 830 2100 ... Monday – Friday 07:30 -16:00",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/kwazulu-natal"
+   ],
+   "urgent": true,
+   "en": "If you live in or have been to a malaria area and get a fever, go for a malaria test at once, even if you took malaria tablets. Malaria can become severe and kill if it is not treated within 24 to 48 hours.",
+   "xh": "Ukuba uhlala okanye ubukhe waya kwindawo ene-malaria uze ube nefiva, yiya kuvavanyelwa i-malaria ngoko nangoko, nokuba uzisele iipilisi ze-malaria. I-malaria inokuba mandundu ibulale ukuba ayinyangwa zingaphelanga iiyure ezingama-24 ukuya kwezingama-48.",
+   "zu": "Uma uhlala noma ubuke waya endaweni enomalaleveva bese uba nemfiva, yana ukuyohlolelwa umalaleveva ngokushesha, noma uwaphuzile amaphilisi kamalaleveva. Umalaleveva ungaba mubi kakhulu ubulale uma ungelashwa engakapheli amahora angu-24 kuya ku-48.",
+   "publisher": "National Institute for Communicable Diseases",
+   "document": "Malaria Frequently Asked Questions, January 2024",
+   "url": "https://www.nicd.ac.za/wp-content/uploads/2024/01/Malaria-FAQs_19Jan2024.pdf",
+   "quote": "If not treated within 24-48 hours, P. falciparum malaria can progress to severe illness, often ... leading to death. ... The diagnosis of malaria should be immediately considered in any patient with fever who has travelled to, or lives in, a malaria area, even if chemoprophylaxis has been taken.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/kwazulu-natal"
+   ],
+   "urgent": true,
+   "en": "Signs of malaria can include bad headache, fever, muscle and joint pain, diarrhoea, shivering, nausea and vomiting, flu-like symptoms and a dry cough.",
+   "xh": "Iimpawu ze-malaria zingabandakanya intloko ebuhlungu kakhulu, ifiva, iintlungu zezihlunu namalungu, urhudo, ukungcangcazela, isicaphucaphu nokugabha, iimpawu ezifana nezomkhuhlane, nokhohlokhohlo olomileyo.",
+   "zu": "Izimpawu zikamalaleveva zingahlanganisa ikhanda elibuhlungu kakhulu, imfiva, ubuhlungu bemisipha namalunga, uhudo, ukuqhaqhazela, isicanucanu nokuhlanza, izimpawu ezifana nezomkhuhlane, nokukhwehlela okomile.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Standard Treatment Guidelines and Essential Medicines List, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Symptoms and signs of malaria may include: ... severe headache ... shivering episodes ... fever >38°C ... nausea and vomiting ... muscle and joint pains ... flu-like symptoms ... diarrhoea ... dry cough",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/limpopo",
+    "clinics/mpumalanga",
+    "clinics/kwazulu-natal"
+   ],
+   "urgent": true,
+   "en": "Any one of these is a sign of severe malaria and needs urgent hospital care: severe weakness; sleepiness, confusion, unconsciousness or fits; trouble breathing or blue skin or lips; yellow skin or eyes; kidney failure; shock; vomiting again and again; low blood sugar; severe anaemia; black urine; abnormal bleeding.",
+   "xh": "Nayiphi na enye kwezi luphawu lwe-malaria emandundu kwaye ifuna unyango olungxamisekileyo esibhedlele: ubuthathaka obukhulu; ukozela, ukubhideka, ukungazazi okanye ukuxhuzula; ukuphefumla nzima okanye ulusu okanye imilebe eluhlaza; ulusu okanye amehlo atyheli; ukungasebenzi kwezintso; ukothuka komzimba (shock); ukugabha ngokuphindaphindiweyo; iswekile yegazi ephantsi; i-anemia enkulu; umchamo omnyama; ukopha okungaqhelekanga.",
+   "zu": "Noma yikuphi kwalokhu kuwuphawu lukamalaleveva omubi kakhulu futhi kudinga ukunakekelwa okuphuthumayo esibhedlela: ubuthakathaka obukhulu; ukozela, ukudideka, ukuquleka noma ukudlikiza; ukuphefumula kanzima noma isikhumba noma izindebe eziluhlaza; isikhumba noma amehlo aphuzi; ukwehluleka kwezinso; ukushaqeka komzimba (shock); ukuhlanza kaninginingi; ushukela wegazi ophansi; i-anemia enkulu; umchamo omnyama; ukopha okungajwayelekile.",
+   "publisher": "National Department of Health",
+   "document": "Primary Healthcare Standard Treatment Guidelines and Essential Medicines List, December 2026",
+   "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
+   "quote": "Any one of the following is a sign of severe (complicated) malaria, is associated ... with a higher mortality, and requires urgent referral ... prostration (severe general body weakness), ... sleepiness, confusion, unconsciousness or coma, convulsions, ... respiratory distress and/or cyanosis, ... jaundice, ... renal failure, ... shock, ... repeated vomiting, ... hypoglycaemia, ... severe anaemia (Hb <7 g/dL), ... haemoglobinuria/black urine, ... abnormal bleeding.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/limpopo"
+   ],
+   "urgent": false,
+   "en": "Malaria spreads in low-lying parts of Limpopo. The risk is highest from September to May.",
+   "xh": "I-malaria inwenwa kwiindawo ezisezantsi zaseLimpopo. Umngcipheko uphezulu ukusuka ngoSeptemba ukuya ngoMeyi.",
+   "zu": "Umalaleveva usabalala ezindaweni eziphansi zaseLimpopo. Ingozi iphakeme kakhulu kusukela ngoSepthemba kuya kuMeyi.",
+   "publisher": "National Institute for Communicable Diseases",
+   "document": "Malaria Frequently Asked Questions, January 2024",
+   "url": "https://www.nicd.ac.za/wp-content/uploads/2024/01/Malaria-FAQs_19Jan2024.pdf",
+   "quote": "the north-eastern part of South Africa, mainly in the low altitude (below 1000 m) areas of Limpopo, ... distinctly seasonal in South Africa, with the highest risk being during the wet summer months ... (September to May).",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/mpumalanga"
+   ],
+   "urgent": false,
+   "en": "Malaria spreads in low-lying parts of Mpumalanga. The risk is highest from September to May.",
+   "xh": "I-malaria inwenwa kwiindawo ezisezantsi zaseMpumalanga. Umngcipheko uphezulu ukusuka ngoSeptemba ukuya ngoMeyi.",
+   "zu": "Umalaleveva usabalala ezindaweni eziphansi zaseMpumalanga. Ingozi iphakeme kakhulu kusukela ngoSepthemba kuya kuMeyi.",
+   "publisher": "National Institute for Communicable Diseases",
+   "document": "Malaria Frequently Asked Questions, January 2024",
+   "url": "https://www.nicd.ac.za/wp-content/uploads/2024/01/Malaria-FAQs_19Jan2024.pdf",
+   "quote": "the north-eastern part of South Africa, mainly in the low altitude (below 1000 m) areas of Limpopo, ... Mpumalanga and northern KwaZulu-Natal provinces. ... with the highest risk being during the wet summer months ... (September to May).",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/kwazulu-natal"
+   ],
+   "urgent": false,
+   "en": "Malaria is found in north-eastern KwaZulu-Natal. September to May is the malaria season.",
+   "xh": "I-malaria ifumaneka kumntla-mpuma waKwaZulu-Natal. USeptemba ukuya kuMeyi lixesha le-malaria.",
+   "zu": "Umalaleveva utholakala enyakatho-mpumalanga yaKwaZulu-Natal. USepthemba kuya kuMeyi yisikhathi sikamalaleveva.",
+   "publisher": "South African Government",
+   "document": "Where does malaria occur in South Africa and how can I prevent infection?",
+   "url": "https://www.gov.za/faq/health/where-does-malaria-occur-south-africa-and-how-can-i-prevent-infection",
+   "quote": "Malaria is endemic in some areas of South Africa, namely north-eastern KwaZulu-Natal, parts of Mpumalanga and Limpopo. ... September to May is considered the malaria season.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/north-west"
+   ],
+   "urgent": false,
+   "en": "Malaria may occasionally spread in small areas of North West along the Molopo River.",
+   "xh": "I-malaria isenokunwenwa ngamaxesha athile kwiindawo ezincinci zaseNorth West ecaleni koMlambo i-Molopo.",
+   "zu": "Umalaleveva ungase usabalale ngezikhathi ezithile ezindaweni ezincane zaseNorth West eduze noMfula i-Molopo.",
+   "publisher": "National Institute for Communicable Diseases",
+   "document": "Malaria Frequently Asked Questions, January 2024",
+   "url": "https://www.nicd.ac.za/wp-content/uploads/2024/01/Malaria-FAQs_19Jan2024.pdf",
+   "quote": "Limited focal transmission may occasionally occur ... in the North West and Northern Cape provinces along the Molopo and Orange rivers.",
+   "checked": "2026-12-26"
+  },
+  {
+   "pages": [
+    "clinics/northern-cape"
+   ],
+   "urgent": false,
+   "en": "Malaria may occasionally spread in small areas of the Northern Cape along the Molopo and Orange rivers.",
+   "xh": "I-malaria isenokunwenwa ngamaxesha athile kwiindawo ezincinci zaseNorthern Cape ecaleni kwemilambo i-Molopo ne-Orange.",
+   "zu": "Umalaleveva ungase usabalale ngezikhathi ezithile ezindaweni ezincane zaseNorthern Cape eduze nemifula i-Molopo ne-Orange.",
+   "publisher": "National Institute for Communicable Diseases",
+   "document": "Malaria Frequently Asked Questions, January 2024",
+   "url": "https://www.nicd.ac.za/wp-content/uploads/2024/01/Malaria-FAQs_19Jan2024.pdf",
+   "quote": "Limited focal transmission may occasionally occur ... in the North West and Northern Cape provinces along the Molopo and Orange rivers.",
    "checked": "2026-12-26"
   }
  ]

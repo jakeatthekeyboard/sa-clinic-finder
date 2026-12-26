@@ -6,79 +6,66 @@ const guides = [
   {
     title: 'How to Find Your Nearest Clinic',
     slug: 'find-nearest-clinic',
-    description: 'Step-by-step guide to finding the right public clinic, what to bring, what to expect, and tips for rural areas.',
     category: 'General',
   },
   {
     title: 'How to Get ARVs at a Public Clinic',
     slug: 'how-to-get-arvs',
-    description: 'Step-by-step guide to starting antiretroviral treatment at a government clinic, from testing to lifelong treatment.',
     category: 'HIV / ARVs',
   },
   {
     title: 'TB Treatment — What to Expect',
     slug: 'tb-treatment-what-to-expect',
-    description: 'The full TB treatment journey: diagnosis, DOTS, drug-resistant TB, and how to stick with it for 6 months.',
     category: 'TB',
   },
   {
     title: 'Free Maternity Care at Public Hospitals',
     slug: 'free-maternity-care',
-    description: 'Everything pregnant women can access for free: antenatal visits, delivery, postnatal care, and what to bring.',
     category: 'Maternity',
   },
   {
     title: 'CCMDD — Collecting Chronic Meds Without the Queue',
     slug: 'ccmdd-chronic-meds-pickup',
-    description: 'How the Central Chronic Medicine programme works: who qualifies, pickup points, and how to register.',
     category: 'Chronic meds',
   },
   {
     title: 'Mental Health Services at Public Clinics',
     slug: 'mental-health-services',
-    description: 'Where to get help for depression, anxiety, PTSD, and substance abuse in the public health system.',
     category: 'Mental health',
   },
   {
     title: 'Child Immunisation Schedule (South Africa)',
     slug: 'child-immunisation-schedule',
-    description: 'The full EPI-SA vaccination schedule from birth to 12 years, including catch-up doses and where to go.',
     category: 'Child health',
   },
   {
     title: 'What to Do in a Medical Emergency',
     slug: 'medical-emergency-guide',
-    description: 'When to go to a clinic vs. emergency room, how to call an ambulance, and what happens at casualty.',
     category: 'Emergency',
   },
   {
     title: 'How Hospital Referrals Work in South Africa',
     slug: 'hospital-referral-system',
-    description: 'The clinic-to-hospital referral chain: when you need one, how to get one, and what happens if you skip it.',
     category: 'General',
   },
   {
     title: 'Family Planning & Contraception',
     slug: 'family-planning-contraception',
-    description: 'All contraception methods available free: injectables, implant, pill, IUD, condoms. Teens can access without parental consent.',
     category: 'Family planning',
   },
   {
     title: 'Dental Care at Public Clinics',
     slug: 'dental-care-public-clinics',
-    description: 'What dental services are available, where to go, emergency pain relief, and the reality of waiting times.',
     category: 'Dental',
   },
   {
     title: 'HIV Testing — Where, How & What to Expect',
     slug: 'hiv-testing-guide',
-    description: 'Rapid tests, anonymous testing, self-test kits, PrEP prevention, and what happens if you test positive.',
     category: 'HIV / ARVs',
   },
   {
     title: 'Chronic Medication at Public Clinics',
     slug: 'chronic-medication-management',
-    description: 'How clinics manage hypertension, diabetes, epilepsy, asthma, and depression. Free medication and monitoring.',
     category: 'Chronic meds',
   },
 ];
@@ -111,7 +98,7 @@ const jsonLd = {
     </nav>
     <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Health Guides</h1>
     <p style="color: var(--text-muted); margin-bottom: 32px; max-width: 640px; line-height: 1.6;">
-      Plain-language guides to using South Africa's public health system. No medical jargon, no sign-up — just clear information about what you can access for free and how to get it.
+      Plain-language guides to using South Africa's public health system. Every medical fact links to its official source.
     </p>
 
     <div style="display: grid; gap: 16px;">
@@ -120,7 +107,6 @@ const jsonLd = {
           <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
             <div>
               <strong style="font-size: 1.05rem;">{g.title}</strong>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">{g.description}</p>
             </div>
             <span class="chip" style="flex-shrink: 0;">{g.category}</span>
           </div>
@@ -131,7 +117,7 @@ const jsonLd = {
     <section style="margin-top: 40px; background: var(--bg-alt); border-radius: var(--radius); padding: 24px; max-width: 720px; margin-bottom: 32px;">
       <h2 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark);">Looking for a clinic, not a guide?</h2>
       <p style="font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px;">
-        Every guide above describes care you can get free at a public facility. Use the directory to find the facility nearest you, or browse by the service you need.
+        Use the directory to find the facility nearest you, or browse by the service you need.
       </p>
       <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
         <a href="/search" class="btn btn--primary" style="font-size: 0.9rem;">Find your nearest clinic</a>

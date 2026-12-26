@@ -213,26 +213,18 @@ describe('BreadcrumbList — key sections have breadcrumb schema', () => {
 });
 
 describe('HowTo schemas — province and service pages', () => {
-  it('all province pages have HowTo with 4+ steps', () => {
+  // The old HowTo steps were unsourced; province pages now show sourced facts instead.
+  it('province pages have no HowTo and show sourced facts', () => {
     const clinicsDir = join(DIST, 'clinics');
     const provDirs = readdirSync(clinicsDir, { withFileTypes: true })
-      .filter(d => d.isDirectory() && !d.name.startsWith('.'))
+      .filter(d => d.isDirectory() && existsSync(join(clinicsDir, d.name, 'index.html')))
       .map(d => d.name);
-
-    const failures: string[] = [];
+    expect(provDirs).toHaveLength(9);
     for (const slug of provDirs) {
-      const indexFile = join(clinicsDir, slug, 'index.html');
-      if (!existsSync(indexFile)) continue;
-      const html = readFileSync(indexFile, 'utf-8');
-      const schemas = getSchemas(html);
-      const howTo = schemas.find(s => s['@type'] === 'HowTo');
-      if (!howTo) {
-        failures.push(`${slug}: missing HowTo`);
-      } else if (!howTo.step || howTo.step.length < 4) {
-        failures.push(`${slug}: HowTo has ${howTo.step?.length ?? 0} steps (need 4+)`);
-      }
+      const html = readFileSync(join(clinicsDir, slug, 'index.html'), 'utf-8');
+      expect(getSchemas(html).some(s => s['@type'] === 'HowTo'), slug).toBe(false);
+      expect(html, slug).toContain('What the official guidelines say');
     }
-    expect(failures, failures.join('\n')).toHaveLength(0);
   });
 
   it('service pages outside the source audit have HowTo with 4+ steps', () => {
