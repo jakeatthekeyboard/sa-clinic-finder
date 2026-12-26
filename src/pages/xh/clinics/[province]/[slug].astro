@@ -217,6 +217,7 @@ const jsonLd = {
     ? notCareSummary || `${facility.name}, ${facility.province}.`
     : notInSA
     ? notInSASummary || `${facility.name}, ${notInSA.country}.`
+    : editorial.summary ? editorial.summary
     : `I-${typeName} e-${facility.province}, eMzantsi Afrika.`
       + (activeServices.length ? ` Iinkonzo: ${activeServices.map(s => s.plain).join(', ')}.` : ''),
   address: {
@@ -258,7 +259,7 @@ const jsonLd = {
     : notInSA
       ? `I-${facility.name} — e-${notInSA.country}${titleSuffix}`
       : `${facility.name} — i-${typeName} e-${facility.province}${titleSuffix}`}
-  description={(notCare
+  description={editorial.summary && !notCare && !notInSA ? editorial.summary : (notCare
       ? `I-${facility.name} ayiyiyo ikliniki kwaye akukho mntu unyangwa apha.`
         + (notCareSummary ? ` ${notCareSummary}` : '')
       : notInSA
@@ -398,7 +399,7 @@ const jsonLd = {
         and isiZulu while the English page suppressed them. Found by
         tools/numeric-parity-check.py, which is the only thing that compares the
         three routes against each other. */}
-    {!notCare && !notInSA && (
+    {!notCare && !notInSA && (activeServices.length + unconfirmed.length > 0 || !editorial.summary) && (
     <section style="margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 12px;">{SB.heading}</h2>
       {activeServices.length > 0 && (
@@ -417,7 +418,7 @@ const jsonLd = {
           <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">{unconfirmed.map(s => s.plain).join(' · ')}</p>
         </div>
       )}
-      {activeServices.length === 0 && unconfirmed.length === 0 && editorial.tips.length === 0 && <p style="color: var(--text-muted); font-size: 0.9rem;">{SB.none}</p>}
+      {activeServices.length === 0 && unconfirmed.length === 0 && <p style="color: var(--text-muted); font-size: 0.9rem;">{SB.none}</p>}
       {emergencyInferred && (
         <div style="margin-top: 12px; background: #fff8e6; border-left: 4px solid #b8860b; border-radius: var(--radius); padding: 12px 14px;">
           <h3 style="font-size: 0.92rem; margin: 0 0 6px;">Kutheni eli ziko lidweliswe kwiinkonzo zongxamiseko</h3>

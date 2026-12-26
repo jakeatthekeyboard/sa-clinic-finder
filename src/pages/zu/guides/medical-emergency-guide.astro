@@ -3,10 +3,12 @@
 // Sentence-for-sentence. Locale comes off the URL — no locale prop is passed.
 // Every emergency number is carried across character-identical to the English source.
 import Base from '../../../layouts/Base.astro';
-import { serviceCorpus } from '../../../data/helpers';
+import { serviceCorpus, providesService, serviceOnRecord } from '../../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
 import { localePath } from '../../../i18n/config';
 
-const emergencyClinics = serviceCorpus.filter(f => f.services.emergency_24h);
+const recordedCount = serviceCorpus.filter(f => serviceOnRecord(f, 'emergency_24h')).length;
+const unconfirmedCount = serviceCorpus.filter(f => providesService(f, 'emergency_24h')).length - recordedCount;
 
 const zu = (p: string) => localePath(p, 'zu');
 
@@ -233,7 +235,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Thola isikhungo sezimo eziphuthumayo esivulekile amahora angu-24</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        Izikhungo ezingu-{emergencyClinics.length} kuhlu lwethu zinikeza izinsizakalo zezimo eziphuthumayo zamahora angu-24.
+        {SERVICE_BASIS_CHROME.zu.summary(recordedCount, unconfirmedCount)}
       </p>
       <a href="/services/emergency" class="btn btn--primary" style="font-size: 0.9rem;">Bheka izikhungo zezimo eziphuthumayo</a>
     </section>

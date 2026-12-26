@@ -2,10 +2,12 @@
 // isiZulu translation of src/pages/guides/free-maternity-care.astro (issue #2).
 // Sentence-for-sentence. Locale comes off the URL — no locale prop is passed.
 import Base from '../../../layouts/Base.astro';
-import { facilities } from '../../../data/helpers';
+import { facilities, providesService, serviceOnRecord } from '../../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../../data/i18n/service-basis-chrome';
 import { localePath } from '../../../i18n/config';
 
-const maternityClinics = facilities.filter(f => f.services.maternity_antenatal);
+const recordedCount = facilities.filter(f => serviceOnRecord(f, 'maternity_antenatal')).length;
+const unconfirmedCount = facilities.filter(f => providesService(f, 'maternity_antenatal')).length - recordedCount;
 
 const zu = (p: string) => localePath(p, 'zu');
 
@@ -218,7 +220,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Thola umtholampilo onezinsizakalo zokubeletha</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        Izikhungo ezingu-{maternityClinics.length} kuhlu lwethu zinikeza ukunakekelwa kokubeletha nokwabakhulelwe.
+        {SERVICE_BASIS_CHROME.zu.summary(recordedCount, unconfirmedCount)}
       </p>
       <a href="/services/maternity" class="btn btn--primary" style="font-size: 0.9rem;">Bheka imitholampilo yokubeletha</a>
     </section>

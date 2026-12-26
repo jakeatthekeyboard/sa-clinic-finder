@@ -313,7 +313,7 @@ def main():
             print("  " + p, file=sys.stderr)
         print("  Regenerate with: python3 tools/emergency-basis.py", file=sys.stderr)
         return 1
-    print(f"[PASS] emergency-basis — all {len(claimed)} published 24-hour "
+    print(f"[PASS] emergency-basis — all {len(claimed)} 24-hour "
           f"emergency claims carry a basis, it matches {fresh['derived_from']}, "
           f"and the stated totals in the emergency editorial agree with the corpus")
     return 0

@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { facilities } from '../../data/helpers';
+import { facilities, providesService, serviceOnRecord } from '../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../data/i18n/service-basis-chrome';
 import GuideBreadcrumb from '../../components/GuideBreadcrumb.astro';
 
-const chronicClinics = facilities.filter(f => f.services.chronic_medication);
+const recordedCount = facilities.filter(f => serviceOnRecord(f, 'chronic_medication')).length;
+const unconfirmedCount = facilities.filter(f => providesService(f, 'chronic_medication')).length - recordedCount;
 
 const conditions = [
   {
@@ -254,7 +256,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Find a clinic for chronic medication</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        {chronicClinics.length} facilities in our database offer chronic medication services.
+        {SERVICE_BASIS_CHROME.en.summary(recordedCount, unconfirmedCount)}
       </p>
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
         <a href="/services/chronic-medication" class="btn btn--primary" style="font-size: 0.9rem;">Browse chronic meds clinics</a>

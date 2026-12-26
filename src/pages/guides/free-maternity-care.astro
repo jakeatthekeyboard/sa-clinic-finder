@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { facilities } from '../../data/helpers';
+import { facilities, providesService, serviceOnRecord } from '../../data/helpers';
+import { SERVICE_BASIS_CHROME } from '../../data/i18n/service-basis-chrome';
 import GuideBreadcrumb from '../../components/GuideBreadcrumb.astro';
 
-const maternityClinics = facilities.filter(f => f.services.maternity_antenatal);
+const recordedCount = facilities.filter(f => serviceOnRecord(f, 'maternity_antenatal')).length;
+const unconfirmedCount = facilities.filter(f => providesService(f, 'maternity_antenatal')).length - recordedCount;
 
 const faqs = [
   {
@@ -215,7 +217,7 @@ const jsonLd = [
     <section style="background: var(--primary-light); border-radius: var(--radius); padding: 20px; margin-bottom: 32px;">
       <h2 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--primary-dark);">Find a clinic with maternity services</h2>
       <p style="font-size: 0.9rem; margin-bottom: 12px;">
-        {maternityClinics.length} facilities in our database offer maternity and antenatal care.
+        {SERVICE_BASIS_CHROME.en.summary(recordedCount, unconfirmedCount)}
       </p>
       <a href="/services/maternity" class="btn btn--primary" style="font-size: 0.9rem;">Browse maternity clinics</a>
     </section>

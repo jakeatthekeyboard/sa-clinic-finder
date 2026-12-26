@@ -7,7 +7,7 @@
  * description or the share text.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'fs';
+import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 import facilities from '../src/data/facilities.json';
 import basis from '../src/data/service-basis.json';
@@ -87,4 +87,15 @@ it('no article says every listed facility offers a service', () => {
       expect(html).toContain('data-services="recorded"');
     }
   }
+});
+
+it('no page or component reads the raw service flags or operator_type', () => {
+  // Those fields are import defaults. Six guides counted them directly until
+  // 2026-12-26, so one stated 497 emergency units when 277 had a record.
+  const offenders = ['src/pages', 'src/components', 'src/layouts'].flatMap(root =>
+    (readdirSync(root, { recursive: true }) as string[])
+      .filter(f => /\.(astro|ts|tsx|mjs)$/.test(f))
+      .filter(f => /\bf(acility)?\.(services|operator_type)\b/.test(readFileSync(join(root, f), 'utf8').replace(/^\s*\/\/.*$/gm, '')))
+      .map(f => join(root, f)));
+  expect(offenders).toEqual([]);
 });
