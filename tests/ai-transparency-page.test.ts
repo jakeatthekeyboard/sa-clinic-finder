@@ -6,7 +6,7 @@ import { join } from "path";
  * AI-transparency page tests (#844).
  *
  * WHY: /how-this-site-is-made is an E-E-A-T and trust asset — it states that the content
- * is AI-drafted and human-supervised, names who is accountable, and distinguishes what is
+ * is written by AI with no human review, names who is accountable, and distinguishes what is
  * sourced from what is modelled. A page making that promise is worse than no page at all
  * if it silently loses the distinction, so the load-bearing assertion here is not "the
  * page exists" but "the page still tells a reader which class each figure belongs to".
@@ -90,14 +90,16 @@ describe("AI-transparency page", () => {
     expect(page).not.toMatch(/noindex/i);
   });
 
-  it("states the content is AI-drafted AND human-supervised (#844 acceptance a)", () => {
-    expect(flat).toMatch(/AI-drafted and human-supervised/i);
+  it("says no person reviews the text, and who is responsible (Garth, 2026-12-26)", () => {
+    expect(flat).toMatch(/no person checks it before it is published/);
+    expect(flat).toMatch(/person who runs ClinicFinder is responsible/);
+    expect(flat).toMatch(/do not review pages before they go live/);
   });
 
-  it("asserts a person holds editorial responsibility (#844 acceptance b)", () => {
-    expect(flat).toMatch(/[Ee]ditorial responsibility/);
-    // The claim that matters: AI drafts, a person is accountable. Not the reverse.
-    expect(flat).toMatch(/it is not the party accountable for it/);
+  it("claims human review nowhere on the built site", () => {
+    // Every page carried "published under human editorial review" until 2026-12-26. It was false.
+    const claim = /human[- ](?:supervised|reviewed|editorial)|under human|reviewed by a person|waza wajongwa|waze wajongwa|wabuyekezwa umuntu|ubuyekezwa umuntu|kwaqashwa ngumuntu/i;
+    expect(builtPages().filter((f) => claim.test(readFileSync(f, "utf-8"))).slice(0, 5)).toEqual([]);
   });
 
   it("describes a re-verification cycle (#844 acceptance d)", () => {

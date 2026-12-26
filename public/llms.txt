@@ -1,6 +1,6 @@
 # Clinic Finder SA
 
-> South African public health facility directory. Find free clinics, community health centres, and hospitals by province, city, or service. Covers all 9 provinces with facility details, operating hours, services offered, and GPS coordinates. Data sourced from the National Department of Health facility registry.
+> South African public health facility directory. Find free clinics, community health centres, and hospitals by province, city, or service. Covers all 9 provinces with addresses and GPS coordinates, and phone numbers, hours and services where a source records them. Data comes from OpenStreetMap, HOTOSM and the National Department of Health facility list. Text is written by AI and not reviewed by a person before publishing.
 
 ## Facility Search
 

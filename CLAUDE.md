@@ -26,6 +26,8 @@ care they needed. **If we do not have a source, we do not publish it.**
    reader to phone.
 7. **If you find an unsourced claim, tell Garth and remove or label it.** Do not copy,
    translate or build on it.
+8. **Never say a person reviews, supervises or approves the content.** Garth confirmed on
+   2026-12-26 that nobody does before it is published. The site must say so.
 
 ### Why this rule exists
 

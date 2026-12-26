@@ -73,7 +73,7 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     footerTerms: 'Terms',
     footerHowMade: 'How This Site Is Made',
     footerAiDisclosure:
-      'AI disclosure: text on this page is AI-generated and published under human editorial review.',
+      'AI disclosure: AI wrote the text on this page. No person checked it before it was published.',
     footerAiDisclosureLink: 'How this site is made',
     disclaimerHeading: 'About this translation',
     disclaimerMachine:
@@ -109,10 +109,8 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     footerPrivacy: 'Umgaqo-nkqubo Wabucala',
     footerTerms: 'Imiqathango Yokusebenzisa',
     footerHowMade: 'Indlela Eyakhiwe Ngayo Le Sayithi',
-    // Phrasing taken from src/pages/xh/how-this-site-is-made.astro, which already
-    // says "ubhalwe yi-AI waza wajongwa ngumntu" of this site's explanatory text.
     footerAiDisclosure:
-      'Isaziso se-AI: umbhalo okweli phepha ubhalwe yi-AI waza wajongwa ngumntu ngaphambi kokuba upapashwe.',
+      'Isaziso se-AI: umbhalo okweli phepha ubhalwe yi-AI. Akukho mntu uwujongileyo phambi kokuba upapashwe.',
     footerAiDisclosureLink: 'Indlela eyakhiwe ngayo le sayithi',
     disclaimerHeading: 'Malunga nolu guqulelo',
     disclaimerMachine:
@@ -151,7 +149,7 @@ export const STRINGS: Record<Locale, ChromeStrings | null> = {
     // Phrasing taken from src/pages/zu/how-this-site-is-made.astro, which already
     // says "ubhalwa yi-AI bese ubuyekezwa umuntu" of this site's explanatory text.
     footerAiDisclosure:
-      'Isaziso se-AI: umbhalo okuleli khasi ubhalwe yi-AI wabuyekezwa umuntu ngaphambi kokushicilelwa.',
+      'Isaziso se-AI: umbhalo okuleli khasi ubhalwe yi-AI. Akekho umuntu owuhlolile ngaphambi kokuba ushicilelwe.',
     footerAiDisclosureLink: 'Yakhiwe kanjani le sayithi',
     disclaimerHeading: 'Mayelana nalolu humusho',
     disclaimerMachine:
