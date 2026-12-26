@@ -1,0 +1,68 @@
+---
+/**
+ * "Where the facility data comes from" on How This Site Is Made, in any locale: one bullet
+ * per `_provenance.json` primary source, each with its page and where to correct a record.
+ * Links opened and read 2026-12-26. The Master Facility List editor (mfl.csir.co.za) answered
+ * 502 that day, so the Department's data contact page and editing guide are linked instead.
+ */
+import provenance from '../data/_provenance.json';
+
+interface Props { lang: 'en' | 'xh' | 'zu'; }
+const { lang } = Astro.props;
+
+const OSM_FIX = 'https://www.openstreetmap.org/fixthemap';
+const LINKS = [
+  { test: /^OpenStreetMap/, page: 'https://www.openstreetmap.org/', fix: [OSM_FIX] },
+  { test: /^Humanitarian/, page: 'https://data.humdata.org/dataset/hotosm_zaf_health_facilities', fix: [OSM_FIX] },
+  { test: /^National Department of Health/, page: 'https://dd.dhmis.org/orgunits.html', fix: [
+    'https://dd.dhmis.org/contact.html',
+    'https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-04/MFL%2520User%2520guide%2520v%25201.2.4_20122021.pdf'] },
+];
+const T = {
+  en: {
+    names: ['OpenStreetMap: open map data that anyone can edit.',
+      'Humanitarian OpenStreetMap Team (HOTOSM): copies of OpenStreetMap data.',
+      'National Department of Health facility list.'],
+    page: 'See the source',
+    fix: ['Edit or correct a facility on OpenStreetMap', 'Correct it on OpenStreetMap, where this copy comes from',
+      'Contact the Department about a wrong record'],
+    guide: 'Guide for facility staff on editing their record (PDF)',
+    note: 'The public cannot edit this list directly.',
+  },
+  xh: {
+    names: ['I-OpenStreetMap: idatha yemephu evulekileyo nabani na anokuyihlela.',
+      'Humanitarian OpenStreetMap Team (HOTOSM): iikopi zedatha ye-OpenStreetMap.',
+      'Uluhlu lwamaziko lweSebe leSizwe lezeMpilo.'],
+    page: 'Jonga umthombo',
+    fix: ['Hlela okanye ulungise iziko kwi-OpenStreetMap', 'Lilungise kwi-OpenStreetMap, apho le kopi ivela khona',
+      'Qhagamshelana neSebe malunga nerekhodi engachanekanga'],
+    guide: 'Isikhokelo sabasebenzi beziko sokuhlela irekhodi yabo (PDF, isiNgesi)',
+    note: 'Uluntu alunakuluhlela ngokuthe ngqo olu luhlu.',
+  },
+  zu: {
+    names: ['I-OpenStreetMap: imininingwane yemephu evulekile noma ubani angayihlela.',
+      'Humanitarian OpenStreetMap Team (HOTOSM): amakhophi emininingwane ye-OpenStreetMap.',
+      'Uhlu lwezikhungo loMnyango wezeMpilo kaZwelonke.'],
+    page: 'Bheka umthombo',
+    fix: ['Hlela noma ulungise isikhungo ku-OpenStreetMap', 'Silungise ku-OpenStreetMap, lapho le khophi ivela khona',
+      'Xhumana noMnyango ngerekhodi elingalungile'],
+    guide: 'Umhlahlandlela wabasebenzi besikhungo wokuhlela irekhodi labo (PDF, isiNgisi)',
+    note: 'Umphakathi awukwazi ukuluhlela ngokuqondile lolu hlu.',
+  },
+}[lang];
+
+const items = provenance.primary_sources.map((s) => {
+  const i = LINKS.findIndex((l) => l.test.test(s));
+  if (i < 0) throw new Error(`FacilitySources: no link for source "${s}"`);
+  return { name: T.names[i], page: LINKS[i].page, fix: LINKS[i].fix, fixText: T.fix[i] };
+});
+---
+<ul data-facility-sources>
+  {items.map((s) => (
+    <li>
+      {s.name} <a href={s.page} target="_blank" rel="noopener">{T.page}</a> ·{' '}
+      <a href={s.fix[0]} target="_blank" rel="noopener">{s.fixText}</a>
+      {s.fix[1] && <> · <a href={s.fix[1]} target="_blank" rel="noopener">{T.guide}</a>. {T.note}</>}
+    </li>
+  ))}
+</ul>

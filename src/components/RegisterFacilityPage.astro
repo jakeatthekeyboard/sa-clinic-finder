@@ -6,7 +6,7 @@
 import Base from '../layouts/Base.astro';
 import { provinceSlug, mapsUrl } from '../data/helpers';
 import {
-  registerFacility, registerPhone, nearbyFor, ownershipLabel, registerAreaOf, registerAreaPath, REGISTER_CHROME,
+  registerFacility, registerPhone, nearbyFor, ownershipLabel, notCare, registerAreaOf, registerAreaPath, REGISTER_CHROME,
   REGISTER_CAPTURED_AT, INDEXABLE, CACHE_CONTROL, type RegisterFacility,
 } from '../data/register-facilities';
 import {
@@ -26,9 +26,11 @@ const listPath = `${provPath}/register`;
 const area = registerAreaOf(f);
 const phone = registerPhone(f.phone);
 const nearby = nearbyFor(f);
+const elsewhere = notCare(f);
+const badPhone = !phone && /\d/.test(f.phone) && !/0{7}$/.test(f.phone);
 const hasCoords = f.lat !== null && f.lng !== null;
 const title = `${f.name} — ${f.type}, ${f.municipality || f.district}, ${f.province} | Clinic Finder`;
-const description = `${f.name} (${f.type}) in ${f.municipality || f.district}, ${f.province}. ` +
+const description = `${elsewhere ? 'Not a clinic or hospital. ' : ''}${f.name} (${f.type}) in ${f.municipality || f.district}, ${f.province}. ` +
   `${f.address ? f.address + '. ' : ''}${phone ? 'Phone ' + phone.display + '. ' : ''}` +
   `From the Department of Health facility list.`;
 const rows: [string, string][] = [
@@ -36,7 +38,6 @@ const rows: [string, string][] = [
   [C.ownership, ownershipLabel(f.ownership, lang)],
   [C.district, f.district],
   [C.municipality, f.municipality],
-  ...(f.opened ? [[C.opened, f.opened] as [string, string]] : []),
 ];
 Astro.response.headers.set('Cache-Control', CACHE_CONTROL);
 ---
@@ -50,25 +51,33 @@ Astro.response.headers.set('Cache-Control', CACHE_CONTROL);
     <h1 style="font-size: 1.8rem; margin-bottom: 8px;">{f.name}</h1>
     <p style="color: var(--text-muted); margin-bottom: 20px;">{f.type} · {f.municipality || f.district}, {f.province}</p>
 
+    {elsewhere && (
+      <section style="border: 2px solid var(--primary); border-radius: var(--radius); padding: 16px; margin-bottom: 16px;" data-not-care>
+        <strong>{C.notCareTitle}</strong>
+        <p style="margin-top: 6px; line-height: 1.6;">{C.notCareType} {f.type}. {C.notCareAdvice}</p>
+      </section>
+    )}
+
     <section style="border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 24px; background: var(--card-bg);" data-register-notice>
       <strong>{C.noticeTitle}</strong>
-      <p style="margin-top: 6px; line-height: 1.6;">{C.notice}</p>
+      <p style="margin-top: 6px; line-height: 1.6;">{C.notice}{!elsewhere && ` ${phone ? C.phoneFirst : C.cannotPhone}`}</p>
     </section>
 
     <section style="display: grid; gap: 10px; margin-bottom: 24px; font-size: 0.95rem;">
       <div><strong>{C.address}:</strong> {f.address || C.noAddress}</div>
-      <div><strong>{C.phone}:</strong> {phone ? <a href={`tel:${phone.tel}`}>{phone.display}</a> : C.noPhone}</div>
+      <div><strong>{C.phone}:</strong> {phone ? <a href={`tel:${phone.tel}`}>{phone.display}</a> : badPhone ? `${C.badPhone} ${f.phone}` : C.noPhone}</div>
       {rows.map(([k, v]) => v && <div><strong>{k}:</strong> {v}</div>)}
       {hasCoords && (
         <div><a href={mapsUrl(f.lat as number, f.lng as number, f.name)} target="_blank" rel="noopener">{C.directions}</a></div>
       )}
+      {f.map_withheld && <div data-map-withheld>{C.mapWithheld}</div>}
     </section>
 
     {nearby.length > 0 && (
       <section style="margin-bottom: 24px;">
         <h2 style="font-size: 1.2rem; margin-bottom: 10px;">{C.nearby}</h2>
         <ul style="line-height: 1.9;">
-          {nearby.map((n) => <li><a href={L(n.href)}>{n.name}</a> — {n.km.toFixed(1)} {C.km}</li>)}
+          {nearby.map((n) => <li><a href={L(n.href)}>{n.name}</a> — {n.km.toFixed(1)} {C.km}{n.phone && ` · ${n.phone}`}</li>)}
         </ul>
       </section>
     )}

@@ -6,7 +6,7 @@
 import Base from '../layouts/Base.astro';
 import { provinceSlug } from '../data/helpers';
 import {
-  registerPath, registerAreasIn, registerAreaPath, REGISTER_CHROME, INDEXABLE, type RegisterAreaPage,
+  registerPath, registerPhone, notCare, registerAreasIn, registerAreaPath, REGISTER_CHROME, INDEXABLE, type RegisterAreaPage,
 } from '../data/register-facilities';
 import { localeHrefFor } from '../i18n/links';
 
@@ -30,7 +30,7 @@ const heading = `${name}, ${area.province}${area.pages > 1 ? ` — ${C.page} ${a
     <p style="line-height: 1.6; margin-bottom: 8px;">{C.listIntro}</p>
     <p style="color: var(--text-muted); margin-bottom: 20px;">{C.district}: {area.district}</p>
     <ul style="line-height: 1.8; columns: 2; column-gap: 24px; margin-bottom: 24px;">
-      {area.items.map((f) => <li><a href={L(registerPath(f))}>{f.name}</a> <span style="color: var(--text-muted); font-size: 0.85rem;">· {f.type}</span></li>)}
+      {area.items.map((f) => <li><a href={L(registerPath(f))}>{f.name}</a> <span style="color: var(--text-muted); font-size: 0.85rem;">· {f.type}{notCare(f) ? ` · ${C.notCareTitle}` : registerPhone(f.phone) && ` · ${registerPhone(f.phone)!.display}`}</span></li>)}
     </ul>
     {area.pages > 1 && (
       <nav style="display: flex; gap: 12px; flex-wrap: wrap;">

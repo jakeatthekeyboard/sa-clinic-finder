@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FacilitySources from '../components/FacilitySources.astro';
 import provenance from '../data/_provenance.json';
 
 // Generated from src/data/_provenance.json so the table cannot drift from the manifest
@@ -49,9 +50,7 @@ const updated = (provenance.updated_at ?? '').slice(0, 10);
     {sources.length > 0 && (
       <>
         <h2>Where the facility data comes from</h2>
-        <ul>
-          {sources.map((s) => <li>{s}</li>)}
-        </ul>
+        <FacilitySources lang="en" />
       </>
     )}
 

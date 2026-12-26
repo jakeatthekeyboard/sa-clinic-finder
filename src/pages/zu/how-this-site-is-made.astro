@@ -8,6 +8,7 @@
 // the <code> tag because it is the term used in the data itself, and a reader comparing
 // this page to a field's provenance class must see the same token.
 import Base from '../../layouts/Base.astro';
+import FacilitySources from '../../components/FacilitySources.astro';
 import provenance from '../../data/_provenance.json';
 import { zuHref } from '../../data/i18n/zu';
 
@@ -21,13 +22,6 @@ const LEVEL_DESC_ZU: Record<string, string> = {
   config: 'Ukulungiselelwa kwesayithi noma umkhiqizo wokwakha owenziwe ngamathuluzi ethu — okubalulekile kumephu yesayithi, ukuhamba kwamakhasi. Akulona ibango ngeqiniso ngomhlaba.',
 };
 
-const SOURCE_ZU: Record<string, string> = {
-  'OpenStreetMap via the Overpass API (1,058 facilities) — community-maintained open data, ODbL licensed.':
-    'I-OpenStreetMap nge-Overpass API (izikhungo ezingu-1,058) — imininingwane evulekile egcinwa umphakathi, inelayisensi ye-ODbL.',
-  'Humanitarian OpenStreetMap Team / HOTOSM exports (18 facilities).':
-    'Okuthunyelwe yi-Humanitarian OpenStreetMap Team / HOTOSM (izikhungo ezingu-18).',
-};
-
 const used = new Set();
 for (const fields of Object.values(provenance.datasets ?? {})) {
   if (fields && typeof fields === 'object') {
@@ -38,7 +32,7 @@ const levels = LEVEL_ORDER
   .filter((k) => used.has(k) && provenance.levels?.[k])
   .map((k) => ({ label: k.replace(/_/g, ' '), desc: LEVEL_DESC_ZU[k] ?? provenance.levels[k] }));
 
-const sources = (provenance.primary_sources ?? []).map((s: string) => SOURCE_ZU[s] ?? s);
+const sources = provenance.primary_sources ?? [];
 const updated = (provenance.updated_at ?? '').slice(0, 10);
 ---
 
@@ -72,9 +66,7 @@ const updated = (provenance.updated_at ?? '').slice(0, 10);
     {sources.length > 0 && (
       <>
         <h2>Ivelaphi imininingwane yezikhungo</h2>
-        <ul>
-          {sources.map((s) => <li>{s}</li>)}
-        </ul>
+        <FacilitySources lang="zu" />
       </>
     )}
 

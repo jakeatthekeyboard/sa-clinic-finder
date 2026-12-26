@@ -13,8 +13,9 @@
  * it (see CACHE_CONTROL). The province listings are small and stay static.
  *
  * WHAT A PAGE MAY CLAIM. Only what the register says: name, type, ownership, address,
- * phone, location, opening date. Nothing here is OSM data and no services or hours are
- * inferred, so every page carries the "phone before you go" notice.
+ * phone, location. Nothing here is OSM data and no services or hours are inferred. The
+ * page says "phone before you go" only when the list has a usable number. Opening dates
+ * are not shown: 1994-01-01 stands on thousands of records and is not a real date.
  *
  * INDEXED AND IN THE SITEMAP, at Garth's request (2026-12-20): he wants these found in
  * Google searches. astro.config.mjs declares them as sitemap custom pages, because the
@@ -22,6 +23,9 @@
  */
 import data from './register-facilities.json';
 import { facilities, provinceSlug } from './helpers';
+import { careRole } from './care-role';
+import { outsideSouthAfrica } from './outside-sa';
+import { renderablePhones } from './phone';
 
 export const INDEXABLE = true;
 export const CACHE_CONTROL = 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400';
@@ -39,7 +43,8 @@ export interface RegisterFacility {
   lng: number | null;
   phone: string;
   address: string;
-  opened: string | null;
+  /** The list's map point is wrong (tools/govt-register-check.py wrong_map_points), so lat/lng are null. */
+  map_withheld?: true;
   lastupdated: string | null;
 }
 
@@ -61,17 +66,38 @@ export function registerPath(f: RegisterFacility): string {
   return `/clinics/${provinceSlug(f.province)}/register/${f.slug}`;
 }
 
-/** South African numbers as the register stores them ("114779936" -> "011 477 9936"). */
+/**
+ * South African numbers as the register stores them ("114779936" -> "011 477 9936").
+ * "0392570812/3" lists two lines; the first full number is used. Null when there is no
+ * usable number, including the filler "0110000000".
+ */
 export function registerPhone(raw: string): { display: string; tel: string } | null {
-  const digits = (raw || '').replace(/\D/g, '');
+  const first = /^\s*(0(?:[ -]?\d){9})(?!\d)/.exec(raw || '');
+  const digits = (first ? first[1] : raw || '').replace(/\D/g, '');
   let national = digits;
   if (national.startsWith('27') && national.length === 11) national = '0' + national.slice(2);
   if (national.length === 9 && !national.startsWith('0')) national = '0' + national;
-  if (national.length !== 10 || !national.startsWith('0')) return null;
+  if (national.length !== 10 || !national.startsWith('0') || /0{7}$/.test(national)) return null;
   return {
     display: `${national.slice(0, 3)} ${national.slice(3, 6)} ${national.slice(6)}`,
     tel: `+27${national.slice(1)}`,
   };
+}
+
+/** Register types that are not somewhere to go for treatment. */
+const NOT_CARE_TYPES = new Set([
+  'Laboratory', 'EMS Station', 'Stock Distribution Point', 'WC Pharmacy Depot', 'Health District Office',
+  'Health sub-District Office', 'Forensic Pathology Service', 'Environmental Health Service', 'Malaria Unit',
+  'Health Education Service', 'Quarantine Site', 'High Transmission Area', 'Correctional Centre',
+]);
+
+/**
+ * True when the list itself records the place as something other than a place of care:
+ * by type, by "Non-Medical Site" in its name, or as a university that is not its clinic.
+ */
+export function notCare(f: Pick<RegisterFacility, 'type' | 'name'>): boolean {
+  return NOT_CARE_TYPES.has(f.type) || /^(EHS|Port health)\b/.test(f.type) || /non[- ]?medical/i.test(f.name)
+    || (f.type === 'University' && !/clinic|health/i.test(f.name));
 }
 
 function haversineKm(a: number, b: number, c: number, d: number): number {
@@ -81,20 +107,22 @@ function haversineKm(a: number, b: number, c: number, d: number): number {
   return 2 * R * Math.asin(Math.sqrt(x));
 }
 
-export interface NearbyLink { name: string; href: string; km: number; }
+export interface NearbyLink { name: string; href: string; km: number; phone: string; }
 
-/** Nearest facilities of either kind: our directory pages and other register pages. */
+/** Nearest places of care of either kind: our directory pages and other register pages. */
 export function nearbyFor(f: RegisterFacility, count = 5): NearbyLink[] {
   if (f.lat === null || f.lng === null) return [];
   const out: NearbyLink[] = [];
   for (const o of facilities) {
-    if (!o.coordinates.lat) continue;
+    if (!o.coordinates.lat || careRole(o.slug) || outsideSouthAfrica(o.slug)) continue;
     out.push({ name: o.name, href: `/clinics/${provinceSlug(o.province)}/${o.slug}`,
-      km: haversineKm(f.lat, f.lng, o.coordinates.lat, o.coordinates.lng) });
+      km: haversineKm(f.lat, f.lng, o.coordinates.lat, o.coordinates.lng),
+      phone: renderablePhones(o)[0]?.display ?? '' });
   }
   for (const o of registerFacilities) {
-    if (o.uid === f.uid || o.lat === null || o.lng === null) continue;
-    out.push({ name: o.name, href: registerPath(o), km: haversineKm(f.lat, f.lng, o.lat, o.lng) });
+    if (o.uid === f.uid || o.lat === null || o.lng === null || notCare(o)) continue;
+    out.push({ name: o.name, href: registerPath(o), km: haversineKm(f.lat, f.lng, o.lat, o.lng),
+      phone: registerPhone(o.phone)?.display ?? '' });
   }
   return out.sort((a, b) => a.km - b.km).slice(0, count);
 }
@@ -122,11 +150,18 @@ export const REGISTER_CHROME = {
   en: {
     home: 'Home', provinces: 'Provinces', listCrumb: 'Department of Health list',
     listTitle: (p: string) => `More facilities in ${p} from the Department of Health list`,
-    listIntro: 'These facilities are on the National Department of Health facility list but not yet in our main directory. Each page shows what the list says: name, type, address and phone. We have not checked their services or opening hours, so phone before you go.',
+    listIntro: 'These facilities are on the National Department of Health facility list but not yet in our main directory. Each page shows what the list says: name, type, address and phone. We have not checked their services or opening hours. If a facility has a phone number, phone before you go.',
     listCount: 'facilities', district: 'District', type: 'Type', ownership: 'Ownership',
-    municipality: 'Municipality', address: 'Address', phone: 'Phone', opened: 'Opened',
+    municipality: 'Municipality', address: 'Address', phone: 'Phone',
     noticeTitle: 'From the Department of Health list',
-    notice: 'This page shows the National Department of Health record for this facility. We have not checked its services or opening hours. Phone before you go.',
+    notice: 'This page shows the National Department of Health record for this facility. We have not checked its services or opening hours.',
+    phoneFirst: 'Phone before you go.',
+    cannotPhone: 'The list has no working phone number for this facility, so you cannot phone first. Before you pay for transport, try another facility in this area that has a phone number.',
+    notCareTitle: 'This is not a clinic or hospital',
+    notCareType: 'The government list records it as:',
+    notCareAdvice: 'If you need care, choose a clinic or hospital instead.',
+    badPhone: 'The number in the list looks wrong:',
+    mapWithheld: 'We left out the map link because the map point in the list does not match the district.',
     noAddress: 'No address in the list', noPhone: 'No phone number in the list',
     directions: 'Get directions', nearby: 'Nearby facilities', km: 'km',
     page: 'Page', municipalities: 'Municipalities', sourceTitle: 'Data source', listUpdated: 'List downloaded',
@@ -137,11 +172,18 @@ export const REGISTER_CHROME = {
   xh: {
     home: 'Ikhaya', provinces: 'Amaphondo', listCrumb: 'Uluhlu lweSebe lezeMpilo',
     listTitle: (p: string) => `Amanye amaziko e-${p} kuluhlu lweSebe lezeMpilo`,
-    listIntro: 'La maziko akuluhlu lwamaziko lweSebe leSizwe lezeMpilo kodwa akakabikho kuluhlu lwethu oluphambili. Iphepha ngalinye libonisa oko kuthethwa luluhlu: igama, uhlobo, idilesi nefowuni. Asikazijongi iinkonzo zawo okanye amaxesha okuvula, ngoko fowuna phambi kokuba uhambe.',
+    listIntro: 'La maziko akuluhlu lwamaziko lweSebe leSizwe lezeMpilo kodwa akakabikho kuluhlu lwethu oluphambili. Iphepha ngalinye libonisa oko kuthethwa luluhlu: igama, uhlobo, idilesi nefowuni. Asikazijongi iinkonzo zawo okanye amaxesha okuvula. Ukuba iziko linenombolo yefowuni, fowuna phambi kokuba uhambe.',
     listCount: 'amaziko', district: 'Isithili', type: 'Uhlobo', ownership: 'Ubunini',
-    municipality: 'Umasipala', address: 'Idilesi', phone: 'Ifowuni', opened: 'Lavulwa',
+    municipality: 'Umasipala', address: 'Idilesi', phone: 'Ifowuni',
     noticeTitle: 'Kuluhlu lweSebe lezeMpilo',
-    notice: 'Eli phepha libonisa irekhodi leSebe leSizwe lezeMpilo laleli ziko. Asikazijongi iinkonzo zalo okanye amaxesha okuvula. Fowuna phambi kokuba uhambe.',
+    notice: 'Eli phepha libonisa irekhodi leSebe leSizwe lezeMpilo laleli ziko. Asikazijongi iinkonzo zalo okanye amaxesha okuvula.',
+    phoneFirst: 'Fowuna phambi kokuba uhambe.',
+    cannotPhone: 'Uluhlu alunanombolo yefowuni esebenzayo yeli ziko, ngoko awunakufowuna kuqala. Phambi kokuba uhlawulele isithuthi, zama elinye iziko kule ndawo elinenombolo yefowuni.',
+    notCareTitle: 'Le ayisiyokliniki okanye isibhedlele',
+    notCareType: 'Uluhlu lukarhulumente luyibhala njenge:',
+    notCareAdvice: 'Ukuba ufuna unyango, khetha ikliniki okanye isibhedlele endaweni yoko.',
+    badPhone: 'Inombolo ekuluhlu ibonakala ingachanekanga:',
+    mapWithheld: 'Asilifakanga ikhonkco lemephu kuba indawo ekwimephu yoluhlu ayihambelani nesithili.',
     noAddress: 'Akukho dilesi kuluhlu', noPhone: 'Akukho nombolo yefowuni kuluhlu',
     directions: 'Fumana imikhombandlela', nearby: 'Amaziko akufutshane', km: 'km',
     page: 'Iphepha', municipalities: 'Oomasipala', sourceTitle: 'Umthombo wedatha', listUpdated: 'Uluhlu lukhutshelwe',
@@ -152,11 +194,18 @@ export const REGISTER_CHROME = {
   zu: {
     home: 'Ikhaya', provinces: 'Izifundazwe', listCrumb: 'Uhlu loMnyango wezeMpilo',
     listTitle: (p: string) => `Ezinye izikhungo zase-${p} ohlwini loMnyango wezeMpilo`,
-    listIntro: 'Lezi zikhungo zisohlwini lwezikhungo loMnyango wezeMpilo kaZwelonke kodwa azikabi sohlwini lwethu oluyinhloko. Ikhasi ngalinye likhombisa lokho okushiwo uhlu: igama, uhlobo, ikheli nocingo. Asikazihloli izinsizakalo zazo noma izikhathi zokuvula, ngakho shaya ucingo ngaphambi kokuthi uhambe.',
+    listIntro: 'Lezi zikhungo zisohlwini lwezikhungo loMnyango wezeMpilo kaZwelonke kodwa azikabi sohlwini lwethu oluyinhloko. Ikhasi ngalinye likhombisa lokho okushiwo uhlu: igama, uhlobo, ikheli nocingo. Asikazihloli izinsizakalo zazo noma izikhathi zokuvula. Uma isikhungo sinenombolo yocingo, shaya ucingo ngaphambi kokuthi uhambe.',
     listCount: 'izikhungo', district: 'Isifunda', type: 'Uhlobo', ownership: 'Ubunikazi',
-    municipality: 'Umasipala', address: 'Ikheli', phone: 'Ucingo', opened: 'Savulwa',
+    municipality: 'Umasipala', address: 'Ikheli', phone: 'Ucingo',
     noticeTitle: 'Kusuka ohlwini loMnyango wezeMpilo',
-    notice: 'Leli khasi likhombisa irekhodi loMnyango wezeMpilo kaZwelonke lalesi sikhungo. Asikazihloli izinsizakalo zaso noma izikhathi zokuvula. Shaya ucingo ngaphambi kokuthi uhambe.',
+    notice: 'Leli khasi likhombisa irekhodi loMnyango wezeMpilo kaZwelonke lalesi sikhungo. Asikazihloli izinsizakalo zaso noma izikhathi zokuvula.',
+    phoneFirst: 'Shaya ucingo ngaphambi kokuthi uhambe.',
+    cannotPhone: 'Uhlu alunayo inombolo yocingo esebenzayo yalesi sikhungo, ngakho awukwazi ukushaya ucingo kuqala. Ngaphambi kokukhokhela okokuhamba, zama esinye isikhungo kule ndawo esinenombolo yocingo.',
+    notCareTitle: 'Lona akuwona umtholampilo noma isibhedlela',
+    notCareType: 'Uhlu lukahulumeni lukubhala ngokuthi:',
+    notCareAdvice: 'Uma udinga ukunakekelwa, khetha umtholampilo noma isibhedlela esikhundleni salokho.',
+    badPhone: 'Inombolo esohlwini ibonakala ingalungile:',
+    mapWithheld: 'Asisifakanga isixhumanisi semephu ngoba indawo esemephini yohlu ayihambisani nesifunda.',
     noAddress: 'Alikho ikheli ohlwini', noPhone: 'Ayikho inombolo yocingo ohlwini',
     directions: 'Thola izinkomba', nearby: 'Izikhungo eziseduze', km: 'km',
     page: 'Ikhasi', municipalities: 'Omasipala', sourceTitle: 'Umthombo wemininingwane', listUpdated: 'Uhlu lulandwe',

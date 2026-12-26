@@ -105,3 +105,18 @@ def test_delta_reports_added_closed_removed_and_changed():
     assert closed["gone"]["closed"] == "REMOVED FROM REGISTER"
     assert d["changed_linked"] == [{"uid": "keep", "name": "gp Test Clinic",
                                     "changes": {"phone": ["011", "012"]}}]
+
+
+def _at(lat, lng, district, province):
+    return {"lat": lat, "lng": lng, "district": district, "province": province}
+
+
+def test_wrong_map_points_are_found_and_remote_towns_kept():
+    snap = {f"a{i}": _at(-26 - i / 100, 28.0, "A MM", "P") for i in range(12)}
+    snap |= {f"b{i}": _at(-30 - i / 100, 30.0, "B DM", "Q") for i in range(12)}
+    snap["swapped"] = _at(28.2, -26.3, "A MM", "P")
+    snap["elsewhere"] = _at(-30.05, 30.01, "C DM", "Q")
+    snap |= {f"group{i}": _at(-30.05, 30.02 + i / 100, "A MM", "P") for i in range(3)}
+    snap["remote"] = _at(-30.5, 30.5, "C DM", "Q")
+    snap["none"] = _at(None, None, "A MM", "P")
+    assert grc.wrong_map_points(snap) == {"swapped", "elsewhere", "group0", "group1", "group2"}
