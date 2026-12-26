@@ -19,6 +19,11 @@ describe('source gate', () => {
       expect(unsourced(t), t).toBe(false);
     }
   });
+  it('gives every listing page sourced facts', () => {
+    const pages = new Set(sources.claims.flatMap((c) => c.pages));
+    for (const p of ['', 'clinics', 'services', ...['eastern-cape', 'free-state', 'gauteng', 'kwazulu-natal', 'limpopo',
+      'mpumalanga', 'north-west', 'northern-cape', 'western-cape'].map((x) => `clinics/${x}`)]) expect(pages.has(p), p).toBe(true);
+  });
   it('removes the sentence, and cuts a bracketed figure without losing the sentence', () => {
     expect(gateText('Treatment is free. It takes 6 months. Ask the nurse.')).toBe('Treatment is free. Ask the nurse.');
     expect(gateText('Go early (before 07:00) if you can.')).toBe('Go early if you can.');

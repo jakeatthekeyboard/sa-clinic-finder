@@ -1761,7 +1761,7 @@
    "urgent": true,
    "en": "If you have diabetes and your blood sugar is low, drink milk with sugar or eat a sweet. Always carry something sweet. If the person has a fit, is confused or is in a coma, call an ambulance.",
    "xh": "Ukuba uneswekile kwaye iswekile yegazi yakho iphantsi, sela ubisi oluneswekile okanye utye ilekese. Soloko uphethe into eswiti. Ukuba umntu uyaxhuzula, ubhidekile okanye akazazi, fowunela i-ambulensi.",
-   "zu": "Uma unesifo sikashukela futhi ushukela wegazi wakho uphansi, phuza ubisi olunoshukela noma udle uswidi. Hlala uphethe okunoshukela. Uma umuntu edlikiza, edidekile noma eqululekile, shayela i-ambulensi.",
+   "zu": "Uma unesifo sikashukela futhi ushukela wegazi wakho uphansi, phuza ubisi olunoshukela noma udle uswidi. Hlala uphethe okunoshukela. Uma umuntu edlikiza, edidekile noma equlekile, shayela i-ambulensi.",
    "publisher": "South African National Department of Health",
    "document": "Adult Primary Care (APC) clinical tool 2023",
    "url": "https://knowledgehub.health.gov.za/system/files/elibdownloads/2023-10/APC_2023_Clinical_tool-EBOOK.pdf",
@@ -1804,9 +1804,9 @@
     "services/chronic-medication"
    ],
    "urgent": true,
-   "en": "Type 1 diabetes can cause hunger, thirst, passing a lot of urine, weight loss with no clear reason, tiredness, and ketoacidosis (very high blood sugar with acid in the blood). A child who may have type 1 diabetes must be sent to hospital immediately.",
-   "xh": "I-type 1 diabetes ingabangela indlala, unxano, ukuchama kakhulu, ukwehla kobunzima ngaphandle kwesizathu esicacileyo, ukudinwa, ne-ketoacidosis (iswekile yegazi ephezulu kakhulu ene-asidi egazini). Umntwana osenokuba ne-type 1 diabetes kufuneka athunyelwe esibhedlele ngoko nangoko.",
-   "zu": "I-type 1 diabetes ingabangela indlala, ukoma, ukuchama kakhulu, ukwehla kwesisindo ngaphandle kwesizathu esicacile, ukukhathala, ne-ketoacidosis (ushukela wegazi ophezulu kakhulu one-asidi egazini). Ingane okungenzeka ine-type 1 diabetes kumele ithunyelwe esibhedlela ngokushesha.",
+   "en": "Type 1 diabetes can cause hunger, thirst, passing a lot of urine, weight loss with no clear reason, tiredness, and ketoacidosis. A child who may have type 1 diabetes must be sent to hospital immediately.",
+   "xh": "I-type 1 diabetes ingabangela indlala, unxano, ukuchama kakhulu, ukwehla kobunzima ngaphandle kwesizathu esicacileyo, ukudinwa, ne-ketoacidosis. Umntwana osenokuba ne-type 1 diabetes kufuneka athunyelwe esibhedlele ngoko nangoko.",
+   "zu": "I-type 1 diabetes ingabangela indlala, ukoma, ukuchama kakhulu, ukwehla kwesisindo ngaphandle kwesizathu esicacile, ukukhathala, ne-ketoacidosis. Ingane okungenzeka ine-type 1 diabetes kumele ithunyelwe esibhedlela ngokushesha.",
    "publisher": "South African National Department of Health",
    "document": "Primary Healthcare Guidelines, December 2026",
    "url": "https://www.health.gov.za/wp-content/uploads/2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf",
@@ -1967,8 +1967,7 @@
    "pages": [
     "guides/chronic-medication-management",
     "services/chronic-medication",
-    "guides/ccmdd-chronic-meds-pickup",
-    "guides/find-nearest-clinic"
+    "guides/ccmdd-chronic-meds-pickup"
    ],
    "urgent": false,
    "en": "If you come from another clinic, staff should give you treatment on the day you arrive. They may not send you away without treatment to fetch a transfer letter.",
@@ -2668,13 +2667,13 @@
     "clinics/free-state"
    ],
    "urgent": false,
-   "en": "Free State health department help line and complaints: 0800 535 554.",
-   "xh": "Umnxeba woncedo nezikhalazo wesebe lezempilo laseFree State: 0800 535 554.",
-   "zu": "Ucingo losizo nezikhalazo lomnyango wezempilo waseFree State: 0800 535 554.",
-   "publisher": "South African Government",
-   "document": "Government call centres and help lines",
-   "url": "https://www.gov.za/about-government/government-call-centres-and-help-lines",
-   "quote": "Free State - 0800 535 554",
+   "en": "Free State Department of Health help line: 0800 535 554.",
+   "xh": "Umnxeba woncedo weSebe lezeMpilo laseFree State: 0800 535 554.",
+   "zu": "Ucingo losizo loMnyango Wezempilo waseFree State: 0800 535 554.",
+   "publisher": "Free State Department of Health",
+   "document": "Department contact page",
+   "url": "https://www.health.fs.gov.za/?page_id=1029",
+   "quote": "Help-lines: 0800 535554",
    "checked": "2026-12-26"
   },
   {
