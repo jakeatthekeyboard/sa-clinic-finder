@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-25T21:05:00+02:00",
+  "lastRun": "2026-12-28T21:05:00+02:00",
   "editorialLastRun": "2026-09-16T21:15:00+02:00",
   "guidesWritten": [
     "find-nearest-clinic"
@@ -1150,6 +1150,36 @@
       "task": "editorial",
       "result": "skip",
       "details": "All 9 province intros and all 6 planned guide topics exist; CF is Settle autopilot, content grinding out of scope."
+    },
+    {
+      "timestamp": "2026-12-28T21:05:00+02:00",
+      "task": "health-check",
+      "result": "pass",
+      "details": "All 8 checks 200: home, sitemap-index, robots, 3 facility pages, northern-cape province, dental-care guide. 17537 sitemap URLs."
+    },
+    {
+      "timestamp": "2026-12-28T21:05:00+02:00",
+      "task": "data-freshness",
+      "result": "pass",
+      "details": "data_freshness: no new pull (capture 2026-12-20 is 8d old). matched_open 493, records_checked 1076, exit 0 (no new possible closures)."
+    },
+    {
+      "timestamp": "2026-12-28T21:05:00+02:00",
+      "task": "regulatory-scan",
+      "result": "skip",
+      "details": "latest scan 2026-12-27, within 7 days."
+    },
+    {
+      "timestamp": "2026-12-28T21:05:00+02:00",
+      "task": "editorial",
+      "result": "skip",
+      "details": "Medical/facility text needs a source opened this run; none opened. CF is Settle autopilot."
+    },
+    {
+      "timestamp": "2026-12-28T21:05:00+02:00",
+      "task": "internal-linking",
+      "result": "pass",
+      "details": "Home, /clinics, /clinics/northern-cape and /guides/dental-care-public-clinics all link to guides, provinces, services and search."
     }
   ]
 }
