@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-28T21:05:00+02:00",
+  "lastRun": "2026-12-30T21:05:00+02:00",
   "editorialLastRun": "2026-09-16T21:15:00+02:00",
   "guidesWritten": [
     "find-nearest-clinic"
@@ -1180,6 +1180,36 @@
       "task": "internal-linking",
       "result": "pass",
       "details": "Home, /clinics, /clinics/northern-cape and /guides/dental-care-public-clinics all link to guides, provinces, services and search."
+    },
+    {
+      "timestamp": "2026-12-30T21:05:00+02:00",
+      "task": "health-check",
+      "result": "pass",
+      "details": "Home, sitemap-index, robots 200; 3 register + 3 OSM facility pages, /xh/clinics/free-state, /zu/guides/hiv-testing-guide all 200. 17539 sitemap URLs."
+    },
+    {
+      "timestamp": "2026-12-30T21:05:00+02:00",
+      "task": "data-freshness",
+      "result": "pass",
+      "details": "data_freshness: no new pull (capture 2026-12-20, 10d old)."
+    },
+    {
+      "timestamp": "2026-12-30T21:05:00+02:00",
+      "task": "regulatory-scan",
+      "result": "skip",
+      "details": "latest scan 2026-12-27, within 7 days."
+    },
+    {
+      "timestamp": "2026-12-30T21:05:00+02:00",
+      "task": "editorial",
+      "result": "skip",
+      "details": "Medical/facility text needs a source opened this run; none opened. CF is Settle autopilot."
+    },
+    {
+      "timestamp": "2026-12-30T21:05:00+02:00",
+      "task": "internal-linking",
+      "result": "pass",
+      "details": "/, /clinics, /clinics/limpopo, /guides/hiv-testing-guide, /services all link to guides and search; province, guide and home pages link to provinces and services."
     }
   ]
 }
