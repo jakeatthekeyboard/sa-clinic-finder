@@ -1,10 +1,8 @@
 ---
 import { recordedServices, unconfirmedServices } from '../data/service-basis';
-import { SERVICE_BASIS_CHROME } from '../data/i18n/service-basis-chrome';
 import Base from '../layouts/Base.astro';
+import SearchClient from '../components/SearchClient.astro';
 import { facilities, PROVINCES, SERVICE_MAP, provinceSlug, typeLabel } from '../data/helpers';
-
-const unconfirmedLabel = SERVICE_BASIS_CHROME.en.searchUnconfirmed;
 
 // Build lightweight search index (name, province, type, services, slug, url, coords, location)
 const searchData = facilities
@@ -59,128 +57,18 @@ const searchData = facilities
     <p id="count" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 16px;"></p>
   </div>
 
-  <script define:vars={{ searchData, unconfirmedLabel, SERVICE_MAP }}>
-    const data = searchData;
-    const q = document.getElementById('q');
-    const prov = document.getElementById('prov');
-    const svc = document.getElementById('svc');
-    const results = document.getElementById('results');
-    const count = document.getElementById('count');
-    const nearMe = document.getElementById('nearMe');
-
-    const typeLabels = {
+  <SearchClient lang="en" searchData={searchData} text={{
+    typeLabels: {
       clinic: 'Clinic', district_hospital: 'District Hospital',
       community_health_centre: 'Community Health Centre',
       regional_hospital: 'Regional Hospital', tertiary_hospital: 'Tertiary Hospital',
       satellite_clinic: 'Satellite Clinic',
-    };
-
-    function locationStr(f) {
-      const parts = [];
-      if (f.st) parts.push(f.st);
-      if (f.sb) parts.push(f.sb);
-      if (f.c) parts.push(f.c);
-      return parts.join(', ');
-    }
-
-    function render(items) {
-      const show = items.slice(0, 50);
-      results.innerHTML = show.map(f => {
-        const loc = locationStr(f);
-        return `
-        <a href="${f.u}" style="display:block;padding:14px 16px;border:1px solid #e0e0e0;border-radius:8px;margin-bottom:8px;text-decoration:none;color:#1a1a1a;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-            <div>
-              <strong>${f.n}</strong>
-              ${loc ? `<div style="font-size:0.85rem;color:#555;margin-top:2px;">${loc}</div>` : ''}
-              <div style="font-size:0.8rem;color:#888;margin-top:2px;">${typeLabels[f.t]||f.t} · ${f.p}${f.h?' · 24h':''}</div>
-              ${svc.value && f.i.includes(svc.value) ? `<div style="font-size:0.8rem;color:#856404;margin-top:2px;">${unconfirmedLabel}</div>` : ''}
-            </div>
-            ${f._dist != null ? `<span style="font-size:0.85rem;color:#b91c1c;font-weight:600;white-space:nowrap;">${f._dist.toFixed(1)} km</span>` : ''}
-          </div>
-        </a>`;
-      }).join('');
-      count.textContent = `Showing ${show.length} of ${items.length} results`;
-    }
-
-    function filter() {
-      const query = q.value.toLowerCase();
-      const provVal = prov.value;
-      const svcVal = svc.value;
-      let filtered = data;
-      if (query) filtered = filtered.filter(f => f.n.toLowerCase().includes(query) || f.c.toLowerCase().includes(query) || f.st.toLowerCase().includes(query));
-      if (provVal) filtered = filtered.filter(f => f.p === provVal);
-      if (svcVal) filtered = filtered.filter(f => f.s.includes(svcVal) || f.i.includes(svcVal))
-        .sort((a, b) => a.i.includes(svcVal) - b.i.includes(svcVal));
-      // Add distance if user location is available
-      if (userLat != null && userLng != null) {
-        filtered = filtered.map(f => ({
-          ...f,
-          _dist: (f.lt && f.lg) ? haversine(userLat, userLng, f.lt, f.lg) : null
-        })).sort((a, b) => (a._dist ?? 99999) - (b._dist ?? 99999));
-      }
-      render(filtered);
-    }
-
-    q.addEventListener('input', filter);
-    prov.addEventListener('change', filter);
-    svc.addEventListener('change', filter);
-
-    let userLat = null, userLng = null;
-
-    function haversine(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) ** 2 +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-        Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function markNearMeActive() {
-      nearMe.textContent = 'Near me ✓';
-      nearMe.style.background = 'var(--primary)';
-      nearMe.style.color = '#fff';
-    }
-
-    nearMe.addEventListener('click', () => {
-      if (!navigator.geolocation) { count.textContent = 'Geolocation not supported on this device.'; return; }
-      nearMe.textContent = 'Finding your location...';
-      navigator.geolocation.getCurrentPosition(pos => {
-        userLat = pos.coords.latitude;
-        userLng = pos.coords.longitude;
-        try {
-          sessionStorage.setItem('cf_user_loc', JSON.stringify({ lat: userLat, lng: userLng, ts: Date.now() }));
-        } catch (e) {}
-        markNearMeActive();
-        filter();
-      }, () => {
-        nearMe.textContent = 'Near me';
-        count.textContent = 'Could not get your location. Please allow location access in your browser settings.';
-      });
-    });
-
-    // Pick up location handed over from the landing-page "List clinics near me" button.
-    try {
-      const stored = sessionStorage.getItem('cf_user_loc');
-      if (stored) {
-        const loc = JSON.parse(stored);
-        // Trust location for 30 min within the session
-        if (loc && typeof loc.lat === 'number' && typeof loc.lng === 'number' && (Date.now() - (loc.ts || 0)) < 30 * 60 * 1000) {
-          userLat = loc.lat;
-          userLng = loc.lng;
-          markNearMeActive();
-        }
-      }
-    } catch (e) {}
-
-    // Read URL params for SearchAction support
-    const params = new URLSearchParams(window.location.search);
-    const urlQ = params.get('q');
-    if (urlQ) { q.value = urlQ; }
-
-    // Initial render
-    filter();
-  </script>
+    },
+    count: 'Showing {shown} of {total} results',
+    open24: ' · 24h',
+    nearMe: 'Near me',
+    noGeo: 'Geolocation not supported on this device.',
+    finding: 'Finding your location...',
+    denied: 'Could not get your location. Please allow location access in your browser settings.',
+  }} />
 </Base>

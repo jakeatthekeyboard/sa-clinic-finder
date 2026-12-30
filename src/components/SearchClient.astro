@@ -1,0 +1,171 @@
+---
+/**
+ * Browser script for the three search pages. Searches our main directory (sent with the
+ * page) plus the Department of Health list, downloaded only when needed: the chosen
+ * province; or all nine once a reader has typed MIN_QUERY letters; or, for "Near me", the
+ * provinces around the reader. Typed text and location are not sent to our server.
+ *
+ * The Department list records no services, so its facilities never appear under a service
+ * filter; the reader gets a link to the list instead.
+ */
+import { SERVICE_BASIS_CHROME } from '../data/i18n/service-basis-chrome';
+import { PROVINCES } from '../data/helpers';
+import { registerFacilities, ownershipLabel, REGISTER_CHROME } from '../data/register-facilities';
+
+interface Props {
+  lang: 'en' | 'xh' | 'zu';
+  searchData: unknown[];
+  text: { typeLabels: Record<string, string>; count: string; open24: string; nearMe: string;
+    noGeo: string; finding: string; denied: string };
+}
+const { lang, searchData, text } = Astro.props;
+const C = REGISTER_CHROME[lang];
+const owners = Object.fromEntries([...new Set(registerFacilities.map((f) => f.ownership))]
+  .map((o) => [o, ownershipLabel(o, lang)]));
+const config = {
+  data: searchData, provinces: PROVINCES, prefix: lang === 'en' ? '' : `/${lang}`,
+  text: { ...text, unconfirmed: SERVICE_BASIS_CHROME[lang].searchUnconfirmed,
+    dept: C.listCrumb, notCare: C.notCareTitle, more: C.provinceLink, owners },
+};
+---
+<script type="application/json" id="search-config" is:inline set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
+
+<script>
+  import { decodeDept, esc, km, MIN_QUERY, norm, provincesNear, search, type Item } from '../lib/search';
+
+  const { data, provinces, prefix, text: T } = JSON.parse(document.getElementById('search-config')!.textContent!);
+  const el = <E extends HTMLElement>(id: string) => document.getElementById(id) as E;
+  const q = el<HTMLInputElement>('q');
+  const prov = el<HTMLSelectElement>('prov');
+  const svc = el<HTMLSelectElement>('svc');
+  const results = el('results');
+  const count = el('count');
+  const nearMe = el('nearMe');
+
+  type Found = Item & { _dist?: number | null };
+  let userLat: number | null = null, userLng: number | null = null;
+
+  /* Department of Health list, one entry per province. */
+  const dept = new Map<string, Item[] | 'loading' | 'failed'>();
+  const slugOf = (p: string) => p.toLowerCase().replace(/\s+/g, '-');
+
+  async function load(p: string) {
+    dept.set(p, 'loading');
+    try {
+      const r = await fetch(`/search-data/${slugOf(p)}.json`);
+      if (!r.ok) throw new Error(String(r.status));
+      dept.set(p, decodeDept(await r.json(), p, prefix));
+    } catch {
+      dept.set(p, 'failed');
+    }
+    filter();
+  }
+
+  function row(f: Found): string {
+    const loc = [f.st, f.sb, f.c].filter(Boolean).join(', ');
+    const small = 'font-size:0.8rem;margin-top:2px;';
+    const owner = f.dept && (T.owners[f.dept.owner] || f.dept.owner);
+    return `
+      <a href="${esc(f.u)}" style="display:block;padding:14px 16px;border:1px solid #e0e0e0;border-radius:8px;margin-bottom:8px;text-decoration:none;color:#1a1a1a;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <strong>${esc(f.n)}</strong>
+            ${loc ? `<div style="font-size:0.85rem;color:#555;margin-top:2px;">${esc(loc)}</div>` : ''}
+            <div style="${small}color:#666;">${esc(T.typeLabels[f.t] || f.t)}${owner ? ` · ${esc(owner)}` : ''} · ${esc(f.p)}${f.h ? esc(T.open24) : ''}</div>
+            ${f.dept ? `<div style="${small}color:#666;">${esc(T.dept)}</div>` : ''}
+            ${f.dept?.notCare ? `<div style="${small}color:#856404;">${esc(T.notCare)}</div>` : ''}
+            ${svc.value && f.i.includes(svc.value) ? `<div style="${small}color:#856404;">${esc(T.unconfirmed)}</div>` : ''}
+          </div>
+          ${f._dist != null ? `<span style="font-size:0.85rem;color:#b91c1c;font-weight:600;white-space:nowrap;">${f._dist.toFixed(1)} km</span>` : ''}
+        </div>
+      </a>`;
+  }
+
+  function filter() {
+    const provVal = prov.value;
+    const svcVal = svc.value;
+    const wanted: string[] = provVal ? [provVal]
+      : norm(q.value).length >= MIN_QUERY ? provinces
+      : userLat != null && userLng != null ? provincesNear(data, userLat, userLng) : [];
+    let pool: Found[] = data;
+    let loading = false;
+    let link = false;
+
+    if (svcVal) {
+      link = wanted.length > 0;
+    } else {
+      for (const p of wanted) if (!dept.has(p)) load(p);
+      const lists = wanted.map((p) => dept.get(p));
+      loading = lists.includes('loading');
+      link = lists.includes('failed');
+      pool = pool.concat(...lists.filter(Array.isArray));
+    }
+
+    let found: Found[] = search(pool, q.value);
+    if (provVal) found = found.filter((f) => f.p === provVal);
+    if (svcVal) found = found.filter((f) => f.s.includes(svcVal) || f.i.includes(svcVal))
+      .sort((a, b) => Number(a.i.includes(svcVal)) - Number(b.i.includes(svcVal)));
+    if (userLat != null && userLng != null) {
+      const lat = userLat, lng = userLng;
+      found = found
+        .map((f) => ({ ...f, _dist: f.lt && f.lg ? km(lat, lng, f.lt, f.lg) : null }))
+        .sort((a, b) => Number(!!a.dept?.notCare) - Number(!!b.dept?.notCare)
+          || (a._dist ?? 99999) - (b._dist ?? 99999));
+    }
+
+    const show = found.slice(0, 50);
+    results.innerHTML = show.map(row).join('');
+    count.textContent = T.count.replace('{shown}', String(show.length)).replace('{total}', String(found.length))
+      + (loading ? ' …' : '');
+    if (link) {
+      const a = document.createElement('a');
+      a.href = provVal ? `${prefix}/clinics/${slugOf(provVal)}/register` : `${prefix}/clinics`;
+      a.textContent = T.more;
+      count.append(document.createElement('br'), a);
+    }
+  }
+
+  function markNearMeActive() {
+    nearMe.textContent = `${T.nearMe} ✓`;
+    nearMe.style.background = 'var(--primary)';
+    nearMe.style.color = '#fff';
+  }
+
+  q.addEventListener('input', filter);
+  prov.addEventListener('change', filter);
+  svc.addEventListener('change', filter);
+
+  nearMe.addEventListener('click', () => {
+    if (!navigator.geolocation) { count.textContent = T.noGeo; return; }
+    nearMe.textContent = T.finding;
+    navigator.geolocation.getCurrentPosition((pos) => {
+      userLat = pos.coords.latitude;
+      userLng = pos.coords.longitude;
+      try {
+        sessionStorage.setItem('cf_user_loc', JSON.stringify({ lat: userLat, lng: userLng, ts: Date.now() }));
+      } catch {}
+      markNearMeActive();
+      filter();
+    }, () => {
+      nearMe.textContent = T.nearMe;
+      count.textContent = T.denied;
+    });
+  });
+
+  // Pick up location handed over from the landing-page "List clinics near me" button.
+  // Trusted for 30 minutes within the session.
+  try {
+    const loc = JSON.parse(sessionStorage.getItem('cf_user_loc') || 'null');
+    if (loc && typeof loc.lat === 'number' && typeof loc.lng === 'number' && Date.now() - (loc.ts || 0) < 30 * 60 * 1000) {
+      userLat = loc.lat;
+      userLng = loc.lng;
+      markNearMeActive();
+    }
+  } catch {}
+
+  // ?q= support for SearchAction. Text typed before this script ran is kept.
+  const urlQ = new URLSearchParams(window.location.search).get('q');
+  if (urlQ && !q.value) q.value = urlQ;
+
+  filter();
+</script>
