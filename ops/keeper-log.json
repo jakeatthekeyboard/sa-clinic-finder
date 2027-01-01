@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-30T21:05:00+02:00",
+  "lastRun": "2027-01-01T21:05:00+02:00",
   "editorialLastRun": "2026-09-16T21:15:00+02:00",
   "guidesWritten": [
     "find-nearest-clinic"
@@ -1210,6 +1210,30 @@
       "task": "internal-linking",
       "result": "pass",
       "details": "/, /clinics, /clinics/limpopo, /guides/hiv-testing-guide, /services all link to guides and search; province, guide and home pages link to provinces and services."
+    },
+    {
+      "timestamp": "2027-01-01T21:05:00+02:00",
+      "task": "health-check",
+      "result": "pass",
+      "details": "Home, sitemap-index, robots, /clinics, /clinics/limpopo, /guides/hiv-testing-guide and 3 random facility pages all 200. 17539 sitemap URLs."
+    },
+    {
+      "timestamp": "2027-01-01T21:05:00+02:00",
+      "task": "data_freshness",
+      "result": "skip",
+      "details": "no new pull; capture 2026-12-20 is 12d old (<30d)."
+    },
+    {
+      "timestamp": "2027-01-01T21:05:00+02:00",
+      "task": "editorial",
+      "result": "skip",
+      "details": "Medical/facility text needs a source opened this run; none opened. CF is Settle autopilot."
+    },
+    {
+      "timestamp": "2027-01-01T21:05:00+02:00",
+      "task": "internal-linking",
+      "result": "pass",
+      "details": "/, /clinics, /clinics/limpopo, /guides/hiv-testing-guide, /services all link to guides and search; home, /clinics, province and guide pages link to provinces."
     }
   ]
 }
